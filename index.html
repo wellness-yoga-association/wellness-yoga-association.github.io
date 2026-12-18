@@ -1981,6 +1981,7 @@
   .job-scope::-webkit-scrollbar { display: none; }
   .job-scope-chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--border); background: var(--surface); color: var(--ink-muted); font-family: inherit; font-size: 0.74rem; font-weight: 800; padding: 6px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; line-height: 1.2; }
   .job-scope-chip .chip-ico { width: 18px; height: 18px; object-fit: contain; vertical-align: middle; flex: 0 0 auto; display: block; filter: drop-shadow(0 1px 1px rgba(70, 52, 38, 0.22)); }
+  .job-scope-chip.active .chip-ico { filter: brightness(1.4) saturate(1.15) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35)); }
   /* 대강 구분(전체·일반 채용·대강만)은 첫 줄이라 조금 도드라지게 */
   .job-kind { margin-top: 8px; }
   .job-kind .job-scope-chip { padding: 6px 11px; }
