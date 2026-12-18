@@ -3473,6 +3473,18 @@ const POSES = [
   { id: "ardha-baddha-utthita-parsvakonasana", name: "아르다 바다 우티타 파르스바코나아사나", sanskrit: "Ardha Baddha Utthita Parsvakonasana", cat: "standing", dur: "좌우 5호흡", cue: "측면 각도 자세에서 뒷발 반연꽃, 한 손은 무릎·한 손은 등 뒤로", props: [] },
   { id: "baddha-parivrtta-parsvakonasana", name: "바다 파리브리타 파르스바코나아사나", sanskrit: "Baddha Parivrtta Parsvakonasana", cat: "standing", dur: "좌우 5호흡", cue: "회전 측면 각도 자세에 두 팔 바인드 더한 고급 변형", props: [] },
   { id: "parivrtta-dwikonasana", name: "파리브리타 드위코나아사나", sanskrit: "Parivrtta Dwikonasana", cat: "standing", dur: "5 호흡", cue: "두 손 등 뒤로 깍지 낀 채 상체 접으며 옆으로 비틀기", props: [] },
+  // ── ⑩ 어깨서기·물구나무 동작 PDF 신규 11종 ──
+  { id: "sirsasana-2", name: "시르사사나 II", sanskrit: "Sirsasana II", cat: "core", dur: "5 호흡", cue: "손바닥 어깨너비로 바닥에, 팔꿈치 90° 삼각대 위에 정수리", props: [] },
+  { id: "urdhva-padmasana", name: "우르드바 파드마아사나", sanskrit: "Urdhva Padmasana", cat: "core", dur: "5 호흡", cue: "어깨서기에서 다리 연꽃으로 접어 올리기", props: [] },
+  { id: "urdhva-dandasana", name: "우르드바 단다아사나", sanskrit: "Urdhva Dandasana", cat: "core", dur: "5 호흡", cue: "어깨서기에서 두 다리 모아 45°로 길게 뻗기", props: [] },
+  { id: "eka-pada-sirsasana-headstand", name: "에카 파다 시르사아사나 (한 발 물구나무서기)", sanskrit: "Eka Pada Sirsasana", cat: "core", dur: "좌우 5호흡", cue: "물구나무서기에서 한 다리만 하늘로, 다른 다리 앞으로 내리기", props: [] },
+  { id: "niralamba-sarvangasana", name: "니랄람바 사르방가아사나", sanskrit: "Niralamba Sarvangasana", cat: "core", dur: "5 호흡", cue: "손으로 등 받치지 않고 두 팔 바닥에 두고 어깨서기", props: [] },
+  { id: "eka-pada-sarvangasana", name: "에카 파다 사르방가아사나", sanskrit: "Eka Pada Sarvangasana", cat: "core", dur: "좌우 5호흡", cue: "어깨서기에서 한 다리만 수직, 다른 다리 앞으로 45°", props: [] },
+  { id: "parsva-halasana", name: "파르스바 할라아사나", sanskrit: "Parsva Halasana", cat: "core", dur: "좌우 5호흡", cue: "쟁기 자세에서 두 다리 나란히 한쪽 옆으로 내려 비틀기", props: [] },
+  { id: "parsvaika-pada-sarvangasana", name: "파르스바이카 파다 사르방가아사나", sanskrit: "Parsvaika Pada Sarvangasana", cat: "core", dur: "좌우 5호흡", cue: "어깨서기에서 몸 비틀어 한 다리 수직·한 다리 옆으로", props: [] },
+  { id: "parivrtta-eka-pada-sirsasana", name: "파리브리타 에카 파다 시르사아사나", sanskrit: "Parivrtta Eka Pada Sirsasana", cat: "core", dur: "좌우 5호흡", cue: "물구나무서기에서 몸 비틀어 두 다리 앞뒤로 벌리기", props: [] },
+  { id: "parsva-sirsasana", name: "파르스바 시르사아사나", sanskrit: "Parsva Sirsasana", cat: "core", dur: "좌우 5호흡", cue: "물구나무서기에서 두 다리 모아 한쪽 옆으로 45° 내리기", props: [] },
+  { id: "mukta-hasta-sirsasana", name: "묵타 하스타 시르사아사나", sanskrit: "Mukta Hasta Sirsasana", cat: "core", dur: "5 호흡", cue: "두 팔 앞으로 길게 뻗어 손바닥만 바닥에, 물구나무서기", props: [] },
 ];
 
 const POS_MAP = {
@@ -3624,7 +3636,11 @@ const POS_MAP = {
   "chandra-pushpa": "standing", "baddha-natarajasana": "standing", "viparita-virabhadrasana-namaste": "standing", "parivrtta-virabhadrasana-1": "standing",
   "parivrtta-parsvottanasana": "standing", "ardha-baddha-trikonasana": "standing", "baddha-ardha-chandrasana": "standing", "prasarita-kati-chakrasana-1": "standing",
   "gajasana-variation": "standing", "parivrtta-vrksasana": "standing", "parsva-uttanasana": "standing", "prasarita-padottanasana-paschima-baddha-hastasana": "standing",
-  "ardha-baddha-utthita-parsvakonasana": "standing", "baddha-parivrtta-parsvakonasana": "standing", "parivrtta-dwikonasana": "standing"
+  "ardha-baddha-utthita-parsvakonasana": "standing", "baddha-parivrtta-parsvakonasana": "standing", "parivrtta-dwikonasana": "standing",
+  // ⑩ 어깨서기·물구나무 동작 11종
+  "sirsasana-2": "arm-balance", "urdhva-padmasana": "lying", "urdhva-dandasana": "lying", "eka-pada-sirsasana-headstand": "arm-balance",
+  "niralamba-sarvangasana": "lying", "eka-pada-sarvangasana": "lying", "parsva-halasana": "lying", "parsvaika-pada-sarvangasana": "lying",
+  "parivrtta-eka-pada-sirsasana": "arm-balance", "parsva-sirsasana": "arm-balance", "mukta-hasta-sirsasana": "arm-balance"
 };
 POSES.forEach(p => {
   p.pos = POS_MAP[p.id] || "sitting";
