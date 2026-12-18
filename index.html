@@ -3277,6 +3277,23 @@ const POSES = [
   { id: "prapadasana", name: "프라파다아사나", sanskrit: "Prapadasana", cat: "seated", dur: "", cue: "발끝으로 쪼그려 앉아 합장 · 발끝 균형", props: [] },
   { id: "ubhaya-padangusthasana", name: "우바야 파당구스타아사나", sanskrit: "Ubhaya Padangusthasana", cat: "seated", dur: "", cue: "두 다리 들어 양 엄지발가락 잡기 · 보트 심화", props: [] },
   { id: "chair-upavistha-parsva-uttanasana", name: "의자를 사용한 우파비스타 파르스바 웃타나", sanskrit: "Upavistha Parsva Uttanasana on Chair", cat: "seated", dur: "", cue: "의자 옆굽이 · 한 팔 머리 위로 옆구리 길게", props: ["의자"] },
+  // ── ⑥ 닐링 자세 PDF 카탈로그 신규 16종 추가 ──
+  { id: "ardha-kurmasana", name: "아르다 쿠르마아사나", sanskrit: "Ardha Kurmasana", cat: "fold", dur: "", cue: "무릎 꿇고 앉아 두 팔 길게 뻗어 합장 · 이마 바닥 · 절반 거북", props: [] },
+  { id: "prasarita-virasana", name: "프라사리타 비라아사나", sanskrit: "Prasarita Virasana", cat: "seated", dur: "", cue: "무릎 넓게 벌려 두 발 사이에 앉기 · 손은 무릎 위 · 넓은 영웅", props: [] },
+  { id: "uttana-mandukasana", name: "웃타나 만두카아사나", sanskrit: "Uttana Mandukasana", cat: "fold", dur: "", cue: "무릎 꿇고 앉아 손 머리 뒤로 · 팔꿈치 활짝 · 개구리 자세", props: [] },
+  { id: "ardha-mandalasana", name: "하프 만달라아사나", sanskrit: "Ardha Mandalasana", cat: "hips", dur: "", cue: "한 무릎 꿇고 옆다리 펴 팔 머리 위로 · 반원 옆굽이", props: [] },
+  { id: "udarakarshanasana", name: "우다라카르샤나아사나", sanskrit: "Udarakarshanasana", cat: "seated", dur: "", cue: "무릎 꿇고 세운 무릎 안아 뒤로 비틀기 · 허리 비틀기", props: [] },
+  { id: "baddha-anjaneyasana", name: "바다 안자네야아사나", sanskrit: "Baddha Anjaneyasana", cat: "hips", dur: "", cue: "로우 런지에서 두 손으로 뒷발 잡기 · 가슴 열기", props: [] },
+  { id: "paryankasana", name: "파랸카아사나", sanskrit: "Paryankasana", cat: "backbend", dur: "", cue: "무릎 접어 누워 두 팔 머리 위로 · 가슴 열기 · 침상 자세", props: [] },
+  { id: "laghu-vajrasana", name: "라구 바즈라아사나", sanskrit: "Laghu Vajrasana", cat: "backbend", dur: "", cue: "무릎 꿇고 앉아 깊게 후굴 · 머리 발 쪽으로 · 작은 번개", props: [] },
+  { id: "raja-bhujangasana", name: "라자 부장가아사나", sanskrit: "Raja Bhujangasana", cat: "backbend", dur: "", cue: "무릎 꿇고 앉아 손 뒤로 짚어 가슴 밀어 올리기 · 왕 코브라", props: [] },
+  { id: "nahushasana", name: "나후샤아사나", sanskrit: "Nahushasana", cat: "backbend", dur: "", cue: "무릎 꿇고 손 짚은 채 가슴과 턱 들어 올리기", props: [] },
+  { id: "eka-pada-ustrasana", name: "에카 파다 우스트라아사나", sanskrit: "Eka Pada Ustrasana", cat: "backbend", dur: "", cue: "한 무릎 꿇고 앞무릎 세워 숙이기 · 한 팔 앞으로 뻗기", props: [] },
+  { id: "eka-pada-urdhva-ustrasana", name: "에카 파다 우르드바 우스트라아사나", sanskrit: "Eka Pada Urdhva Ustrasana", cat: "backbend", dur: "", cue: "무릎 꿇고 한 다리 위로 들어 손으로 잡기 · 한 손 바닥 짚기", props: [] },
+  { id: "utthita-dhanurasana", name: "우티타 다누라아사나", sanskrit: "Utthita Dhanurasana", cat: "hips", dur: "", cue: "한 무릎 꿇고 뒷발 잡아 활시위 당기듯 앞으로 기대기", props: [] },
+  { id: "king-arthurs-pose", name: "킹 아더 포즈", sanskrit: "King Arthur's Pose", cat: "hips", dur: "", cue: "무릎 꿇은 런지에서 뒷정강이 벽에 대고 두 팔 위로", props: ["벽"] },
+  { id: "kneeling-natarajasana-b", name: "무릎 꿇은 나타라자아사나 B", sanskrit: "Kneeling Natarajasana B", cat: "hips", dur: "", cue: "무릎 꿇고 뒷발 머리 위로 잡기 · 한 손 바닥 짚기", props: [] },
+  { id: "eka-pada-rajakapotasana-2", name: "에카 파다 라자카포타아사나 II", sanskrit: "Eka Pada Rajakapotasana II", cat: "backbend", dur: "", cue: "런지에서 뒷정강이 세워 머리 위로 발 잡기 · 왕비둘기 II", props: [] },
 ];
 
 const POS_MAP = {
@@ -3396,7 +3413,12 @@ const POS_MAP = {
   "ardha-dhanurasana-kneeling": "kneeling", "parivrtta-malasana": "standing", "parivrtta-baddha-konasana": "sitting", "parivrtta-dandasana": "sitting",
   "parivrtta-virasana": "kneeling", "purna-matsyendrasana": "sitting", "bharadvajasana-2": "sitting", "pasasana": "standing",
   "meru-vakrasana": "sitting", "parivrtta-padmasana": "sitting", "prapadasana": "standing", "ubhaya-padangusthasana": "sitting",
-  "chair-upavistha-parsva-uttanasana": "sitting"
+  "chair-upavistha-parsva-uttanasana": "sitting",
+  // ⑥ 닐링 자세 PDF 신규 16종
+  "ardha-kurmasana": "kneeling", "prasarita-virasana": "kneeling", "uttana-mandukasana": "kneeling", "ardha-mandalasana": "kneeling",
+  "udarakarshanasana": "kneeling", "baddha-anjaneyasana": "kneeling", "paryankasana": "kneeling", "laghu-vajrasana": "kneeling",
+  "raja-bhujangasana": "kneeling", "nahushasana": "kneeling", "eka-pada-ustrasana": "kneeling", "eka-pada-urdhva-ustrasana": "kneeling",
+  "utthita-dhanurasana": "kneeling", "king-arthurs-pose": "kneeling", "kneeling-natarajasana-b": "kneeling", "eka-pada-rajakapotasana-2": "kneeling",
 };
 POSES.forEach(p => {
   p.pos = POS_MAP[p.id] || "sitting";
