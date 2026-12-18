@@ -1977,16 +1977,16 @@
   .job-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
   .job-filters select { width: 100%; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 0.78rem; padding: 8px 6px; border-radius: 10px; min-width: 0; }
   /* 공고 종류(전체·공공기관·스튜디오) 한 줄 칩 */
-  .job-scope { display: flex; gap: 6px; margin-top: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .job-scope { display: flex; gap: 6px; margin-top: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   .job-scope::-webkit-scrollbar { display: none; }
   .job-scope-chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--border); background: var(--surface); color: var(--ink-muted); font-family: inherit; font-size: 0.74rem; font-weight: 800; padding: 6px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; line-height: 1.2; }
   .job-scope-chip .chip-ico { width: 18px; height: 18px; object-fit: contain; vertical-align: middle; flex: 0 0 auto; display: block; filter: drop-shadow(0 1px 1px rgba(70, 52, 38, 0.22)); }
-  .job-scope-chip.active .chip-ico { filter: brightness(1.4) saturate(1.15) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35)); }
+  .job-scope-chip.active .chip-ico { filter: brightness(1.22) saturate(1.1) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35)); }
   /* 대강 구분(전체·일반 채용·대강만)은 첫 줄이라 조금 도드라지게 */
-  .job-kind { margin-top: 8px; }
+  .job-kind { margin-top: 10px; }
   .job-kind .job-scope-chip { padding: 6px 11px; }
   .job-kind .job-scope-chip.active { background: var(--pay); border-color: var(--pay); color: var(--bg); }
-  .job-sport { margin-top: -2px; }
+  .job-sport { margin-top: 10px; }
   /* 360px 폰에서도 네 칩이 한 줄에 다 들어오게 조금 좁힌다 */
   .job-sport .job-scope-chip { padding: 5px 8px; font-size: 0.72rem; gap: 3px; }
   .job-sport .job-scope-chip .chip-ico { width: 17px; height: 17px; }
