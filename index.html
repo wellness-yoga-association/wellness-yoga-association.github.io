@@ -425,6 +425,83 @@
   }
   .palette-empty .prop-reset { margin-top: 10px; }
 
+  /* ---- 즐겨찾기 (자주 쓰는 동작 별표) ---- */
+  .fav-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: -2px 0 8px;
+    min-width: 0;
+  }
+  .fav-filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex: 0 0 auto;
+    min-height: 36px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink-muted);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  }
+  .fav-filter-chip .fav-count {
+    font-style: normal;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    opacity: 0.8;
+  }
+  .fav-filter-chip.on {
+    background: #FFF6DC;
+    border-color: #C99A2E;
+    color: #7A5A10;
+  }
+  .fav-filter-chip:active { transform: scale(0.97); }
+  .pose-fav-btn {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-muted);
+    font-size: 0.82rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    opacity: 0.85;
+  }
+  .pose-fav-btn::before {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 999px;
+  }
+  .pose-fav-btn.on {
+    background: #FFF6DC;
+    border-color: #D9A93A;
+    opacity: 1;
+  }
+  .pose-fav-btn:hover { opacity: 1; }
+  .pose-fav-btn:active { transform: scale(0.92); }
+  @media (prefers-color-scheme: dark) {
+    .fav-filter-chip.on { background: #3A2F14; border-color: #D9B45A; color: #F3D88A; }
+    .pose-fav-btn.on { background: #3A2F14; border-color: #D9B45A; }
+  }
+
   /* ---- 아사나 팔레트 ---- */
   .palette-grid {
     display: grid;
@@ -2436,6 +2513,10 @@
 
         <div class="tabs" id="tabs"></div>
 
+        <div class="fav-bar">
+          <button type="button" class="fav-filter-chip" id="favFilterBtn" aria-pressed="false" aria-label="즐겨찾기한 동작만 보기">⭐ 즐겨찾기 <span class="fav-count" id="favCount">(0)</span></button>
+        </div>
+
         <div class="prop-bar">
           <div class="prop-top">
             <div class="body-filter" id="bodyFilter" role="group" aria-label="도구 사용 여부">
@@ -3798,8 +3879,10 @@ function toggleProp(k) {
 function resetPropFilter() {
   bodyMode = 'all';
   Object.keys(propState).forEach(k => { delete propState[k]; });
+  favOnly = false;
   renderBodyFilter();
   renderPropChips();
+  updateFavFilterBtn();
   renderPalette();
 }
 
@@ -3820,6 +3903,12 @@ document.getElementById('bodyFilter').addEventListener('click', e => {
 });
 
 document.getElementById('propReset').addEventListener('click', resetPropFilter);
+
+document.getElementById('favFilterBtn').addEventListener('click', () => {
+  favOnly = !favOnly;
+  updateFavFilterBtn();
+  renderPalette();
+});
 
 function renderTabs() {
   const el = document.getElementById('tabs');
@@ -3847,24 +3936,91 @@ function updateTabs() {
   });
 }
 
+/* ── 자주 쓰는 동작 별표(즐겨찾기) ── */
+const K_FAV_POSES = 'yelli_fav_poses_v1';
+let favPoseIds = [];
+try {
+  const rawFav = localStorage.getItem(K_FAV_POSES);
+  const parsedFav = rawFav ? JSON.parse(rawFav) : [];
+  if (Array.isArray(parsedFav)) {
+    favPoseIds = parsedFav.filter(id => typeof id === 'string' && !!POSE_BY_ID[id]);
+    favPoseIds = favPoseIds.filter((id, i) => favPoseIds.indexOf(id) === i);
+  }
+} catch (e) { favPoseIds = []; }
+let favOnly = false;
+
+function isFavPose(id) { return favPoseIds.indexOf(id) >= 0; }
+
+function saveFavPoses() {
+  try { localStorage.setItem(K_FAV_POSES, JSON.stringify(favPoseIds)); } catch (e) {}
+}
+
+function updateFavFilterBtn() {
+  const btn = document.getElementById('favFilterBtn');
+  const cnt = document.getElementById('favCount');
+  if (cnt) cnt.textContent = `(${favPoseIds.length})`;
+  if (btn) {
+    btn.classList.toggle('on', favOnly);
+    btn.setAttribute('aria-pressed', favOnly ? 'true' : 'false');
+    btn.setAttribute('aria-label', favOnly ? `즐겨찾기한 동작만 보는 중 (${favPoseIds.length}개) · 누르면 전체 보기` : `즐겨찾기한 동작만 보기 (${favPoseIds.length}개)`);
+  }
+}
+
+function syncFavBtn(el, id, name) {
+  if (!el) return;
+  const on = isFavPose(id);
+  el.textContent = on ? '⭐' : '☆';
+  el.classList.toggle('on', on);
+  el.setAttribute('aria-pressed', on ? 'true' : 'false');
+  el.setAttribute('aria-label', (name ? name + ' ' : '') + (on ? '즐겨찾기 해제' : '즐겨찾기에 추가'));
+  el.title = on ? '즐겨찾기 해제' : '즐겨찾기에 추가';
+}
+
+function toggleFavPose(id, name) {
+  const i = favPoseIds.indexOf(id);
+  const on = i < 0;
+  if (on) favPoseIds.push(id); else favPoseIds.splice(i, 1);
+  saveFavPoses();
+  updateFavFilterBtn();
+  if (favOnly) {
+    renderPalette();
+  } else {
+    document.querySelectorAll(`#palette .pose-fav-btn[data-fav-id="${id}"]`).forEach(b => syncFavBtn(b, id, name));
+  }
+  showToast(on ? `${name || '동작'} 즐겨찾기에 추가했어요` : `${name || '동작'} 즐겨찾기에서 뺐어요`, 1500);
+}
+
 function renderPalette() {
+  updateFavFilterBtn();
   const el = document.getElementById('palette');
   const countEl = document.getElementById('paletteCount');
   const list = POSES.filter(p =>
-    (activeCat === 'all' || p.pos === activeCat) && matches(p, query) && propMatches(p)
+    (activeCat === 'all' || p.pos === activeCat) && matches(p, query) && propMatches(p) &&
+    (!favOnly || isFavPose(p.id))
   ).sort((a, b) => (POS_ORDER[a.pos] ?? 99) - (POS_ORDER[b.pos] ?? 99));
 
   const sel = selectedProps();
-  const filterTag = sel.length ? (sel.length === 1 ? sel[0] : `${sel.length}가지 도구`)
-    : bodyMode === 'bare' ? '맨몸' : '';
+  const filterTags = [];
+  if (favOnly) filterTags.push('⭐ 즐겨찾기');
+  if (sel.length) filterTags.push(sel.length === 1 ? sel[0] : `${sel.length}가지 도구`);
+  else if (bodyMode === 'bare') filterTags.push('맨몸');
+  const filterTag = filterTags.join(' · ');
   countEl.textContent = query
     ? `${list.length}동작 찾음`
     : filterTag ? `${list.length}동작 · ${filterTag}` : `${list.length}동작`;
 
   el.innerHTML = '';
   if (list.length === 0) {
+    let emptyMsg;
+    if (favOnly && favPoseIds.length === 0) {
+      emptyMsg = '자주 쓰는 동작의 ☆를 누르면 여기에 모여요';
+    } else if (query) {
+      emptyMsg = `‘${escapeHtml(query)}’ 검색 결과가 없어요. 다른 이름으로 찾아보세요.`;
+    } else {
+      emptyMsg = '조건에 맞는 동작이 없어요. 필터를 풀어 보세요.';
+    }
     el.innerHTML = `<div class="palette-empty" style="grid-column:1/-1;">
-      ${query ? `‘${escapeHtml(query)}’ 검색 결과가 없어요. 다른 이름으로 찾아보세요.` : '조건에 맞는 동작이 없어요. 필터를 풀어 보세요.'}
+      ${emptyMsg}
       <br><button class="prop-reset" id="paletteEmptyReset" type="button">필터 초기화</button>
     </div>`;
     document.getElementById('paletteEmptyReset').addEventListener('click', resetPropFilter);
@@ -3876,12 +4032,17 @@ function renderPalette() {
     const propLine = p.props.length
       ? `<div class="pose-chip-props">${escapeHtml(p.props.join('·'))}</div>`
       : '';
+    const favOn = isFavPose(p.id);
+    const favName = escapeHtml(p.name);
+    const favBtnHtml = `<span class="pose-fav-btn${favOn ? ' on' : ''}" data-fav-id="${escapeHtml(p.id)}" role="button" tabindex="0" aria-pressed="${favOn ? 'true' : 'false'}" aria-label="${favName} ${favOn ? '즐겨찾기 해제' : '즐겨찾기에 추가'}" title="${favOn ? '즐겨찾기 해제' : '즐겨찾기'}">${favOn ? '⭐' : '☆'}</span>`;
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'pose-chip' + (locked ? ' locked' : '');
+    card.dataset.poseId = p.id;
     card.innerHTML = locked
       ? `
       <span class="pose-lock" aria-hidden="true">🔒</span>
+      ${favBtnHtml}
       <span class="pose-img"></span>
       <div class="pose-chip-name">${escapeHtml(p.name)}</div>
       <div class="pose-chip-tag">${escapeHtml(CAT_LABEL[p.pos] || '')}</div>
@@ -3889,12 +4050,28 @@ function renderPalette() {
     `
       : `
       <span class="pose-info-btn" role="button" tabindex="0" title="자세 상세 보기" aria-label="자세 상세 보기">i</span>
+      ${favBtnHtml}
       <span class="pose-img"></span>
       <div class="pose-chip-name">${escapeHtml(p.name)}</div>
       <div class="pose-chip-tag">${escapeHtml(CAT_LABEL[p.pos] || '')}</div>
       ${propLine}
     `;
     spriteStyle(card.querySelector('.pose-img'), p);
+    const favBtn = card.querySelector('.pose-fav-btn');
+    if (favBtn) {
+      favBtn.addEventListener('click', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleFavPose(p.id, p.name);
+      });
+      favBtn.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          e.stopPropagation();
+          toggleFavPose(p.id, p.name);
+        }
+      });
+    }
     if (locked) {
       card.setAttribute('aria-label', `${p.name} · 전체 이용권에서 열려요`);
       card.addEventListener('click', () => openUpgrade('pose', p));
