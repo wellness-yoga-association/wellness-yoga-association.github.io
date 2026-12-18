@@ -41,6 +41,9 @@
     --accent: #6D528C;
     --on-accent: #FFFFFF;
     --radius: 16px;
+    --scrollbar-track: #EFE7F6;
+    --scrollbar-thumb: #8A6BB2;
+    --scrollbar-thumb-hover: #6E4E96;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -61,6 +64,9 @@
       --danger: #EA857A;
       --accent: #B89FD4;
       --on-accent: #18131E;
+      --scrollbar-track: #2E2638;
+      --scrollbar-thumb: #A688CE;
+      --scrollbar-thumb-hover: #C0A6E4;
     }
   }
 
@@ -75,6 +81,38 @@
     color: var(--ink);
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
     line-height: 1.45;
+  }
+
+  /* ---- 옐리 시그니처 보라 스크롤바 (모든 스크롤 영역) ---- */
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+    border-radius: 999px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+    min-height: 44px;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+  }
+  *::-webkit-scrollbar-corner {
+    background: var(--scrollbar-track);
+  }
+  /* Firefox 등 ::-webkit-scrollbar를 지원하지 않는 브라우저용 표준 속성 */
+  @supports not selector(::-webkit-scrollbar) {
+    html, body,
+    #palette, .palette-grid,
+    #icCard, .ic-wrap,
+    #interactiveCard, .interactive-frame,
+    .pose-modal, .up-modal, .inq-modal, .legal-modal, .nb-opt-list {
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+      scrollbar-width: thin;
+    }
   }
 
   .app {
