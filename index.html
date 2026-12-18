@@ -1711,14 +1711,14 @@
     padding: 8px 1px 6px; border-radius: 12px; cursor: pointer; min-width: 0; line-height: 1.15;
   }
   .nav-btn .nav-ico { display: grid; place-items: center; width: 26px; height: 26px; line-height: 1; opacity: 0.78; }
-  .nav-btn .nav-ico img { width: 24px; height: 24px; object-fit: contain; vertical-align: middle; display: block; }
+  .nav-btn .nav-ico img { width: 24px; height: 24px; object-fit: contain; vertical-align: middle; display: block; filter: drop-shadow(0 1px 1.5px rgba(70, 52, 38, 0.22)); }
   .nav-btn .nav-txt { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .nav-btn.active { color: var(--sage); background: var(--sage-soft); }
   .nav-btn.active .nav-ico { opacity: 1; }
   .nav-btn:active { transform: scale(0.97); }
 
   .tb-emoji { display: grid; place-items: center; font-size: 1.05rem; line-height: 1; background: var(--sage-soft); }
-  .tb-emoji img { width: 26px; height: 26px; object-fit: contain; vertical-align: middle; display: block; }
+  .tb-emoji img { width: 26px; height: 26px; object-fit: contain; vertical-align: middle; display: block; filter: drop-shadow(0 1px 1.5px rgba(70, 52, 38, 0.22)); }
   @media (min-width: 520px) { .tb-emoji img { width: 30px; height: 30px; } }
   .btn-sage { background: var(--sage); border-color: var(--sage); color: var(--bg); }
   .btn-sage:active { transform: scale(0.97); }
@@ -1980,7 +1980,7 @@
   .job-scope { display: flex; gap: 6px; margin-top: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   .job-scope::-webkit-scrollbar { display: none; }
   .job-scope-chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--border); background: var(--surface); color: var(--ink-muted); font-family: inherit; font-size: 0.74rem; font-weight: 800; padding: 6px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; line-height: 1.2; }
-  .job-scope-chip .chip-ico { width: 18px; height: 18px; object-fit: contain; vertical-align: middle; flex: 0 0 auto; display: block; }
+  .job-scope-chip .chip-ico { width: 18px; height: 18px; object-fit: contain; vertical-align: middle; flex: 0 0 auto; display: block; filter: drop-shadow(0 1px 1px rgba(70, 52, 38, 0.22)); }
   /* 대강 구분(전체·일반 채용·대강만)은 첫 줄이라 조금 도드라지게 */
   .job-kind { margin-top: 8px; }
   .job-kind .job-scope-chip { padding: 6px 11px; }
@@ -2127,7 +2127,7 @@
   }
   .hg-card:active { transform: scale(0.985); border-color: var(--sage); }
   .hg-ico { display: grid; place-items: center; width: 32px; height: 32px; font-size: 1.04rem; line-height: 1.25; }
-  .hg-ico img { width: 30px; height: 30px; object-fit: contain; vertical-align: middle; display: block; }
+  .hg-ico img { width: 30px; height: 30px; object-fit: contain; vertical-align: middle; display: block; filter: drop-shadow(0 1px 1.5px rgba(70, 52, 38, 0.22)); }
   .hg-t { margin-top: 2px; font-size: 0.82rem; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .hg-d { font-size: 0.63rem; font-weight: 600; color: var(--ink-muted); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
