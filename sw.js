@@ -1,5 +1,5 @@
 /* 옐리노트 오프라인 캐시 (루트 도메인 / 기준) */
-const CACHE = 'yelli-sequence-builder-v46';
+const CACHE = 'yelli-sequence-builder-v47';
 const ASSETS = [
   '/',
   '/index.html',
@@ -11,7 +11,19 @@ const ASSETS = [
   '/assets/sheet-core.jpg',
   '/assets/sheet-fold.jpg',
   '/assets/sheet-backbend.jpg',
-  '/assets/sheet-hips.jpg'
+  '/assets/sheet-hips.jpg',
+  '/assets/icons/nav-home.png',
+  '/assets/icons/nav-seq.png',
+  '/assets/icons/nav-notes.png',
+  '/assets/icons/nav-settle.png',
+  '/assets/icons/nav-jobs.png',
+  '/assets/icons/job-regular.png',
+  '/assets/icons/job-daegang.png',
+  '/assets/icons/job-public.png',
+  '/assets/icons/job-studio.png',
+  '/assets/icons/job-yoga.png',
+  '/assets/icons/job-pilates.png',
+  '/assets/icons/job-barre.png'
 ];
 
 self.addEventListener('install', (event) => {

@@ -1710,13 +1710,16 @@
     display: flex; flex-direction: column; align-items: center; gap: 3px;
     padding: 8px 1px 6px; border-radius: 12px; cursor: pointer; min-width: 0; line-height: 1.15;
   }
-  .nav-btn .nav-ico { font-size: 1.12rem; line-height: 1; opacity: 0.68; }
+  .nav-btn .nav-ico { display: grid; place-items: center; width: 26px; height: 26px; line-height: 1; opacity: 0.78; }
+  .nav-btn .nav-ico img { width: 24px; height: 24px; object-fit: contain; vertical-align: middle; display: block; }
   .nav-btn .nav-txt { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .nav-btn.active { color: var(--sage); background: var(--sage-soft); }
   .nav-btn.active .nav-ico { opacity: 1; }
   .nav-btn:active { transform: scale(0.97); }
 
   .tb-emoji { display: grid; place-items: center; font-size: 1.05rem; line-height: 1; background: var(--sage-soft); }
+  .tb-emoji img { width: 26px; height: 26px; object-fit: contain; vertical-align: middle; display: block; }
+  @media (min-width: 520px) { .tb-emoji img { width: 30px; height: 30px; } }
   .btn-sage { background: var(--sage); border-color: var(--sage); color: var(--bg); }
   .btn-sage:active { transform: scale(0.97); }
 
@@ -1976,14 +1979,16 @@
   /* 공고 종류(전체·공공기관·스튜디오) 한 줄 칩 */
   .job-scope { display: flex; gap: 6px; margin-top: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   .job-scope::-webkit-scrollbar { display: none; }
-  .job-scope-chip { flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface); color: var(--ink-muted); font-family: inherit; font-size: 0.74rem; font-weight: 800; padding: 6px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+  .job-scope-chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--border); background: var(--surface); color: var(--ink-muted); font-family: inherit; font-size: 0.74rem; font-weight: 800; padding: 6px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; line-height: 1.2; }
+  .job-scope-chip .chip-ico { width: 18px; height: 18px; object-fit: contain; vertical-align: middle; flex: 0 0 auto; display: block; }
   /* 대강 구분(전체·일반 채용·대강만)은 첫 줄이라 조금 도드라지게 */
   .job-kind { margin-top: 8px; }
   .job-kind .job-scope-chip { padding: 6px 11px; }
   .job-kind .job-scope-chip.active { background: var(--pay); border-color: var(--pay); color: var(--bg); }
   .job-sport { margin-top: -2px; }
   /* 360px 폰에서도 네 칩이 한 줄에 다 들어오게 조금 좁힌다 */
-  .job-sport .job-scope-chip { padding: 6px 10px; font-size: 0.72rem; }
+  .job-sport .job-scope-chip { padding: 5px 8px; font-size: 0.72rem; gap: 3px; }
+  .job-sport .job-scope-chip .chip-ico { width: 17px; height: 17px; }
   .job-more { display: block; width: 100%; margin: 14px 0 6px; padding: 13px 16px; border-radius: 14px;
     border: 1px dashed rgba(120, 140, 120, .55); background: transparent; color: var(--ink-2, #5b5b52);
     font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
@@ -2121,7 +2126,8 @@
     transition: border-color 0.15s ease, transform 0.1s ease;
   }
   .hg-card:active { transform: scale(0.985); border-color: var(--sage); }
-  .hg-ico { font-size: 1.04rem; line-height: 1.25; }
+  .hg-ico { display: grid; place-items: center; width: 32px; height: 32px; font-size: 1.04rem; line-height: 1.25; }
+  .hg-ico img { width: 30px; height: 30px; object-fit: contain; vertical-align: middle; display: block; }
   .hg-t { margin-top: 2px; font-size: 0.82rem; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .hg-d { font-size: 0.63rem; font-weight: 600; color: var(--ink-muted); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -2456,11 +2462,11 @@
 </script>
 <nav class="tabbar" role="tablist" aria-label="옐리노트 탭">
   <div class="tabbar-inner">
-    <button class="nav-btn active" type="button" role="tab" data-tab="home" aria-selected="true" aria-controls="view-home"><span class="nav-ico">🏠</span><span class="nav-txt">홈</span></button>
-    <button class="nav-btn" type="button" role="tab" data-tab="seq" aria-selected="false" aria-controls="view-seq"><span class="nav-ico">🧘‍♀️</span><span class="nav-txt">시퀀스</span></button>
-    <button class="nav-btn" type="button" role="tab" data-tab="notes" aria-selected="false" aria-controls="view-notes"><span class="nav-ico">📅</span><span class="nav-txt">수업노트</span></button>
-    <button class="nav-btn" type="button" role="tab" data-tab="settle" aria-selected="false" aria-controls="view-settle"><span class="nav-ico">💰</span><span class="nav-txt">정산</span></button>
-    <button class="nav-btn" type="button" role="tab" data-tab="jobs" aria-selected="false" aria-controls="view-jobs"><span class="nav-ico">📢</span><span class="nav-txt">공고</span></button>
+    <button class="nav-btn active" type="button" role="tab" data-tab="home" aria-selected="true" aria-controls="view-home"><span class="nav-ico"><img src="assets/icons/nav-home.png" alt="" aria-hidden="true"></span><span class="nav-txt">홈</span></button>
+    <button class="nav-btn" type="button" role="tab" data-tab="seq" aria-selected="false" aria-controls="view-seq"><span class="nav-ico"><img src="assets/icons/nav-seq.png" alt="" aria-hidden="true"></span><span class="nav-txt">시퀀스</span></button>
+    <button class="nav-btn" type="button" role="tab" data-tab="notes" aria-selected="false" aria-controls="view-notes"><span class="nav-ico"><img src="assets/icons/nav-notes.png" alt="" aria-hidden="true"></span><span class="nav-txt">수업노트</span></button>
+    <button class="nav-btn" type="button" role="tab" data-tab="settle" aria-selected="false" aria-controls="view-settle"><span class="nav-ico"><img src="assets/icons/nav-settle.png" alt="" aria-hidden="true"></span><span class="nav-txt">정산</span></button>
+    <button class="nav-btn" type="button" role="tab" data-tab="jobs" aria-selected="false" aria-controls="view-jobs"><span class="nav-ico"><img src="assets/icons/nav-jobs.png" alt="" aria-hidden="true"></span><span class="nav-txt">공고</span></button>
   </div>
 </nav>
 
@@ -2510,22 +2516,22 @@
   <div class="home-sec">기능 바로가기</div>
   <div class="home-grid">
     <button class="hg-card" type="button" data-go="seq">
-      <span class="hg-ico">🧘‍♀️</span>
+      <span class="hg-ico"><img src="assets/icons/nav-seq.png" alt="" aria-hidden="true"></span>
       <span class="hg-t">시퀀스 빌더</span>
       <span class="hg-d">지속 업데이트 아사나 · 4:5 저장</span>
     </button>
     <button class="hg-card" type="button" data-go="notes">
-      <span class="hg-ico">📅</span>
+      <span class="hg-ico"><img src="assets/icons/nav-notes.png" alt="" aria-hidden="true"></span>
       <span class="hg-t">수업 노트</span>
       <span class="hg-d">달력 · 시퀀스 연결</span>
     </button>
     <button class="hg-card" type="button" data-go="settle">
-      <span class="hg-ico">💰</span>
+      <span class="hg-ico"><img src="assets/icons/nav-settle.png" alt="" aria-hidden="true"></span>
       <span class="hg-t">수업 정산</span>
       <span class="hg-d">즐겨찾기 원터치 · 월 통계</span>
     </button>
     <button class="hg-card" type="button" data-go="jobs">
-      <span class="hg-ico">📢</span>
+      <span class="hg-ico"><img src="assets/icons/nav-jobs.png" alt="" aria-hidden="true"></span>
       <span class="hg-t">강사 공고</span>
       <span class="hg-d">지역 필터 · 매일 9시</span>
     </button>
@@ -2664,7 +2670,7 @@
   <div class="back-row"><button class="ar-back" type="button" id="arHomeBtn">← 홈으로</button></div>
   <header class="header">
     <div class="brand">
-      <div class="brand-thumb tb-emoji" role="img" aria-label="아로마">🌿</div>
+      <div class="brand-thumb tb-emoji" role="img" aria-label="아로마"><img src="assets/icons/job-yoga.png" alt="" aria-hidden="true"></div>
       <div>
         <h1>아로마 · 명상</h1>
         <p>블렌딩 매칭북 · 명상 멘트</p>
@@ -2755,7 +2761,7 @@
 <div class="app view" id="view-notes" data-view="notes" hidden>
   <header class="header">
     <div class="brand">
-      <div class="brand-thumb tb-emoji" role="img" aria-label="수업 노트">📅</div>
+      <div class="brand-thumb tb-emoji" role="img" aria-label="수업 노트"><img src="assets/icons/nav-notes.png" alt="" aria-hidden="true"></div>
       <div>
         <h1>수업 노트</h1>
         <p>날짜별 수업 기록 · 시퀀스 연결</p>
@@ -2830,7 +2836,7 @@
 <div class="app view" id="view-settle" data-view="settle" hidden>
   <header class="header">
     <div class="brand">
-      <div class="brand-thumb tb-emoji" role="img" aria-label="수업 정산">💰</div>
+      <div class="brand-thumb tb-emoji" role="img" aria-label="수업 정산"><img src="assets/icons/nav-settle.png" alt="" aria-hidden="true"></div>
       <div>
         <h1>수업 정산</h1>
         <p>즐겨찾기 한 번으로 기록 · 월별 집계</p>
@@ -2902,7 +2908,7 @@
 <div class="app view" id="view-jobs" data-view="jobs" hidden>
   <header class="header">
     <div class="brand">
-      <div class="brand-thumb tb-emoji" role="img" aria-label="강사 공고">📢</div>
+      <div class="brand-thumb tb-emoji" role="img" aria-label="강사 공고"><img src="assets/icons/nav-jobs.png" alt="" aria-hidden="true"></div>
       <div>
         <h1>강사 공고</h1>
         <p>요가 · 필라테스 모집 공고</p>
@@ -2930,19 +2936,19 @@
     </div>
     <div class="job-scope job-kind" id="jobKind" role="group" aria-label="채용 구분">
       <button type="button" class="job-scope-chip active" data-kind="" aria-pressed="true">전체</button>
-      <button type="button" class="job-scope-chip" data-kind="regular" aria-pressed="false">📋 일반 채용</button>
-      <button type="button" class="job-scope-chip" data-kind="daegang" aria-pressed="false">⚡ 대강만</button>
+      <button type="button" class="job-scope-chip" data-kind="regular" aria-pressed="false"><img class="chip-ico" src="assets/icons/job-regular.png" alt="" aria-hidden="true"> 일반 채용</button>
+      <button type="button" class="job-scope-chip" data-kind="daegang" aria-pressed="false"><img class="chip-ico" src="assets/icons/job-daegang.png" alt="" aria-hidden="true"> 대강만</button>
     </div>
     <div class="job-scope" id="jobScope" role="group" aria-label="공고 종류">
       <button type="button" class="job-scope-chip active" data-scope="">전체</button>
-      <button type="button" class="job-scope-chip" data-scope="public">🏛️ 공공기관</button>
-      <button type="button" class="job-scope-chip" data-scope="studio">🧘‍♀️ 스튜디오</button>
+      <button type="button" class="job-scope-chip" data-scope="public"><img class="chip-ico" src="assets/icons/job-public.png" alt="" aria-hidden="true"> 공공기관</button>
+      <button type="button" class="job-scope-chip" data-scope="studio"><img class="chip-ico" src="assets/icons/job-studio.png" alt="" aria-hidden="true"> 스튜디오</button>
     </div>
     <div class="job-scope job-sport" id="jobSport" role="group" aria-label="종목">
       <button type="button" class="job-scope-chip active" data-sport="" aria-pressed="true">종목 전체</button>
-      <button type="button" class="job-scope-chip" data-sport="요가" aria-pressed="false">🧘‍♀️ 요가</button>
-      <button type="button" class="job-scope-chip" data-sport="필라테스" aria-pressed="false">🤸‍♀️ 필라테스</button>
-      <button type="button" class="job-scope-chip" data-sport="바레" aria-pressed="false">🩰 바레</button>
+      <button type="button" class="job-scope-chip" data-sport="요가" aria-pressed="false"><img class="chip-ico" src="assets/icons/job-yoga.png" alt="" aria-hidden="true"> 요가</button>
+      <button type="button" class="job-scope-chip" data-sport="필라테스" aria-pressed="false"><img class="chip-ico" src="assets/icons/job-pilates.png" alt="" aria-hidden="true"> 필라테스</button>
+      <button type="button" class="job-scope-chip" data-sport="바레" aria-pressed="false"><img class="chip-ico" src="assets/icons/job-barre.png" alt="" aria-hidden="true"> 바레</button>
     </div>
     <div class="job-save-row">
       <button class="btn btn-sage" type="button" id="jobSaveRegion">내 지역 저장</button>
