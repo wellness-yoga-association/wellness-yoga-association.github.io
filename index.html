@@ -900,6 +900,11 @@
     min-height: 360px;
     display: flex;
     flex-direction: column;
+    /* 4:5 프레임 안에 동작이 많아도 잘리지 않고 안에서 세로 스크롤되게 */
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
   }
   .ic-head { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(111, 79, 145, 0.16); }
   .ic-title { font-size: 1rem; font-weight: 800; color: #261D30; line-height: 1.25; }
@@ -908,7 +913,7 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
-    flex: 1;
+    flex: 1 0 auto;
     align-content: start;
   }
   .ic-tile {
