@@ -618,8 +618,10 @@
 
   .pose-img {
     display: block;
-    width: 100%;
-    aspect-ratio: 4 / 4.1;
+    width: 78%;
+    max-width: 74px;
+    margin: 0 auto;
+    aspect-ratio: 4 / 5;
     border-radius: 10px;
     background-color: #FAF7F2;
     background-repeat: no-repeat;
@@ -2554,15 +2556,31 @@
   <div class="splash-credit">© YELLI · RATNA</div>
 </div>
 <script>
-/* 스플래시: 1.9초 보여 주고 0.45초 페이드아웃 · 화면을 한 번 탭하면 바로 사라진다. */
+/* 스플래시: 1.9초 보여 주고 0.45초 페이드아웃 · 화면을 한 번 탭하면 바로 사라진다.
+   같은 탭(세션)에서 곧바로 다시 열리는 경우(서비스 워커 업데이트로 인한 새로고침 포함)에는
+   3분 안에 다시 뜨지 않는다. */
 (function () {
   var el = document.getElementById('splashScreen');
-  if (!el) return;
+  var KEY = 'yelli_splash_ts', WINDOW = 3 * 60 * 1000;
+  var now = Date.now(), last = 0;
+  try { last = parseInt(sessionStorage.getItem(KEY) || '0', 10) || 0; } catch (e) { last = 0; }
+  function markDone() {
+    window.__yelliSplashDone = true;
+    try { window.dispatchEvent(new Event('yelli:splashdone')); } catch (e) {}
+  }
+  if (el && last && now - last >= 0 && now - last < WINDOW) {
+    if (el.parentNode) el.parentNode.removeChild(el);
+    markDone();
+    return;
+  }
+  if (!el) { markDone(); return; }
+  try { sessionStorage.setItem(KEY, String(now)); } catch (e) {}
   var HOLD = 1900, FADE = 450, done = false, hiding = false, timer;
   function remove() {
     if (done) return;
     done = true;
     if (el.parentNode) el.parentNode.removeChild(el);
+    markDone();
   }
   function hide(fast) {
     if (hiding || done) return;
@@ -8304,7 +8322,13 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!hadController || swReloaded) return;
     swReloaded = true;
-    location.reload();
+    // 스플래시가 떠 있는 도중에 갑자기 새로고침되지 않도록, 스플래시가 끝난 뒤에 새로고침한다.
+    // (새로고침된 화면에서는 sessionStorage 기록 덕분에 스플래시가 다시 뜨지 않는다.)
+    if (window.__yelliSplashDone) { location.reload(); return; }
+    let reloaded = false;
+    const reloadNow = () => { if (reloaded) return; reloaded = true; location.reload(); };
+    window.addEventListener('yelli:splashdone', reloadNow, { once: true });
+    setTimeout(reloadNow, 3000);
   });
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js')
