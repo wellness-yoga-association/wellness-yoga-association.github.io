@@ -906,6 +906,8 @@
     -webkit-overflow-scrolling: touch;
     touch-action: pan-y;
   }
+  /* 드래그 중 자동 스크롤이 잘 되도록 */
+  body.ic-drag-active .interactive-frame { scroll-behavior: auto; }
   .ic-head { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(111, 79, 145, 0.16); }
   .ic-title { font-size: 1rem; font-weight: 800; color: #261D30; line-height: 1.25; }
   .ic-sub { font-size: 0.75rem; color: #6E5D7E; margin-top: 2px; }
@@ -928,6 +930,10 @@
     text-align: center;
     cursor: pointer;
     transition: transform 0.12s, border-color 0.12s;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
   }
   .ic-tile:hover { border-color: var(--accent); transform: translateY(-1px); }
   .ic-tile-num {
@@ -941,17 +947,64 @@
     border-radius: 999px;
     padding: 1px 6px;
     line-height: 1.3;
+    z-index: 1;
   }
-  .ic-tile-moves {
+  .ic-tile-del {
     position: absolute;
     top: 3px;
     right: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(201, 74, 74, 0.32);
+    background: rgba(255, 255, 255, 0.95);
+    color: #C94A4A;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    touch-action: manipulation;
+  }
+  .ic-tile-del:hover, .ic-tile-del:active { background: #FDECEC; border-color: #C94A4A; }
+  .ic-tile-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 2px;
+    margin-top: 5px;
+  }
+  .ic-tile-grip {
+    width: 26px;
+    height: 20px;
+    border-radius: 6px;
+    border: 1px solid rgba(111, 79, 145, 0.18);
+    background: #F6F0FA;
+    color: #6F4F91;
+    font-size: 0.7rem;
+    line-height: 1;
+    padding: 0;
+    cursor: grab;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .ic-tile-grip:active { cursor: grabbing; background: #EFE7F7; }
+  .ic-tile-moves {
     display: flex;
     gap: 2px;
   }
   .ic-mv {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
     border-radius: 6px;
     border: 1px solid rgba(111, 79, 145, 0.22);
     background: rgba(255, 255, 255, 0.92);
@@ -964,6 +1017,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    touch-action: manipulation;
   }
   .ic-mv:disabled { opacity: 0.3; cursor: default; }
   .ic-tile-img {
@@ -971,9 +1025,35 @@
     aspect-ratio: 4 / 5;
     border-radius: 8px;
     background-repeat: no-repeat;
-    margin-top: 10px;
+    margin-top: 14px;
     margin-bottom: 4px;
+    pointer-events: none;
   }
+  /* 끌어서 순서 바꾸기 중인 원본 타일과 따라다니는 고스트 */
+  .ic-tile.ic-dragging-src {
+    opacity: 0.32;
+    border-style: dashed;
+    border-color: var(--accent);
+    transform: none !important;
+  }
+  .ic-ghost {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    margin: 0 !important;
+    opacity: 0.96;
+    border-color: var(--accent) !important;
+    box-shadow: 0 12px 28px rgba(60, 40, 80, 0.28);
+    transform: rotate(-2deg) scale(1.03);
+    transition: none !important;
+  }
+  body.ic-drag-active {
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grabbing;
+  }
+  body.ic-drag-active .ic-tile:hover { transform: none; }
+  body.ic-drag-active .ic-tile { transition: none; }
   .ic-tile-name {
     font-size: 0.7rem;
     font-weight: 700;
@@ -4493,13 +4573,14 @@ function renderPalette() {
 }
 
 function renderList() {
+  if (icDrag) icFinishDrag(true);
   const grid = document.getElementById('icGrid');
   const countEl = document.getElementById('seqCount');
   const titleEl = document.getElementById('icTitle');
   const subEl = document.getElementById('icSub');
   if (titleEl) titleEl.textContent = (document.getElementById('seqTitle')?.value || '').trim() || '모닝 빈야사 베이직';
   if (subEl) subEl.textContent = (document.getElementById('seqSub')?.value || '').trim() || '김해요가크루 · 라트나';
-  if (countEl) countEl.textContent = `${stateItems.length}동작 · 탭해서 순서/상세 수정`;
+  if (countEl) countEl.textContent = `${stateItems.length}동작 · 끌어서 순서 변경 · 탭해서 편집`;
   if (!grid) return;
   grid.innerHTML = '';
 
@@ -4512,18 +4593,30 @@ function renderList() {
     const pose = POSE_BY_ID[item.poseId] || POSES[0];
     const tile = document.createElement('div');
     tile.className = 'ic-tile';
+    tile.__item = item;
     tile.innerHTML = `
       <span class="ic-tile-num">${idx + 1}</span>
-      <div class="ic-tile-moves">
-        <button class="ic-mv prev" type="button" title="앞으로" ${idx === 0 ? 'disabled' : ''}>◀</button>
-        <button class="ic-mv next" type="button" title="뒤로" ${idx === stateItems.length - 1 ? 'disabled' : ''}>▶</button>
-      </div>
+      <button class="ic-tile-del" type="button" title="시퀀스에서 바로 삭제" aria-label="${escapeHtml(pose.name)} 시퀀스에서 삭제">×</button>
       <div class="ic-tile-img"></div>
       <div class="ic-tile-name">${escapeHtml(pose.name)}</div>
       ${(item.dur || '').trim() ? `<div class="ic-tile-dur">${escapeHtml(item.dur.trim())}</div>` : ''}
+      <div class="ic-tile-foot">
+        <button class="ic-tile-grip" type="button" title="끌어서 순서 이동 (길게 눌러도 돼요)" aria-label="${escapeHtml(pose.name)} 끌어서 순서 이동">⠿</button>
+        <div class="ic-tile-moves">
+          <button class="ic-mv prev" type="button" title="앞으로" aria-label="앞으로 이동" ${idx === 0 ? 'disabled' : ''}>◀</button>
+          <button class="ic-mv next" type="button" title="뒤로" aria-label="뒤로 이동" ${idx === stateItems.length - 1 ? 'disabled' : ''}>▶</button>
+        </div>
+      </div>
     `;
     spriteStyle(tile.querySelector('.ic-tile-img'), pose);
 
+    tile.querySelector('.ic-tile-del').addEventListener('click', e => {
+      e.stopPropagation();
+      e.preventDefault();
+      stateItems.splice(idx, 1);
+      saveItems(); renderList(); drawCard();
+      showToast('시퀀스에서 삭제했어요', 1500);
+    });
     tile.querySelector('.prev').addEventListener('click', e => {
       e.stopPropagation();
       if (idx === 0) return;
@@ -4536,10 +4629,259 @@ function renderList() {
       [stateItems[idx + 1], stateItems[idx]] = [stateItems[idx], stateItems[idx + 1]];
       saveItems(); renderList(); drawCard();
     });
+    icAttachTileDrag(tile, pose);
     tile.addEventListener('click', () => openPoseModal(pose, idx));
     grid.appendChild(tile);
   });
 }
+
+/* ── 시퀀스 카드 끌어서 순서 바꾸기 (Pointer Events: 마우스·터치 공용) ──
+   · 손잡이(⠿)를 누르면 마우스/터치 모두 즉시 들린다 (touch-action: none).
+   · 마우스로 카드 아무 곳이나 잡고 6px 이상 움직여도 드래그 시작.
+   · 터치로 카드 몸통을 450ms 길게 누르면 드래그 시작, 먼저 움직이면 스크롤에 양보.
+   · 끄는 동안 움직인 순서를 DOM에 바로 반영하고, 놓을 때 stateItems에 저장한다.
+   · 4:5 이미지 저장은 canvas로만 그리므로 이 컨트롤들은 PNG에 들어가지 않는다. */
+const IC_LONG_PRESS_MS = 450;
+let icDrag = null;
+let icSuppressClickUntil = 0;
+
+function icTilesInGrid() {
+  const grid = document.getElementById('icGrid');
+  return grid ? Array.from(grid.children).filter(el => el.classList && el.classList.contains('ic-tile')) : [];
+}
+
+function icUpdateTileNumbers() {
+  const tiles = icTilesInGrid();
+  tiles.forEach((t, i) => {
+    const num = t.querySelector('.ic-tile-num');
+    if (num) num.textContent = String(i + 1);
+    const prev = t.querySelector('.ic-mv.prev');
+    const next = t.querySelector('.ic-mv.next');
+    if (prev) prev.disabled = i === 0;
+    if (next) next.disabled = i === tiles.length - 1;
+  });
+}
+
+function icPreventTouchScroll(e) {
+  if (icDrag && icDrag.active && e.cancelable) e.preventDefault();
+}
+
+function icPreventContextMenu(e) {
+  if (icDrag && icDrag.active) e.preventDefault();
+}
+
+function icBeginDrag(ctx) {
+  if (icDrag !== ctx || ctx.active) return;
+  const tile = ctx.tile;
+  const rect = tile.getBoundingClientRect();
+  ctx.active = true;
+  ctx.offsetX = ctx.startX - rect.left;
+  ctx.offsetY = ctx.startY - rect.top;
+  ctx.width = rect.width;
+  ctx.height = rect.height;
+  ctx.startOrder = icTilesInGrid().map(t => t.__item);
+  const ghost = tile.cloneNode(true);
+  ghost.classList.remove('ic-dragging-src');
+  ghost.classList.add('ic-ghost');
+  ghost.setAttribute('aria-hidden', 'true');
+  ghost.style.width = rect.width + 'px';
+  ghost.style.height = rect.height + 'px';
+  ghost.style.left = rect.left + 'px';
+  ghost.style.top = rect.top + 'px';
+  document.body.appendChild(ghost);
+  ctx.ghost = ghost;
+  tile.classList.add('ic-dragging-src');
+  document.body.classList.add('ic-drag-active');
+  const grid = document.getElementById('icGrid');
+  if (grid) { try { grid.setPointerCapture(ctx.pointerId); } catch (e) {} }
+  document.addEventListener('touchmove', icPreventTouchScroll, { passive: false });
+  document.addEventListener('contextmenu', icPreventContextMenu);
+  window.addEventListener('blur', icOnWindowBlur);
+  if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
+  ctx.raf = requestAnimationFrame(icAutoScrollTick);
+}
+
+function icUpdateDragTarget(ctx, cx, cy) {
+  const grid = document.getElementById('icGrid');
+  if (!grid) return;
+  const tiles = Array.from(grid.children).filter(el => el.classList && el.classList.contains('ic-tile'));
+  if (tiles.length < 2) return;
+  let bestEl = null, bestDist = Infinity;
+  tiles.forEach(t => {
+    const r = t.getBoundingClientRect();
+    const tx = r.left + r.width / 2;
+    const ty = r.top + r.height / 2;
+    const d = (cx - tx) * (cx - tx) + (cy - ty) * (cy - ty);
+    if (d < bestDist) { bestDist = d; bestEl = t; }
+  });
+  const src = ctx.tile;
+  if (!bestEl || bestEl === src) return;
+  const curIdx = tiles.indexOf(src);
+  const tgtIdx = tiles.indexOf(bestEl);
+  if (curIdx < 0 || tgtIdx < 0 || tgtIdx === curIdx) return;
+  if (tgtIdx < curIdx) grid.insertBefore(src, bestEl);
+  else grid.insertBefore(src, bestEl.nextSibling);
+  icUpdateTileNumbers();
+}
+
+function icAutoScrollTick() {
+  const ctx = icDrag;
+  if (!ctx || !ctx.active) return;
+  const frame = document.getElementById('interactiveCard');
+  if (frame) {
+    const r = frame.getBoundingClientRect();
+    const edge = 42;
+    let dy = 0;
+    if (ctx.lastY < r.top + edge && ctx.lastY > r.top - 30) dy = -Math.ceil((r.top + edge - ctx.lastY) / 5);
+    else if (ctx.lastY > r.bottom - edge && ctx.lastY < r.bottom + 30) dy = Math.ceil((ctx.lastY - (r.bottom - edge)) / 5);
+    if (dy) {
+      const before = frame.scrollTop;
+      frame.scrollTop += Math.max(-12, Math.min(12, dy));
+      if (frame.scrollTop !== before && ctx.ghost) {
+        const gx = parseFloat(ctx.ghost.style.left) || 0;
+        const gy = parseFloat(ctx.ghost.style.top) || 0;
+        icUpdateDragTarget(ctx, gx + ctx.width / 2, gy + ctx.height / 2);
+      }
+    }
+  }
+  ctx.raf = requestAnimationFrame(icAutoScrollTick);
+}
+
+function icOnPointerMove(e) {
+  const ctx = icDrag;
+  if (!ctx || e.pointerId !== ctx.pointerId) return;
+  ctx.lastX = e.clientX;
+  ctx.lastY = e.clientY;
+  if (!ctx.active) {
+    const dist = Math.hypot(e.clientX - ctx.startX, e.clientY - ctx.startY);
+    if (ctx.pointerType === 'mouse') {
+      if (dist >= 6) icBeginDrag(ctx);
+    } else if (dist >= 10 && ctx.longPressTimer) {
+      // 길게 누르기 전에 움직이면 스크롤에 양보한다
+      clearTimeout(ctx.longPressTimer);
+      ctx.longPressTimer = null;
+    }
+  }
+  if (!ctx.active) return;
+  if (e.cancelable) e.preventDefault();
+  const gx = e.clientX - ctx.offsetX;
+  const gy = e.clientY - ctx.offsetY;
+  if (ctx.ghost) {
+    ctx.ghost.style.left = gx + 'px';
+    ctx.ghost.style.top = gy + 'px';
+  }
+  icUpdateDragTarget(ctx, gx + ctx.width / 2, gy + ctx.height / 2);
+}
+
+function icFinishDrag(cancelled) {
+  const ctx = icDrag;
+  if (!ctx) return;
+  if (ctx.longPressTimer) { clearTimeout(ctx.longPressTimer); ctx.longPressTimer = null; }
+  if (ctx.raf) { cancelAnimationFrame(ctx.raf); ctx.raf = null; }
+  window.removeEventListener('pointermove', icOnPointerMove, true);
+  window.removeEventListener('pointerup', icOnPointerUp, true);
+  window.removeEventListener('pointercancel', icOnPointerCancel, true);
+  window.removeEventListener('blur', icOnWindowBlur);
+  document.removeEventListener('touchmove', icPreventTouchScroll, { passive: false });
+  document.removeEventListener('contextmenu', icPreventContextMenu);
+  document.body.classList.remove('ic-drag-active');
+  if (ctx.ghost) ctx.ghost.remove();
+  if (ctx.tile) ctx.tile.classList.remove('ic-dragging-src');
+  const grid = document.getElementById('icGrid');
+  if (grid) {
+    try { if (grid.hasPointerCapture && grid.hasPointerCapture(ctx.pointerId)) grid.releasePointerCapture(ctx.pointerId); } catch (e) {}
+  }
+  icDrag = null;
+  if (ctx.active) {
+    icSuppressClickUntil = performance.now() + 350;
+    if (!cancelled) {
+      const newOrder = icTilesInGrid().map(t => t.__item);
+      const changed = newOrder.length === ctx.startOrder.length && newOrder.some((it, i) => it !== ctx.startOrder[i]);
+      if (changed) {
+        stateItems = newOrder;
+        saveItems();
+        drawCard();
+        renderList();
+        showToast('순서를 바꿨어요', 1400);
+        return;
+      }
+    }
+    renderList();
+    drawCard();
+  }
+}
+
+function icOnPointerUp(e) {
+  if (!icDrag || e.pointerId !== icDrag.pointerId) return;
+  icFinishDrag(false);
+}
+
+function icOnPointerCancel(e) {
+  if (!icDrag || e.pointerId !== icDrag.pointerId) return;
+  icFinishDrag(true);
+}
+
+function icOnWindowBlur() {
+  if (icDrag) icFinishDrag(true);
+}
+
+function icAttachTileDrag(tile) {
+  const startCandidate = (e, fromGrip) => {
+    if (icDrag) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const candidate = {
+      tile: tile,
+      pointerId: e.pointerId,
+      pointerType: e.pointerType || 'mouse',
+      startX: e.clientX,
+      startY: e.clientY,
+      lastX: e.clientX,
+      lastY: e.clientY,
+      fromGrip: !!fromGrip,
+      active: false,
+      longPressTimer: null,
+      raf: null,
+      ghost: null
+    };
+    icDrag = candidate;
+    window.addEventListener('pointermove', icOnPointerMove, true);
+    window.addEventListener('pointerup', icOnPointerUp, true);
+    window.addEventListener('pointercancel', icOnPointerCancel, true);
+    if (fromGrip) {
+      icBeginDrag(candidate);
+    } else if (candidate.pointerType !== 'mouse') {
+      candidate.longPressTimer = setTimeout(() => {
+        if (icDrag === candidate && !candidate.active) icBeginDrag(candidate);
+      }, IC_LONG_PRESS_MS);
+    }
+  };
+
+  tile.addEventListener('pointerdown', e => {
+    if (e.target.closest('button')) return;
+    startCandidate(e, false);
+  });
+  tile.addEventListener('contextmenu', e => e.preventDefault());
+
+  const grip = tile.querySelector('.ic-tile-grip');
+  if (grip) {
+    grip.addEventListener('pointerdown', e => {
+      e.stopPropagation();
+      startCandidate(e, true);
+    });
+    grip.addEventListener('click', e => e.stopPropagation());
+  }
+}
+
+(function initIcGridDragGuard() {
+  const grid = document.getElementById('icGrid');
+  if (!grid) return;
+  grid.addEventListener('click', e => {
+    if (performance.now() < icSuppressClickUntil) {
+      e.stopPropagation();
+      e.preventDefault();
+    }
+  }, true);
+})();
 
 function drawRoundedRect(ctx, x, y, w, h, r) {
   ctx.beginPath();
