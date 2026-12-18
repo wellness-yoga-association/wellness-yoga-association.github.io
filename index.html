@@ -1881,6 +1881,11 @@
 
   /* ---- 강사 공고 ---- */
   .job-banner { display: flex; gap: 7px; align-items: flex-start; background: var(--sage-soft); border: 1px solid var(--sage); color: var(--sage); border-radius: 12px; padding: 9px 11px; font-size: 0.7rem; font-weight: 700; line-height: 1.45; margin-bottom: 12px; }
+  .job-login-notice { display: flex; gap: 9px; align-items: flex-start; background: var(--pay-soft); border: 1px solid var(--pay); border-left: 4px solid var(--pay); border-radius: 12px; padding: 11px 13px; margin-bottom: 12px; }
+  .job-login-ico { flex: 0 0 auto; font-size: 1rem; line-height: 1.3; }
+  .job-login-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .job-login-txt b { font-size: 0.8rem; font-weight: 800; line-height: 1.4; color: var(--ink); letter-spacing: -0.01em; word-break: keep-all; }
+  .job-login-txt small { font-size: 0.67rem; font-weight: 700; line-height: 1.45; color: var(--ink-muted); word-break: keep-all; }
   .job-search { position: relative; margin-bottom: 8px; }
   .job-search input { width: 100%; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 0.82rem; padding: 9px 34px 9px 11px; border-radius: 11px; outline: none; min-width: 0; }
   .job-search input:focus { border-color: var(--sage); }
@@ -2826,6 +2831,13 @@
   </header>
 
   <div class="job-banner"><span>🕘</span><span>매일 오전 9시 자동 업데이트 · 호호요가 최근 1개월(30일) 기준 (마감 공고 자동 정리)</span></div>
+  <div class="job-login-notice" role="note" aria-label="호호요가 로그인 안내">
+    <span class="job-login-ico" aria-hidden="true">🔒</span>
+    <span class="job-login-txt">
+      <b>호호요가 공고는 호호요가 사이트 로그인 후 상세 확인·지원이 가능해요</b>
+      <small>‘공고 보기 ↗’를 누르면 호호요가 사이트로 이동해요.</small>
+    </span>
+  </div>
 
   <section class="panel">
     <div class="job-search">
