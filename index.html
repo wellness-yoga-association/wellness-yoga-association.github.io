@@ -3606,7 +3606,7 @@ const POSES = [
   { id: "garudasana-variation-1", name: "가루다사나 변형 1", sanskrit: "Garudasana Variation 1", cat: "hips", dur: "좌우 5호흡", cue: "독수리 다리·팔로 반쯤 앉아 상체 숙이기", props: [] },
   { id: "utthita-baddha-parsva-upavesana", name: "우티타 바다 파르스바 우파베사나", sanskrit: "Utthita Baddha Parsva Upavesana", cat: "hips", dur: "좌우 5호흡", cue: "사이드 런지에서 두 팔 등 뒤로 묶어 잡기", props: [] },
   { id: "utkatasana-wide-legs", name: "다리를 넓게 벌린 우트카타사나", sanskrit: "Utkatasana Wide Legs", cat: "hips", dur: "5 호흡", cue: "다리 넓게 벌려 의자 자세, 두 팔 위로 합장", props: [] },
-  { id: "utkata-konasana-heels-together-arms-up", name: "Utkata Konasana 발뒤꿈치 함께", sanskrit: "Utkata Konasana (Heels Together, Arms Up)", cat: "hips", dur: "5 호흡", cue: "발뒤꿈치 모아 무릎 벌리고 두 팔 위로 합장", props: [] },
+  { id: "utkata-konasana-heels-together-arms-up", name: "우트카타 코나아사나 발뒤꿈치 함께", sanskrit: "Utkata Konasana (Heels Together, Arms Up)", cat: "hips", dur: "5 호흡", cue: "발뒤꿈치 모아 무릎 벌리고 두 팔 위로 합장", props: [] },
   { id: "malasana-uttanasana-utthita-hasta", name: "말라사나 우타나사나 우티타 하스타", sanskrit: "Malasana Uttanasana Utthita Hasta", cat: "fold", dur: "5 호흡", cue: "쪼그려 앉아 상체 접고 두 팔 앞으로 길게 뻗기", props: [] },
   { id: "utkata-konasana-uttanasana-hasta", name: "웃카타 코나사나 우타나사나 하스타", sanskrit: "Utkata Konasana Uttanasana Hasta", cat: "fold", dur: "5 호흡", cue: "여신 자세에서 상체 접어 두 팔 아래로 늘어뜨리기", props: [] },
   { id: "sirsasana-2-konasana", name: "시르사사나 II 코나사나", sanskrit: "Sirsasana II Konasana", cat: "core", dur: "5 호흡", cue: "삼각대 물구나무에서 두 다리 넓게 벌리기", props: [] },
@@ -3635,6 +3635,57 @@ const POSES = [
   { id: "parsva-supta-bharmanasana", name: "파르스바 숩타 바르마나사나", sanskrit: "Parsva Supta Bharmanasana", cat: "hips", dur: "좌우 5호흡", cue: "옆으로 기울여 네발 테이블 자세", props: [] },
   { id: "bahu-vasisthasana-basic", name: "바후 바시스타사나 (기본형)", sanskrit: "Bahu Vasisthasana (Basic)", cat: "core", dur: "좌우 5호흡", cue: "전완 사이드 플랭크, 위 팔 하늘로 곧게", props: [] },
   { id: "bahu-vasisthasana-arms-down", name: "팔꿈치 바시스타사나 (팔 아래로)", sanskrit: "Bahu Vasisthasana (Arms Down)", cat: "core", dur: "좌우 5호흡", cue: "전완 사이드 플랭크, 위 팔 몸 옆으로 내리기", props: [] },
+  // ── 프론(엎드린 자세) 신규 42종 (500 → 542) ──
+  // ① 엎드린 이완 변형
+  { id: "jestikasana", name: "제스티카아사나", sanskrit: "Jestikasana", cat: "hips", dur: "1분", cue: "엎드려 팔 앞에 포개 머리 대고 쉬기 · 편안한 이완", props: [] },
+  { id: "guha-uras-advasana", name: "구하 우라스 아드바아사나", sanskrit: "Guha Uras Advasana", cat: "hips", dur: "1분", cue: "엎드려 두 팔 머리 위로 길게 뻗어 이마 대기 · 뻗은 이완", props: [] },
+  { id: "advasana-chin-lift-arms-wide", name: "턱 들고 팔 벌린 아드바아사나", sanskrit: "Advasana Variation (Chin Lift, Arms Wide)", cat: "hips", dur: "5 호흡", cue: "엎드려 두 팔 T자로 넓게 벌리고 턱 살짝 들어 가슴 열기", props: [] },
+  { id: "bolster-advasana", name: "볼스터를 사용한 아드바아사나", sanskrit: "Advasana with Bolster", cat: "hips", dur: "1분", cue: "배·골반 아래 볼스터 받치고 길게 쉬기", props: ["볼스터"] },
+  { id: "bolster-salamba-makarasana", name: "볼스터를 사용한 살람바 마카라아사나", sanskrit: "Salamba Makarasana with Bolster", cat: "hips", dur: "1분", cue: "가슴 아래 볼스터 받치고 팔 포개 엎드려 쉬기", props: ["볼스터"] },
+  { id: "wall-makarasana-knees-bent", name: "벽을 사용한 마카라아사나", sanskrit: "Makarasana (Knees Bent, Feet at Wall)", cat: "hips", dur: "1분", cue: "무릎 굽혀 발바닥 벽에 대고 엎드려 쉬기", props: ["벽"] },
+  // ② 스핑크스·코브라 — 소품 서포트
+  { id: "bolster-sphinx-chest", name: "가슴 아래 볼스터를 받친 살람바 부장가아사나", sanskrit: "Salamba Bhujangasana with Bolster under Chest", cat: "backbend", dur: "5 호흡", cue: "가슴 아래 볼스터 받치고 팔 앞으로 뻗은 낮은 스핑크스", props: ["볼스터"] },
+  { id: "block-bolster-salamba-bhujangasana", name: "블록과 볼스터를 사용한 살람바 부장가아사나", sanskrit: "Salamba Bhujangasana with Block and Bolster", cat: "backbend", dur: "5 호흡", cue: "가슴 아래 블록, 허벅지 아래 볼스터 받치고 상체 들기", props: ["블록", "볼스터"] },
+  { id: "block-forehead-sphinx", name: "이마 아래 블록을 받친 살람바 부장가아사나", sanskrit: "Salamba Bhujangasana with Block under Forehead", cat: "backbend", dur: "1분", cue: "이마를 블록에 대고 목·어깨 내려놓기", props: ["블록"] },
+  { id: "elbow-strap-salamba-bhujangasana", name: "팔꿈치 스트랩을 사용한 살람바 부장가아사나", sanskrit: "Salamba Bhujangasana with Elbow Strap", cat: "backbend", dur: "5 호흡", cue: "스트랩으로 팔꿈치 묶어 스핑크스 유지", props: ["스트랩"] },
+  { id: "wall-sphinx", name: "벽을 사용한 살람바 부장가아사나", sanskrit: "Salamba Bhujangasana at Wall", cat: "backbend", dur: "5 호흡", cue: "발끝 벽에 대고 미며 가슴 들기 · 허벅지 활성화", props: ["벽"] },
+  { id: "blanket-roll-hips-sphinx", name: "담요를 사용한 살람바 부장가아사나", sanskrit: "Salamba Bhujangasana with Rolled Blanket under Hips", cat: "backbend", dur: "1분", cue: "담요를 말아 엉덩이 아래 받치고 스핑크스", props: ["담요"] },
+  { id: "bolster-chest-hips-sphinx", name: "볼스터로 가슴·엉덩이를 받친 살람바 부장가아사나", sanskrit: "Salamba Bhujangasana with Bolster under Chest and Hips", cat: "backbend", dur: "5 호흡", cue: "가슴과 엉덩이 아래 볼스터 받쳐 상체 들기", props: ["볼스터"] },
+  { id: "blanket-bolster-bhujangasana", name: "담요와 볼스터를 사용한 부장가아사나", sanskrit: "Bhujangasana with Blanket under Thighs and Bolster under Hips", cat: "backbend", dur: "5 호흡", cue: "허벅지 아래 담요, 엉덩이 아래 볼스터 받치고 코브라", props: ["담요", "볼스터"] },
+  // ③ 개구리·반개구리 — 소품
+  { id: "bolster-ardha-bhekasana", name: "볼스터로 가슴을 받친 아르다 베카아사나", sanskrit: "Supported Ardha Bhekasana", cat: "backbend", dur: "좌우 1분", cue: "가슴 아래 볼스터 받치고 한쪽 다리 반개구리로 열기", props: ["볼스터"] },
+  { id: "bolster-bhekasana", name: "볼스터로 가슴을 받친 베카아사나", sanskrit: "Bhekasana with Chest Cushion", cat: "backbend", dur: "1분", cue: "가슴 아래 볼스터 받치고 두 무릎 굽힌 개구리", props: ["볼스터"] },
+  { id: "blanket-salamba-bhekasana", name: "담요를 사용한 살람바 베카아사나", sanskrit: "Salamba Bhekasana with Blanket", cat: "backbend", dur: "1분", cue: "담요를 접어 배 아래 받치고 개구리로 이마 대기", props: ["담요"] },
+  // ④ 메뚜기·활 — 소품
+  { id: "bolster-blanket-ardha-salabhasana", name: "볼스터와 담요를 사용한 아르다 살라바아사나", sanskrit: "Ardha Salabhasana with Bolster and Blanket", cat: "backbend", dur: "5 호흡", cue: "다리 아래 볼스터·담요 받치고 반메뚜기", props: ["볼스터", "담요"] },
+  { id: "bolster-salabhasana", name: "볼스터를 사용한 살라바아사나", sanskrit: "Salabhasana with Bolster under Belly", cat: "backbend", dur: "5 호흡", cue: "배 아래 볼스터 받치고 팔다리 들어 올리기", props: ["볼스터"] },
+  { id: "bolster-dhanurasana", name: "볼스터를 사용한 다누라아사나", sanskrit: "Dhanurasana with Bolster under Hips", cat: "backbend", dur: "5 호흡", cue: "골반 아래 볼스터 받치고 활 자세", props: ["볼스터"] },
+  { id: "block-dhanurasana", name: "블록을 사용한 다누라아사나", sanskrit: "Dhanurasana with Block under Chest", cat: "backbend", dur: "5 호흡", cue: "가슴 아래 블록 받치고 활 자세", props: ["블록"] },
+  { id: "strap-dhanurasana", name: "스트랩을 사용한 다누라아사나", sanskrit: "Dhanurasana with Strap", cat: "backbend", dur: "5 호흡", cue: "발목에 스트랩 걸어 잡고 활 자세", props: ["스트랩"] },
+  { id: "strap-eka-pada-bhujangasana", name: "스트랩을 사용한 에카 파다 부장가아사나", sanskrit: "Eka Pada Bhujangasana with Strap", cat: "backbend", dur: "좌우 5호흡", cue: "전완 대고 한 발 스트랩으로 잡아 들어 올리기", props: ["스트랩"] },
+  // ⑤ 코브라·스핑크스 — 팔·다리 변형
+  { id: "hands-lifted-bhujangasana", name: "손을 든 부장가아사나", sanskrit: "Bhujangasana (Hands Lifted)", cat: "backbend", dur: "5 호흡", cue: "손 바닥 떼고 등 힘으로 상체 들기", props: [] },
+  { id: "hasta-garudasana-bhujangasana", name: "부장가아사나 하스타 가루다아사나", sanskrit: "Bhujangasana Hasta Garudasana", cat: "backbend", dur: "좌우 5호흡", cue: "코브라에서 두 팔 독수리 팔로 꼬아 어깨 열기", props: [] },
+  { id: "prasarita-pada-bhujangasana", name: "다리를 넓게 벌린 부장가아사나", sanskrit: "Bhujangasana Prasarita Pada", cat: "backbend", dur: "5 호흡", cue: "다리 넓게 벌리고 코브라로 가슴 들기", props: [] },
+  { id: "knees-bent-sphinx", name: "무릎 굽힌 살람바 부장가아사나", sanskrit: "Salamba Bhujangasana with Knees Bent", cat: "backbend", dur: "5 호흡", cue: "전완 대고 무릎 굽혀 정강이 세우기", props: [] },
+  { id: "quad-stretch-sphinx", name: "대퇴사두 스트레칭 살람바 부장가아사나", sanskrit: "Sphinx Quad Stretch", cat: "backbend", dur: "좌우 5호흡", cue: "스핑크스에서 한쪽 발 잡아 대퇴사두 늘리기", props: [] },
+  { id: "garudasana-legs-sphinx", name: "가루다 다리 살람바 부장가아사나", sanskrit: "Salamba Bhujangasana Garudasana Legs", cat: "backbend", dur: "좌우 5호흡", cue: "스핑크스에서 두 다리 독수리 다리로 꼬기", props: [] },
+  // ⑥ 메뚜기 변형
+  { id: "opposite-arm-leg-salabhasana", name: "반대 팔·다리 살라바아사나", sanskrit: "Salabhasana Variation (Opposite Arm and Leg)", cat: "backbend", dur: "좌우 5호흡", cue: "반대쪽 팔과 다리 함께 들어 교차 코어 강화", props: [] },
+  { id: "hands-behind-head-salabhasana", name: "손 머리 뒤 살라바아사나", sanskrit: "Salabhasana with Hands behind Head", cat: "backbend", dur: "5 호흡", cue: "손 머리 뒤에 얹고 가슴·다리 들기", props: [] },
+  { id: "arms-raised-salabhasana", name: "팔 머리 위 살라바아사나", sanskrit: "Salabhasana with Arms Raised", cat: "backbend", dur: "5 호흡", cue: "두 팔 머리 위로 뻗어 엎드려 들기 · 슈퍼맨", props: [] },
+  { id: "cactus-arms-salabhasana", name: "선인장 팔 살라바아사나", sanskrit: "Salabhasana Hasta Vimanasana", cat: "backbend", dur: "5 호흡", cue: "팔 90도 굽힌 선인장 팔로 메뚜기", props: [] },
+  { id: "prasarita-pada-salabhasana", name: "프라사리타 파다 살라바아사나", sanskrit: "Prasarita Pada Salabhasana", cat: "backbend", dur: "5 호흡", cue: "다리 넓게 벌려 메뚜기로 들어 올리기", props: [] },
+  // ⑦ 플랭크 변형
+  { id: "eka-hasta-phalakasana", name: "에카 하스타 팔라카아사나", sanskrit: "Eka Hasta Phalakasana", cat: "core", dur: "좌우 5호흡", cue: "한 손 플랭크에서 반대 팔 앞으로 뻗기", props: [] },
+  { id: "eka-pada-phalakasana", name: "에카 파다 팔라카아사나", sanskrit: "Eka Pada Phalakasana", cat: "core", dur: "좌우 5호흡", cue: "플랭크에서 한쪽 다리 뒤로 들어 올리기", props: [] },
+  { id: "eka-pada-eka-hasta-phalakasana", name: "에카 파다 에카 하스타 팔라카아사나", sanskrit: "Phalakasana Eka Pada Eka Hasta", cat: "core", dur: "좌우 5호흡", cue: "한 팔 앞으로, 반대 다리 뒤로 뻗은 플랭크", props: [] },
+  { id: "eka-hasta-prstha-phalakasana", name: "에카 하스타 프르슈타 팔라카아사나", sanskrit: "Phalakasana Eka Hasta Prstha", cat: "core", dur: "좌우 5호흡", cue: "한 손을 등 뒤에 얹은 플랭크", props: [] },
+  { id: "prasarita-pada-phalakasana", name: "프라사리타 파다 팔라카아사나", sanskrit: "Prasarita Pada Phalakasana", cat: "core", dur: "5 호흡", cue: "다리 넓게 벌린 플랭크로 코어 안정", props: [] },
+  // ⑧ 도마뱀 변형
+  { id: "block-forearms-utthan-pristhasana", name: "블록을 사용한 웃단 프리스타아사나", sanskrit: "Utthan Pristhasana with Forearms on Block", cat: "hips", dur: "좌우 1분", cue: "팔꿈치 아래 블록 받치고 도마뱀으로 고관절 열기", props: ["블록"] },
+  { id: "block-foot-utthan-pristhasana", name: "블록 위에 발을 올린 웃단 프리스타아사나", sanskrit: "Utthan Pristhasana Variation (Foot on Block)", cat: "hips", dur: "좌우 1분", cue: "앞발을 블록에 올리고 도마뱀으로 골반 내리기", props: ["블록"] },
+  { id: "hasta-vimanasana-utthan-pristhasana", name: "웃단 프리스타아사나 하스타 비마나아사나", sanskrit: "Utthan Pristhasana Hasta Vimanasana", cat: "hips", dur: "좌우 1분", cue: "도마뱀에서 뒤발 잡아 가슴 활짝 열기 · 비행기 팔", props: [] },
 ];
 
 const POS_MAP = {
@@ -3833,7 +3884,19 @@ const POS_MAP = {
   "parsva-pindasana": "lying", "parsva-urdhva-padmasana": "lying", "parsva-karnapidasana": "lying", "halasana-knees-bent-variation": "lying",
   "vasisthasana-twisting-arms-overhead": "arm-balance", "vasisthasana-pada-garudasana": "arm-balance", "vasisthasana-janu-variation": "arm-balance", "ardha-parsva-dhanurasana": "side-lying",
   "parsva-garbhasana-b": "side-lying", "side-pose-both-legs-raised": "side-lying", "shukti-asana-samyojita-janu-pada": "side-lying", "parsva-supta-bharmanasana": "side-lying",
-  "bahu-vasisthasana-basic": "arm-balance", "bahu-vasisthasana-arms-down": "arm-balance"
+  "bahu-vasisthasana-basic": "arm-balance", "bahu-vasisthasana-arms-down": "arm-balance",
+  // 프론 신규 42종
+  "jestikasana": "prone", "guha-uras-advasana": "prone", "advasana-chin-lift-arms-wide": "prone", "bolster-advasana": "prone",
+  "bolster-salamba-makarasana": "prone", "wall-makarasana-knees-bent": "prone", "bolster-sphinx-chest": "prone", "block-bolster-salamba-bhujangasana": "prone",
+  "block-forehead-sphinx": "prone", "elbow-strap-salamba-bhujangasana": "prone", "wall-sphinx": "prone", "blanket-roll-hips-sphinx": "prone",
+  "bolster-chest-hips-sphinx": "prone", "blanket-bolster-bhujangasana": "prone", "bolster-ardha-bhekasana": "prone", "bolster-bhekasana": "prone",
+  "blanket-salamba-bhekasana": "prone", "bolster-blanket-ardha-salabhasana": "prone", "bolster-salabhasana": "prone", "bolster-dhanurasana": "prone",
+  "block-dhanurasana": "prone", "strap-dhanurasana": "prone", "strap-eka-pada-bhujangasana": "prone", "hands-lifted-bhujangasana": "prone",
+  "hasta-garudasana-bhujangasana": "prone", "prasarita-pada-bhujangasana": "prone", "knees-bent-sphinx": "prone", "quad-stretch-sphinx": "prone",
+  "garudasana-legs-sphinx": "prone", "opposite-arm-leg-salabhasana": "prone", "hands-behind-head-salabhasana": "prone", "arms-raised-salabhasana": "prone",
+  "cactus-arms-salabhasana": "prone", "prasarita-pada-salabhasana": "prone", "eka-hasta-phalakasana": "prone", "eka-pada-phalakasana": "prone",
+  "eka-pada-eka-hasta-phalakasana": "prone", "eka-hasta-prstha-phalakasana": "prone", "prasarita-pada-phalakasana": "prone", "block-forearms-utthan-pristhasana": "prone",
+  "block-foot-utthan-pristhasana": "prone", "hasta-vimanasana-utthan-pristhasana": "prone"
 };
 POSES.forEach(p => {
   p.pos = POS_MAP[p.id] || "sitting";
