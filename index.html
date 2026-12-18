@@ -44,6 +44,9 @@
     --scrollbar-track: #EFE7F6;
     --scrollbar-thumb: #8A6BB2;
     --scrollbar-thumb-hover: #6E4E96;
+    --main-scrollbar-track: #E9DDF5;
+    --main-scrollbar-thumb: #6E4E96;
+    --main-scrollbar-thumb-hover: #55387B;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -67,6 +70,9 @@
       --scrollbar-track: #2E2638;
       --scrollbar-thumb: #A688CE;
       --scrollbar-thumb-hover: #C0A6E4;
+      --main-scrollbar-track: #2E2638;
+      --main-scrollbar-thumb: #A688CE;
+      --main-scrollbar-thumb-hover: #C0A6E4;
     }
   }
 
@@ -103,6 +109,28 @@
   *::-webkit-scrollbar-corner {
     background: var(--scrollbar-track);
   }
+  /* ---- 바깥쪽(페이지 전체) 메인 스크롤바: 12px로 더 두껍고 선명하게 ---- */
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  html::-webkit-scrollbar-track,
+  body::-webkit-scrollbar-track {
+    background: var(--main-scrollbar-track);
+  }
+  html::-webkit-scrollbar-thumb,
+  body::-webkit-scrollbar-thumb {
+    background: var(--main-scrollbar-thumb);
+  }
+  html::-webkit-scrollbar-thumb:hover,
+  body::-webkit-scrollbar-thumb:hover {
+    background: var(--main-scrollbar-thumb-hover);
+  }
+  html::-webkit-scrollbar-corner,
+  body::-webkit-scrollbar-corner {
+    background: var(--main-scrollbar-track);
+  }
   /* Firefox 등 ::-webkit-scrollbar를 지원하지 않는 브라우저용 표준 속성 */
   @supports not selector(::-webkit-scrollbar) {
     html, body,
@@ -112,6 +140,10 @@
     .pose-modal, .up-modal, .inq-modal, .legal-modal, .nb-opt-list {
       scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
       scrollbar-width: thin;
+    }
+    html {
+      scrollbar-width: auto;
+      scrollbar-color: var(--main-scrollbar-thumb) var(--main-scrollbar-track);
     }
   }
 
