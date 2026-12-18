@@ -1,5 +1,5 @@
 /* 옐리노트 오프라인 캐시 (루트 도메인 / 기준) */
-const CACHE = 'yelli-sequence-builder-v50';
+const CACHE = 'yelli-sequence-builder-v51';
 const ASSETS = [
   '/',
   '/index.html',
@@ -12,18 +12,18 @@ const ASSETS = [
   '/assets/sheet-fold.jpg',
   '/assets/sheet-backbend.jpg',
   '/assets/sheet-hips.jpg',
-  '/assets/icons/v2/nav-home.png',
-  '/assets/icons/v2/nav-seq.png',
-  '/assets/icons/v2/nav-notes.png',
-  '/assets/icons/v2/nav-settle.png',
-  '/assets/icons/v2/nav-jobs.png',
-  '/assets/icons/v2/job-regular.png',
-  '/assets/icons/v2/job-daegang.png',
-  '/assets/icons/v2/job-public.png',
-  '/assets/icons/v2/job-studio.png',
-  '/assets/icons/v2/job-yoga.png',
-  '/assets/icons/v2/job-pilates.png',
-  '/assets/icons/v2/job-barre.png'
+  '/assets/icons/v3/nav-home.png',
+  '/assets/icons/v3/nav-seq.png',
+  '/assets/icons/v3/nav-notes.png',
+  '/assets/icons/v3/nav-settle.png',
+  '/assets/icons/v3/nav-jobs.png',
+  '/assets/icons/v3/job-regular.png',
+  '/assets/icons/v3/job-daegang.png',
+  '/assets/icons/v3/job-public.png',
+  '/assets/icons/v3/job-studio.png',
+  '/assets/icons/v3/job-yoga.png',
+  '/assets/icons/v3/job-pilates.png',
+  '/assets/icons/v3/job-barre.png'
 ];
 
 self.addEventListener('install', (event) => {
