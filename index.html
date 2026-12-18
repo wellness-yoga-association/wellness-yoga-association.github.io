@@ -488,10 +488,9 @@
     cursor: pointer;
   }
   .pose-chip-props {
-    font-size: 0.62rem;
+    font-size: 0.58rem;
     font-weight: 700;
-    line-height: 1.25;
-    margin-top: 1px;
+    line-height: 1.15;
     color: var(--lavender-deep);
     word-break: keep-all;
   }
@@ -603,10 +602,11 @@
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 7px 6px 8px;
+    padding: 4px 5px 5px;
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 2px;
     text-align: center;
     cursor: pointer;
     font-family: inherit;
@@ -619,27 +619,30 @@
   .pose-img {
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 4 / 4.1;
     border-radius: 10px;
     background-color: #FAF7F2;
     background-repeat: no-repeat;
-    margin-bottom: 5px;
   }
 
   .pose-chip-name {
-    font-size: 0.74rem;
+    font-size: 0.69rem;
     font-weight: 700;
     color: var(--ink);
-    line-height: 1.24;
+    line-height: 1.18;
     word-break: keep-all;
     max-width: 100%;
     overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
   }
 
   .pose-chip-tag {
-    font-size: 0.65rem;
+    font-size: 0.61rem;
+    line-height: 1.15;
     color: var(--sage);
-    margin-top: 2px;
   }
 
   .palette-empty {
