@@ -1,5 +1,5 @@
 /* 옐리노트 오프라인 캐시 (루트 도메인 / 기준) */
-const CACHE = 'yelli-sequence-builder-v61';
+const CACHE = 'yelli-sequence-builder-v62';
 const ASSETS = [
   '/',
   '/index.html',
@@ -14,6 +14,7 @@ const ASSETS = [
   '/assets/sheet-hips.jpg',
   '/assets/icons/v3/nav-home.png',
   '/assets/icons/v3/nav-seq.png',
+  '/assets/icons/v3/nav-healing.png',
   '/assets/icons/v3/nav-notes.png',
   '/assets/icons/v3/nav-settle.png',
   '/assets/icons/v3/nav-jobs.png',
