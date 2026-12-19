@@ -1863,6 +1863,51 @@
   }
   .home-backup .bk-cf-btn:active { transform: scale(0.97); }
   .home-backup .bk-cf-btn.danger { background: var(--danger); border-color: var(--danger); color: var(--bg); }
+  /* 사용 방법 보기 (v61) */
+  .home-backup .bk-guide-toggle {
+    appearance: none; display: flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; min-width: 0; padding: 9px 10px; cursor: pointer;
+    border: 1px dashed var(--lavender); border-radius: 12px;
+    background: var(--surface); color: var(--lavender-deep); font-family: inherit;
+    font-size: 0.75rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2;
+  }
+  .home-backup .bk-guide-toggle:active { transform: scale(0.985); }
+  .home-backup .bk-guide-toggle:focus-visible { outline: 2px solid var(--lavender); outline-offset: 2px; }
+  .home-backup .bk-guide-toggle[aria-expanded="true"] { background: var(--lavender-soft); border-style: solid; }
+  .home-backup .bk-guide-caret { display: inline-block; font-size: 0.68rem; line-height: 1; transition: transform 0.18s ease; }
+  .home-backup .bk-guide-toggle[aria-expanded="true"] .bk-guide-caret { transform: rotate(180deg); }
+  .home-backup .bk-guide {
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 11px 11px 10px; border-radius: 12px;
+    background: var(--surface); border: 1px solid var(--border);
+  }
+  .home-backup .bk-guide[hidden] { display: none !important; }
+  .home-backup .bk-steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+  .home-backup .bk-steps li { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+  .home-backup .bk-step-n {
+    flex: 0 0 auto; width: 19px; height: 19px; border-radius: 50%; margin-top: 1px;
+    display: grid; place-items: center; background: var(--lavender); color: var(--bg);
+    font-size: 0.64rem; font-weight: 800; line-height: 1;
+  }
+  .home-backup .bk-step-b { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .home-backup .bk-step-k { font-size: 0.72rem; font-weight: 800; letter-spacing: -0.02em; color: var(--lavender-deep); line-height: 1.3; }
+  .home-backup .bk-step-v { font-size: 0.69rem; font-weight: 600; line-height: 1.5; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+  .home-backup .bk-step-v b { font-weight: 800; color: var(--ink); }
+  .home-backup .bk-step-v code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.65rem;
+    padding: 1px 4px; border-radius: 5px; background: var(--lavender-soft); color: var(--lavender-deep);
+    white-space: nowrap;
+  }
+  .home-backup .bk-guide-note {
+    margin: 0; padding: 8px 9px; border-radius: 10px;
+    background: var(--sage-soft); border: 1px solid var(--border);
+    font-size: 0.67rem; font-weight: 600; line-height: 1.5; color: var(--ink-muted);
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .home-backup .bk-guide-note b { font-weight: 800; color: var(--sage); }
+  @media (min-width: 760px) {
+    .home-backup .bk-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  }
 
   /* =========================================================
      5탭 올인원 셸 · 아로마·명상 / 수업 노트 / 수업 정산 / 강사 공고
@@ -2734,31 +2779,6 @@
     </button>
   </div>
 
-  <div class="home-sec">💾 데이터 백업 · 기기 옮기기</div>
-  <section class="home-backup" id="homeBackup" aria-labelledby="bkTitle">
-    <div class="bk-head">
-      <span class="bk-ico" aria-hidden="true">💾</span>
-      <span class="bk-txt">
-        <span class="bk-t" id="bkTitle">휴대폰을 바꿔도 내 기록 그대로</span>
-        <span class="bk-d">시퀀스 · 수업노트 · 정산 · 설정을 파일 하나로 저장하고 새 폰에서 불러와요</span>
-      </span>
-    </div>
-    <div class="bk-acts">
-      <button class="bk-btn primary" type="button" id="backupExportBtn">⬇ 백업 저장</button>
-      <button class="bk-btn outline" type="button" id="backupImportBtn">⬆ 백업 불러오기</button>
-    </div>
-    <input type="file" id="backupFileInput" accept=".json,application/json" hidden aria-label="백업 파일 선택">
-    <p class="bk-msg" id="backupMsg" role="status" aria-live="polite" hidden></p>
-    <div class="bk-confirm" id="backupConfirm" hidden>
-      <div class="bk-cf-t" id="backupConfirmTitle">이 기기의 데이터를 백업 내용으로 덮어쓸까요?</div>
-      <p class="bk-cf-d" id="backupConfirmDetail"></p>
-      <div class="bk-cf-acts">
-        <button class="bk-cf-btn" type="button" id="backupConfirmCancel">취소</button>
-        <button class="bk-cf-btn danger" type="button" id="backupConfirmOk">복원하기</button>
-      </div>
-    </div>
-  </section>
-
   <div class="home-sec">기능 바로가기</div>
   <div class="home-grid">
     <button class="hg-card" type="button" data-go="seq">
@@ -2795,6 +2815,61 @@
     <span class="bc-desc">테마별 블렌드 6종 · 용도별 방울 환산, 수업 시작부터 마무리까지 명상 멘트 9개</span>
     <span class="bc-cta" id="homeBonusCta">🔒 올인원 구매 시 무료 제공 (샘플 보기)</span>
   </button>
+
+  <div class="home-sec">💾 데이터 백업 · 기기 옮기기</div>
+  <section class="home-backup" id="homeBackup" aria-labelledby="bkTitle">
+    <div class="bk-head">
+      <span class="bk-ico" aria-hidden="true">💾</span>
+      <span class="bk-txt">
+        <span class="bk-t" id="bkTitle">휴대폰을 바꿔도 내 기록 그대로</span>
+        <span class="bk-d">시퀀스 · 수업노트 · 정산 · 설정을 파일 하나로 저장하고 새 폰에서 불러와요</span>
+      </span>
+    </div>
+    <div class="bk-acts">
+      <button class="bk-btn primary" type="button" id="backupExportBtn">⬇ 백업 저장</button>
+      <button class="bk-btn outline" type="button" id="backupImportBtn">⬆ 백업 불러오기</button>
+    </div>
+    <button class="bk-guide-toggle" type="button" id="backupGuideToggle" aria-expanded="false" aria-controls="backupGuide">
+      <span class="bk-guide-label">사용 방법 보기</span>
+      <span class="bk-guide-caret" aria-hidden="true">▾</span>
+    </button>
+    <div class="bk-guide" id="backupGuide" hidden>
+      <ol class="bk-steps">
+        <li>
+          <span class="bk-step-n" aria-hidden="true">1</span>
+          <span class="bk-step-b">
+            <span class="bk-step-k">기존 폰</span>
+            <span class="bk-step-v"><b>백업 저장</b>을 눌러 내려받은 <code>.json</code> 파일을 카톡 ‘나에게 보내기’ 등에 보관</span>
+          </span>
+        </li>
+        <li>
+          <span class="bk-step-n" aria-hidden="true">2</span>
+          <span class="bk-step-b">
+            <span class="bk-step-k">새 폰 (카톡)</span>
+            <span class="bk-step-v">보관한 파일을 눌러 기기에 저장(다운로드)</span>
+          </span>
+        </li>
+        <li>
+          <span class="bk-step-n" aria-hidden="true">3</span>
+          <span class="bk-step-b">
+            <span class="bk-step-k">새 폰 (옐리노트)</span>
+            <span class="bk-step-v"><b>백업 불러오기</b> → <b>내 파일 / 다운로드</b>에서 <code>.json</code> 파일 선택 후 <b>복원하기</b></span>
+          </span>
+        </li>
+      </ol>
+      <p class="bk-guide-note">이용권은 기기 1대 제한 정책상 새 폰에서 <b>이용권 입력</b>으로 따로 등록해 주세요.</p>
+    </div>
+    <input type="file" id="backupFileInput" accept=".json,application/json" hidden aria-label="백업 파일 선택">
+    <p class="bk-msg" id="backupMsg" role="status" aria-live="polite" hidden></p>
+    <div class="bk-confirm" id="backupConfirm" hidden>
+      <div class="bk-cf-t" id="backupConfirmTitle">이 기기의 데이터를 백업 내용으로 덮어쓸까요?</div>
+      <p class="bk-cf-d" id="backupConfirmDetail"></p>
+      <div class="bk-cf-acts">
+        <button class="bk-cf-btn" type="button" id="backupConfirmCancel">취소</button>
+        <button class="bk-cf-btn danger" type="button" id="backupConfirmOk">복원하기</button>
+      </div>
+    </div>
+  </section>
 
   <div class="home-sec">도움</div>
   <button class="home-inquiry" type="button" id="homeInquiryBtn">
@@ -8977,7 +9052,7 @@ setTimeout(recheckLicense, 600);
 </script>
 <script>
 /* =========================================================
-   💾 데이터 백업 · 기기 옮기기 (v60)
+   💾 데이터 백업 · 기기 옮기기 (v60 · 사용 방법 토글 v61)
    - 내보내기: localStorage 전체를 메타정보와 함께
      yelli-note-backup-YYYY-MM-DD.json 으로 저장
    - 불러오기: app === "yelli-note" 및 구조 검증 → 덮어쓰기 확인
@@ -8990,7 +9065,7 @@ setTimeout(recheckLicense, 600);
 
   var APP_ID = 'yelli-note';
   var BACKUP_VERSION = 1;
-  var APP_VERSION = 'v60';
+  var APP_VERSION = 'v61';
   var RESTORE_FLAG = 'yelli_backup_restored_v1';
 
   /* 기기에 묶여 있어 새 기기로 그대로 옮기지 않는 키 (이용권·기기 인증) */
@@ -9305,6 +9380,19 @@ setTimeout(recheckLicense, 600);
   fileInput.addEventListener('change', onFileChosen);
   if (confirmOk) confirmOk.addEventListener('click', applyRestore);
   if (confirmCancel) confirmCancel.addEventListener('click', function () { hideConfirm(); showMsg(''); });
+
+  /* ---------- 사용 방법 접기/펼치기 토글 (v61) ---------- */
+  var guideToggle = document.getElementById('backupGuideToggle');
+  var guidePanel = document.getElementById('backupGuide');
+  if (guideToggle && guidePanel) {
+    var guideLabel = guideToggle.querySelector('.bk-guide-label');
+    guideToggle.addEventListener('click', function () {
+      var open = guideToggle.getAttribute('aria-expanded') === 'true';
+      guideToggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+      guidePanel.hidden = open;
+      if (guideLabel) guideLabel.textContent = open ? '사용 방법 보기' : '사용 방법 접기';
+    });
+  }
 
   /* 새로고침 후 복원 완료 안내 */
   try {
