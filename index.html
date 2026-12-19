@@ -2293,24 +2293,27 @@
   .up-price-item b { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 800; color: var(--ink); letter-spacing: -0.04em; white-space: nowrap; }
   .up-price-item.best { border-color: var(--lavender); }
   .up-price-item.best b { color: var(--lavender-deep); }
+  .up-price-item s { font-family: 'JetBrains Mono', monospace; font-size: 0.53rem; font-weight: 600; color: var(--ink-muted); text-decoration: line-through; letter-spacing: -0.04em; white-space: nowrap; opacity: 0.8; line-height: 1.2; }
   .up-single { margin-top: 8px; padding-top: 7px; border-top: 1px dashed var(--border); font-size: 0.65rem; color: var(--ink-muted); line-height: 1.55; }
   .up-single p { margin: 0; }
   .up-single-k { font-weight: 800; color: var(--ink); margin-right: 4px; }
   .up-single b { color: var(--ink); font-weight: 800; }
 
-  /* 📦 단품 이용권 가격표 */
-  .up-plans { margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--border); }
-  .up-plans-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; margin-bottom: 6px; }
-  .up-plans-title { font-size: 0.76rem; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
-  .up-plans-sub { font-size: 0.62rem; font-weight: 700; color: var(--ink-muted); }
-  .up-plan { background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 7px 8px 8px; margin-top: 6px; }
+  /* 👑 2플랜(올인원 · 시퀀스+노트) 오픈 특가 가격표 */
+  .up-plans { display: flex; flex-direction: column; gap: 7px; }
+  .up-plan { background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 8px 8px 9px; }
   .up-plan.focus { border-color: var(--lavender); box-shadow: 0 0 0 2px var(--lavender-soft); }
   .up-plan-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; margin-bottom: 5px; }
-  .up-plan-head b { font-size: 0.73rem; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); }
+  .up-plan-head b { font-size: 0.8rem; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); }
   .up-plan-head span { font-size: 0.6rem; font-weight: 700; color: var(--ink-muted); line-height: 1.3; word-break: keep-all; }
   .up-plan .up-price-grid { gap: 4px; }
-  .up-plan .up-price-item { background: var(--bg); padding: 5px 2px 4px; }
-  .up-plan .up-price-item b { font-size: 0.65rem; }
+  .up-plan .up-price-item { background: var(--bg); padding: 6px 2px 6px; gap: 1px; }
+  .up-plan .up-price-item b { font-size: 0.68rem; }
+  .up-plan .up-price-item.best b { color: var(--lavender-deep); }
+  .up-plan .up-price-item.best s { opacity: 0.65; }
+  /* 무료 체험 · 수업노트 잠금 표시 */
+  .nb-field input:disabled, .nb-field textarea:disabled { background: var(--bg); color: var(--ink-muted); cursor: not-allowed; opacity: 0.85; }
+  .nb-opt.lockdim { opacity: 0.55; }
 
   /* 무료 체험 · 정산 5건 안내 */
   .st-limit-note { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: var(--lavender-soft); border: 1px solid var(--lavender); color: var(--lavender-deep); border-radius: 11px; padding: 8px 11px; font-size: 0.7rem; font-weight: 700; line-height: 1.4; }
@@ -3428,6 +3431,8 @@
       </div>
     </section>
 
+    <div class="st-limit-note" id="nbLimitNote" hidden></div>
+
     <section class="panel">
       <div class="nb-day-head">
         <div>
@@ -3688,45 +3693,26 @@
 
     <div class="up-price" id="upPriceTable">
       <div class="up-price-head">
-        <span class="up-crown">👑 올인원</span>
-        <span class="up-price-sub">시퀀스+수업노트+정산+공고+아로마·명상 보너스</span>
-      </div>
-      <div class="up-price-grid">
-        <div class="up-price-item"><span>1개월</span><b>5,900원</b></div>
-        <div class="up-price-item"><span>3개월</span><b>14,900원</b></div>
-        <div class="up-price-item"><span>6개월</span><b>24,900원</b></div>
-        <div class="up-price-item best"><span>1년</span><b>39,000원</b></div>
+        <span class="up-crown">🏷️ 오픈 특가</span>
+        <span class="up-price-sub">정가(취소선)에서 할인된 오픈 특가로 이용할 수 있어요</span>
       </div>
       <div class="up-plans" id="upPlans">
-        <div class="up-plans-head">
-          <span class="up-plans-title">📦 단품 이용권</span>
-          <span class="up-plans-sub">하나만 쓸 때 · 기간은 코드를 처음 입력한 날부터</span>
+        <div class="up-plan" data-plan="all">
+          <div class="up-plan-head"><b>👑 올인원</b><span>시퀀스+수업노트+정산+공고+아로마·명상 보너스</span></div>
+          <div class="up-price-grid">
+            <div class="up-price-item"><span>1개월</span><s>7,900원</s><b>5,900원</b></div>
+            <div class="up-price-item"><span>3개월</span><s>19,900원</s><b>14,900원</b></div>
+            <div class="up-price-item"><span>6개월</span><s>34,900원</s><b>24,900원</b></div>
+            <div class="up-price-item best"><span>1년</span><s>59,000원</s><b>39,000원</b></div>
+          </div>
         </div>
         <div class="up-plan" data-plan="seq">
-          <div class="up-plan-head"><b>🧘‍♀️ 시퀀스+노트</b><span>전체 아사나 라이브러리 · 새 시퀀스 · 수업노트</span></div>
+          <div class="up-plan-head"><b>🧘‍♀️ 시퀀스+노트</b><span>전체 아사나 라이브러리 · 새 시퀀스 · 수업노트 무제한</span></div>
           <div class="up-price-grid">
-            <div class="up-price-item"><span>1개월</span><b>3,900원</b></div>
-            <div class="up-price-item"><span>3개월</span><b>9,900원</b></div>
-            <div class="up-price-item"><span>6개월</span><b>16,900원</b></div>
-            <div class="up-price-item"><span>1년</span><b>25,000원</b></div>
-          </div>
-        </div>
-        <div class="up-plan" data-plan="settle">
-          <div class="up-plan-head"><b>💰 수업정산</b><span>정산 기록 무제한 · 즐겨찾기 · 월 통계</span></div>
-          <div class="up-price-grid">
-            <div class="up-price-item"><span>1개월</span><b>2,900원</b></div>
-            <div class="up-price-item"><span>3개월</span><b>7,900원</b></div>
-            <div class="up-price-item"><span>6개월</span><b>12,900원</b></div>
-            <div class="up-price-item"><span>1년</span><b>19,000원</b></div>
-          </div>
-        </div>
-        <div class="up-plan" data-plan="jobs">
-          <div class="up-plan-head"><b>📢 강사공고</b><span>전국 공고 전체 열람 · 매일 6시 업데이트</span></div>
-          <div class="up-price-grid">
-            <div class="up-price-item"><span>1개월</span><b>2,900원</b></div>
-            <div class="up-price-item"><span>3개월</span><b>7,900원</b></div>
-            <div class="up-price-item"><span>6개월</span><b>12,900원</b></div>
-            <div class="up-price-item"><span>1년</span><b>19,000원</b></div>
+            <div class="up-price-item"><span>1개월</span><s>4,900원</s><b>3,900원</b></div>
+            <div class="up-price-item"><span>3개월</span><s>12,900원</s><b>9,900원</b></div>
+            <div class="up-price-item"><span>6개월</span><s>21,900원</s><b>16,900원</b></div>
+            <div class="up-price-item best"><span>1년</span><s>32,000원</s><b>25,000원</b></div>
           </div>
         </div>
       </div>
@@ -5018,6 +5004,7 @@ function entitled(feature) {
   if (licenseState !== 'pro') return false;
   if (licensePlan === 'all') return true;
   if (feature === 'aroma') return false;   // 아로마·명상은 올인원 전용 보너스
+  if (feature === 'notes') return licensePlan === 'seq';   // 수업노트는 시퀀스+노트에 포함
   return licensePlan === feature;
 }
 
@@ -6423,12 +6410,16 @@ function openUpgrade(reason = 'cta', pose = null) {
     focusPlan = 'seq';
   } else if (reason === 'jobs') {
     titleEl.textContent = '강사 공고 전체 보기';
-    subEl.textContent = '무료 체험에서는 맨 위 1건만 볼 수 있어요. 강사공고 단품(월 2,900원~) 또는 올인원으로 전체 공고가 열려요.';
-    focusPlan = 'jobs';
+    subEl.textContent = '무료 체험에서는 맨 위 1건만 볼 수 있어요. 올인원 이용권으로 전체 공고가 열려요.';
+    focusPlan = 'all';
   } else if (reason === 'settle') {
     titleEl.textContent = '정산은 이번 달 5건까지 무료예요';
-    subEl.textContent = '수업정산 단품(월 2,900원~)으로 기록을 무제한으로 늘릴 수 있어요. 지금까지 적은 기록은 그대로 남아 있어요.';
-    focusPlan = 'settle';
+    subEl.textContent = '올인원 이용권으로 수업정산 기록을 무제한으로 늘릴 수 있어요. 지금까지 적은 기록은 그대로 남아 있어요.';
+    focusPlan = 'all';
+  } else if (reason === 'notes') {
+    titleEl.textContent = '수업노트는 이번 달 5개까지 무료';
+    subEl.textContent = '시퀀스+노트 이용권으로 노트를 무제한으로 적을 수 있어요. 지금까지 적은 노트는 그대로 남아 있어요.';
+    focusPlan = 'seq';
   } else if (reason === 'aroma') {
     titleEl.textContent = '아로마·명상 전체 열기';
     subEl.textContent = '아로마 블렌딩북 전체와 명상 멘트 전체는 올인원 패키지에 함께 들어 있어요.';
@@ -7293,12 +7284,46 @@ setTimeout(recheckLicense, 600);
     return list;
   }
 
+  /* 무료 체험 · 수업노트: 이번 달 5개까지 작성 (시퀀스+노트 이용권은 무제한) */
+  var FREE_NOTE_LIMIT = 5;
+  function nbMonthPrefix() { return nbViewDate.getFullYear() + '-' + yPad(nbViewDate.getMonth() + 1) + '-'; }
+  function nbMonthCount(prefix) {
+    var n = 0;
+    Object.keys(nbNotes).forEach(function (k) {
+      if (k.indexOf(prefix) !== 0) return;
+      if (nbHasContent(k)) n += 1;
+    });
+    return n;
+  }
+  /* 한도가 찬 달의 '빈 날'만 잠근다 — 이미 적은 노트는 계속 고칠 수 있다 */
+  function nbDayLocked(k) {
+    if (isPass('notes')) return false;
+    if (nbHasContent(k)) return false;
+    return nbMonthCount(nbMonthPrefix()) >= FREE_NOTE_LIMIT;
+  }
+  function nbBlockNote() {
+    openPass('notes');
+    toast('무료 체험은 이번 달 ' + FREE_NOTE_LIMIT + '개까지만 노트를 적을 수 있어요', 2600);
+  }
+  function nbRenderLimitNote() {
+    var el = $('nbLimitNote');
+    if (!el) return;
+    if (isPass('notes')) { el.hidden = true; el.innerHTML = ''; return; }
+    var used = nbMonthCount(nbMonthPrefix());
+    var full = used >= FREE_NOTE_LIMIT;
+    el.hidden = false;
+    el.innerHTML = '<span class="stl-txt">무료 체험 · 이번 달 <b>' + Math.min(used, FREE_NOTE_LIMIT) + '/' + FREE_NOTE_LIMIT + '개</b> 노트'
+      + (full ? ' · 새 노트는 잠겨요' : '') + '</span>'
+      + '<button class="st-limit-btn" type="button" data-notes-pass="1">' + (full ? '🔒 노트 무제한 열기' : '시퀀스+노트 이용권 보기') + '</button>';
+  }
+
   function nbRender() {
     if (!$('nbGrid')) return;
     nbRenderMonth();
     nbRenderGrid();
     nbRenderDay();
     nbRenderWeeks();
+    nbRenderLimitNote();
   }
 
   function nbRenderMonth() {
@@ -7353,9 +7378,10 @@ setTimeout(recheckLicense, 600);
       $('nbSelSub').textContent = diff === 0 ? '오늘' : diff === 1 ? '내일' : diff === -1 ? '어제' : diff > 0 ? diff + '일 뒤' : Math.abs(diff) + '일 전';
     }
     nbRenderBadge();
-    if ($('nbCenter')) $('nbCenter').value = n.center || '';
-    if ($('nbTarget')) $('nbTarget').value = n.target || '';
-    if ($('nbMemo')) $('nbMemo').value = n.memo || '';
+    var nbLocked = nbDayLocked(k);
+    if ($('nbCenter')) { $('nbCenter').value = n.center || ''; $('nbCenter').disabled = nbLocked; }
+    if ($('nbTarget')) { $('nbTarget').value = n.target || ''; $('nbTarget').disabled = nbLocked; }
+    if ($('nbMemo')) { $('nbMemo').value = n.memo || ''; $('nbMemo').disabled = nbLocked; }
     nbRenderFavs();
 
     var seqs = nbSeqList();
@@ -7378,7 +7404,7 @@ setTimeout(recheckLicense, 600);
       } else {
         opts.innerHTML = seqs.map(function (s) {
           var on = n.seqIds.indexOf(s.id) !== -1;
-          return '<button type="button" class="nb-opt' + (on ? ' on' : '') + '" data-link="' + yEsc(s.id) + '">'
+          return '<button type="button" class="nb-opt' + (on ? ' on' : '') + (nbLocked ? ' lockdim' : '') + '" data-link="' + yEsc(s.id) + '">'
             + '<span class="tick">' + (on ? '✓' : '') + '</span>'
             + '<span class="nm">' + yEsc(s.title || '제목 없음') + '</span>'
             + '<span class="cnt">' + ((s.items || []).length) + '동작</span></button>';
@@ -7444,11 +7470,23 @@ setTimeout(recheckLicense, 600);
   if ($('nbPrev')) $('nbPrev').addEventListener('click', function () { nbShiftMonth(-1); });
   if ($('nbNext')) $('nbNext').addEventListener('click', function () { nbShiftMonth(1); });
   if ($('nbToday')) $('nbToday').addEventListener('click', function () { nbSelect(yKey(yToday())); });
+  if ($('nbLimitNote')) {
+    $('nbLimitNote').addEventListener('click', function (e) {
+      if (!e.target.closest('[data-notes-pass]')) return;
+      openPass('notes');
+    });
+  }
 
   ['nbCenter', 'nbTarget', 'nbMemo'].forEach(function (id) {
     var el = $(id);
     if (!el) return;
     el.addEventListener('input', function () {
+      if (nbDayLocked(nbSel)) {
+        var cur = nbNote(nbSel);
+        el.value = id === 'nbCenter' ? (cur.center || '') : id === 'nbTarget' ? (cur.target || '') : (cur.memo || '');
+        nbBlockNote();
+        return;
+      }
       var n = nbEnsure(nbSel);
       n.center = id === 'nbCenter' ? el.value : n.center;
       n.target = id === 'nbTarget' ? el.value : n.target;
@@ -7456,6 +7494,7 @@ setTimeout(recheckLicense, 600);
       nbPersist();
       nbPaintDots();
       nbRenderWeeks();
+      nbRenderLimitNote();
       if (id === 'nbCenter') nbRenderFavs();
     });
   });
@@ -7521,6 +7560,7 @@ setTimeout(recheckLicense, 600);
     $('nbFavs').addEventListener('click', function (e) {
       var b = e.target.closest('[data-nb-fav]');
       if (!b || !$('nbCenter')) return;
+      if (nbDayLocked(nbSel)) { nbBlockNote(); return; }
       var id = b.getAttribute('data-nb-fav');
       var f = null;
       nbFavList().forEach(function (x) { if (x.id === id) f = x; });
@@ -7531,6 +7571,7 @@ setTimeout(recheckLicense, 600);
       nbPersist();
       nbPaintDots();
       nbRenderWeeks();
+      nbRenderLimitNote();
       nbRenderFavs();
       toast('센터: ' + f.label);
     });
@@ -7609,6 +7650,7 @@ setTimeout(recheckLicense, 600);
     $('nbOptions').addEventListener('click', function (e) {
       var b = e.target.closest('[data-link]');
       if (!b) return;
+      if (nbDayLocked(nbSel)) { nbBlockNote(); return; }
       var id = b.getAttribute('data-link');
       var n = nbEnsure(nbSel);
       var i = n.seqIds.indexOf(id);
@@ -7617,6 +7659,7 @@ setTimeout(recheckLicense, 600);
       nbRenderDay();
       nbPaintDots();
       nbRenderWeeks();
+      nbRenderLimitNote();
       toast(i === -1 ? '시퀀스를 연결했어요' : '연결을 해제했어요');
     });
   }
@@ -7703,7 +7746,7 @@ setTimeout(recheckLicense, 600);
     el.hidden = false;
     el.innerHTML = '<span class="stl-txt">무료 체험 · 이번 달 <b>' + Math.min(used, FREE_SETTLE_LIMIT) + '/' + FREE_SETTLE_LIMIT + '건</b> 기록'
       + (full ? ' · 다음 기록부터 잠겨요' : '') + '</span>'
-      + '<button class="st-limit-btn" type="button" data-settle-pass="1">' + (full ? '🔒 정산 무제한 열기' : '정산 이용권 보기') + '</button>';
+      + '<button class="st-limit-btn" type="button" data-settle-pass="1">' + (full ? '🔒 정산 무제한 열기' : '올인원 이용권 보기') + '</button>';
   }
 
   function stRender() {
@@ -8414,8 +8457,8 @@ setTimeout(recheckLicense, 600);
       + (j.schedule ? '<span>' + yEsc(j.schedule) + '</span>' : '') + '</div>'
       + '</div>'
       + '<div class="job-lock-cover">'
-      + '<div class="job-lock-txt">🔒 공고 전체 보기 · 올인원/공고 이용권 필요</div>'
-      + '<button class="job-lock-btn" type="button" data-open-pass="1">이용권 입력</button>'
+      + '<div class="job-lock-txt">🔒 공고 전체 보기 · 올인원 이용권</div>'
+      + '<button class="job-lock-btn" type="button" data-open-pass="1">이용권 보기</button>'
       + '</div></article>';
   }
 
