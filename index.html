@@ -7453,23 +7453,28 @@ setTimeout(recheckLicense, 600);
     nbRender();
   }
 
+  function nbUserSelect(k) {
+    nbSelect(k);
+    if (nbDayLocked(k)) nbBlockNote();
+  }
+
   if ($('nbGrid')) {
     $('nbGrid').addEventListener('click', function (e) {
       var c = e.target.closest('[data-k]');
       if (!c) return;
-      nbSelect(c.getAttribute('data-k'));
+      nbUserSelect(c.getAttribute('data-k'));
     });
   }
   if ($('nbWeeks')) {
     $('nbWeeks').addEventListener('click', function (e) {
       var c = e.target.closest('[data-jump]');
       if (!c) return;
-      nbSelect(c.getAttribute('data-jump'));
+      nbUserSelect(c.getAttribute('data-jump'));
     });
   }
   if ($('nbPrev')) $('nbPrev').addEventListener('click', function () { nbShiftMonth(-1); });
   if ($('nbNext')) $('nbNext').addEventListener('click', function () { nbShiftMonth(1); });
-  if ($('nbToday')) $('nbToday').addEventListener('click', function () { nbSelect(yKey(yToday())); });
+  if ($('nbToday')) $('nbToday').addEventListener('click', function () { nbUserSelect(yKey(yToday())); });
   if ($('nbLimitNote')) {
     $('nbLimitNote').addEventListener('click', function (e) {
       if (!e.target.closest('[data-notes-pass]')) return;
