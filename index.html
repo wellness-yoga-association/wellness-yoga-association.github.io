@@ -2167,6 +2167,8 @@
   .pg-save { flex: 0 0 auto; appearance: none; border: 1px solid var(--border); background: var(--bg); color: var(--ink-muted); font-size: 0.9rem; line-height: 1; padding: 4px 9px; border-radius: 999px; cursor: pointer; }
   .pg-save.on { color: var(--pay); border-color: var(--pay); background: var(--pay-soft); }
   .pg-save:active { transform: scale(0.95); }
+  .pg-report { flex: 0 0 auto; appearance: none; border: 0; background: transparent; color: var(--ink-muted); font-family: inherit; font-size: 0.62rem; font-weight: 700; text-decoration: underline; padding: 4px 2px; cursor: pointer; opacity: 0.85; }
+  .pg-report:active { opacity: 1; }
   .job-free-note { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: var(--lavender-soft); border: 1px solid var(--lavender); color: var(--lavender-deep); border-radius: 11px; padding: 8px 11px; font-size: 0.69rem; font-weight: 700; line-height: 1.4; }
   .job-free-note b { flex: 0 0 auto; font-size: 0.66rem; font-weight: 800; background: var(--surface); border-radius: 999px; padding: 2px 7px; }
   .job-locked { position: relative; overflow: hidden; height: 102px; min-height: 102px; padding: 0; border-style: dashed; }
@@ -8207,7 +8209,7 @@ setTimeout(recheckLicense, 600);
     return '<article class="job-card pg-card">'
       + '<div class="job-top"><div>'
       + '<div class="job-org"><span class="pg-badge">' + yEsc(p.category || '특강') + '</span> '
-      + yEsc(p.host || p.source || '주최 미상') + '</div>'
+      + '주최 · ' + yEsc(p.host || p.source || '미상') + '</div>'
       + '<h3 class="job-title">' + yEsc(p.title) + '</h3></div>'
       + (dd ? '<span class="job-dday ' + dd.cls + '">' + dd.txt + '</span>' : '')
       + '</div>'
@@ -8218,6 +8220,7 @@ setTimeout(recheckLicense, 600);
       + '<button class="pg-save' + (saved ? ' on' : '') + '" type="button" data-pg-save="' + yEsc(p.id) + '" aria-label="' + (saved ? '저장 취소' : '저장') + '" aria-pressed="' + (saved ? 'true' : 'false') + '">' + (saved ? '★' : '☆') + '</button>'
       + (applyUrl ? '<a class="job-link" href="' + yEsc(applyUrl) + '" target="_blank" rel="noopener noreferrer">신청하기 ↗</a>' : '')
       + (sourceUrl ? '<a class="job-link" href="' + yEsc(sourceUrl) + '" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>' : '')
+      + '<button class="pg-report" type="button" data-pg-report="' + yEsc(p.id) + '">신고·삭제 요청</button>'
       + '</div></article>';
   }
 
@@ -8366,8 +8369,36 @@ setTimeout(recheckLicense, 600);
       pgRender();
     });
   }
+  /* 신고·삭제 요청 — 앱에서는 서버 문의함으로 바로 접수, 외부 통신이 막히면 안내 */
+  function pgReport(p) {
+    if (!p) return;
+    var message = '특강 삭제·신고 요청\n제목: ' + (p.title || '')
+      + (p.host ? '\n주최: ' + p.host : '')
+      + (p.source_url ? '\n링크: ' + p.source_url : '');
+    if (typeof fetch !== 'function') { toast('여기서는 바로 전송이 안 돼요 · wellness_ratna@naver.com 으로 알려 주세요'); return; }
+    fetch('https://yelli-license-api.vercel.app/api/inquiry', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ category: 'program_report', contact: '', message: message })
+    })
+      .then(function (res) { return res.json().catch(function () { return { ok: false }; }); })
+      .then(function (data) {
+        if (data && data.ok) toast('신고·삭제 요청을 접수했어요 · 확인하고 바로 내릴게요');
+        else toast((data && data.error) || '접수하지 못했어요 · wellness_ratna@naver.com 으로 알려 주세요');
+      })
+      .catch(function () { toast('여기서는 바로 전송이 안 돼요 · wellness_ratna@naver.com 으로 알려 주세요'); });
+  }
+
   if ($('pgList')) {
     $('pgList').addEventListener('click', function (e) {
+      var rep = e.target.closest('[data-pg-report]');
+      if (rep) {
+        var rid = rep.getAttribute('data-pg-report');
+        var target = null;
+        pgAll().forEach(function (p) { if (p.id === rid) target = p; });
+        pgReport(target);
+        return;
+      }
       var b = e.target.closest('[data-pg-save]');
       if (!b) return;
       var id = b.getAttribute('data-pg-save');
