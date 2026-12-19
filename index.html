@@ -1805,6 +1805,65 @@
   .home-inquiry .hi-d { display: block; margin-top: 2px; font-size: 0.69rem; line-height: 1.45; color: var(--ink-muted); }
   .home-inquiry .hi-arrow { margin-left: auto; color: var(--ink-muted); font-size: 0.9rem; }
 
+  /* ---- 홈: 데이터 백업 · 기기 옮기기 (v60) ---- */
+  .home-backup {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 4px 0 0;
+    padding: 13px 13px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--lavender-soft) 0%, var(--sage-soft) 100%);
+    display: flex; flex-direction: column; gap: 10px; min-width: 0;
+  }
+  .home-backup .bk-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .home-backup .bk-ico {
+    flex: 0 0 auto; width: 36px; height: 36px; border-radius: 12px;
+    background: var(--surface); border: 1px solid var(--border);
+    display: grid; place-items: center; font-size: 1.08rem; line-height: 1;
+  }
+  .home-backup .bk-txt { min-width: 0; flex: 1; }
+  .home-backup .bk-t { display: block; font-size: 0.87rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.3; }
+  .home-backup .bk-d { display: block; margin-top: 3px; font-size: 0.69rem; font-weight: 600; line-height: 1.45; color: var(--ink-muted); word-break: keep-all; }
+  .home-backup .bk-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .home-backup .bk-btn {
+    appearance: none; border: 1px solid var(--border); border-radius: 12px;
+    background: var(--surface); color: var(--ink); font-family: inherit;
+    font-size: 0.79rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2;
+    padding: 11px 8px; text-align: center; cursor: pointer; min-width: 0;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .home-backup .bk-btn:active { transform: scale(0.97); }
+  .home-backup .bk-btn:focus-visible, .home-backup .bk-cf-btn:focus-visible { outline: 2px solid var(--lavender); outline-offset: 2px; }
+  .home-backup .bk-btn.primary {
+    background: var(--sage); border-color: var(--sage); color: var(--bg);
+    box-shadow: 0 2px 6px rgba(61, 90, 60, 0.18);
+  }
+  .home-backup .bk-btn.outline { border-color: var(--lavender); color: var(--lavender-deep); }
+  .home-backup .bk-msg {
+    margin: 0; padding: 9px 10px; border-radius: 11px;
+    background: var(--surface); border: 1px solid var(--sage); color: var(--sage);
+    font-size: 0.7rem; font-weight: 700; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .home-backup .bk-msg.err { border-color: var(--danger); color: var(--danger); }
+  .home-backup .bk-msg[hidden], .home-backup .bk-confirm[hidden] { display: none !important; }
+  .home-backup .bk-confirm {
+    display: flex; flex-direction: column; gap: 6px;
+    padding: 11px 11px 10px; border-radius: 12px;
+    background: var(--surface); border: 1px solid var(--lavender);
+  }
+  .home-backup .bk-cf-t { font-size: 0.8rem; font-weight: 800; letter-spacing: -0.03em; color: var(--lavender-deep); line-height: 1.35; word-break: keep-all; }
+  .home-backup .bk-cf-d { margin: 0; font-size: 0.69rem; font-weight: 600; line-height: 1.55; color: var(--ink-muted); white-space: pre-line; word-break: keep-all; overflow-wrap: anywhere; }
+  .home-backup .bk-cf-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 2px; }
+  .home-backup .bk-cf-btn {
+    appearance: none; border: 1px solid var(--border); border-radius: 10px;
+    background: var(--surface); color: var(--ink); font-family: inherit;
+    font-size: 0.75rem; font-weight: 800; letter-spacing: -0.02em;
+    padding: 9px 8px; cursor: pointer; min-width: 0; white-space: nowrap;
+  }
+  .home-backup .bk-cf-btn:active { transform: scale(0.97); }
+  .home-backup .bk-cf-btn.danger { background: var(--danger); border-color: var(--danger); color: var(--bg); }
+
   /* =========================================================
      5탭 올인원 셸 · 아로마·명상 / 수업 노트 / 수업 정산 / 강사 공고
      ========================================================= */
@@ -2674,6 +2733,31 @@
       <span class="hs-m" id="hsJobsMeta">전체 지역</span>
     </button>
   </div>
+
+  <div class="home-sec">💾 데이터 백업 · 기기 옮기기</div>
+  <section class="home-backup" id="homeBackup" aria-labelledby="bkTitle">
+    <div class="bk-head">
+      <span class="bk-ico" aria-hidden="true">💾</span>
+      <span class="bk-txt">
+        <span class="bk-t" id="bkTitle">휴대폰을 바꿔도 내 기록 그대로</span>
+        <span class="bk-d">시퀀스 · 수업노트 · 정산 · 설정을 파일 하나로 저장하고 새 폰에서 불러와요</span>
+      </span>
+    </div>
+    <div class="bk-acts">
+      <button class="bk-btn primary" type="button" id="backupExportBtn">⬇ 백업 저장</button>
+      <button class="bk-btn outline" type="button" id="backupImportBtn">⬆ 백업 불러오기</button>
+    </div>
+    <input type="file" id="backupFileInput" accept=".json,application/json" hidden aria-label="백업 파일 선택">
+    <p class="bk-msg" id="backupMsg" role="status" aria-live="polite" hidden></p>
+    <div class="bk-confirm" id="backupConfirm" hidden>
+      <div class="bk-cf-t" id="backupConfirmTitle">이 기기의 데이터를 백업 내용으로 덮어쓸까요?</div>
+      <p class="bk-cf-d" id="backupConfirmDetail"></p>
+      <div class="bk-cf-acts">
+        <button class="bk-cf-btn" type="button" id="backupConfirmCancel">취소</button>
+        <button class="bk-cf-btn danger" type="button" id="backupConfirmOk">복원하기</button>
+      </div>
+    </div>
+  </section>
 
   <div class="home-sec">기능 바로가기</div>
   <div class="home-grid">
@@ -8889,6 +8973,352 @@ setTimeout(recheckLicense, 600);
   });
 
   window.yelliLegal = { open: open, close: close };
+})();
+</script>
+<script>
+/* =========================================================
+   💾 데이터 백업 · 기기 옮기기 (v60)
+   - 내보내기: localStorage 전체를 메타정보와 함께
+     yelli-note-backup-YYYY-MM-DD.json 으로 저장
+   - 불러오기: app === "yelli-note" 및 구조 검증 → 덮어쓰기 확인
+     → 복원 → 새로고침
+   - 이용권·기기 인증(yelli_license_* · yelli_device_id_v1)은
+     기기에 묶여 있어 백업 파일에는 담기지만 복원할 때는 건드리지 않는다
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var APP_ID = 'yelli-note';
+  var BACKUP_VERSION = 1;
+  var APP_VERSION = 'v60';
+  var RESTORE_FLAG = 'yelli_backup_restored_v1';
+
+  /* 기기에 묶여 있어 새 기기로 그대로 옮기지 않는 키 (이용권·기기 인증) */
+  var DEVICE_BOUND = [
+    'yelli_license_v1',
+    'yelli_license_code_v1',
+    'yelli_license_expires_v1',
+    'yelli_license_plan_v1',
+    'yelli_device_id_v1'
+  ];
+
+  /* JSON 문자열로 저장되는 키와 기대하는 최상위 형태 */
+  var JSON_SHAPE = {
+    yelli_seq_items: 'array',
+    yelli_fav_poses_v1: 'array',
+    yelli_seq_saved_v1: 'array',
+    yelli_class_notes_v1: 'object',
+    yelli_settle_favs_v1: 'array',
+    yelli_settlement_v1: 'object',
+    yelli_job_regions_v1: 'array',
+    yelli_program_saves_v1: 'object',
+    aroma_fav_ids: 'array',
+    aroma_custom_recipes: 'array'
+  };
+
+  var KEY_LABEL = {
+    yelli_seq_items: '시퀀스',
+    yelli_fav_poses_v1: '즐겨찾기',
+    yelli_seq_saved_v1: '시퀀스',
+    yelli_class_notes_v1: '수업노트',
+    yelli_settle_favs_v1: '정산 즐겨찾기',
+    yelli_settlement_v1: '수업 정산',
+    yelli_job_regions_v1: '내 지역',
+    yelli_program_saves_v1: '저장한 특강',
+    aroma_fav_ids: '아로마 즐겨찾기',
+    aroma_custom_recipes: '아로마 레시피'
+  };
+
+  var APP_KEYS_RE = /^(yelli_|aroma_)/;
+
+  var exportBtn = document.getElementById('backupExportBtn');
+  var importBtn = document.getElementById('backupImportBtn');
+  var fileInput = document.getElementById('backupFileInput');
+  var msgEl = document.getElementById('backupMsg');
+  var confirmEl = document.getElementById('backupConfirm');
+  var confirmDetail = document.getElementById('backupConfirmDetail');
+  var confirmOk = document.getElementById('backupConfirmOk');
+  var confirmCancel = document.getElementById('backupConfirmCancel');
+  if (!exportBtn || !importBtn || !fileInput) return;
+
+  var pending = null; // { data, summary, exportedAt, licenseCode }
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function isDeviceBound(key) { return DEVICE_BOUND.indexOf(key) !== -1; }
+  function has(obj, key) { return Object.prototype.hasOwnProperty.call(obj, key); }
+  function labelOf(key) { return KEY_LABEL[key] || '저장'; }
+
+  function showMsg(text, kind) {
+    if (!msgEl) return;
+    if (!text) { msgEl.hidden = true; msgEl.textContent = ''; msgEl.className = 'bk-msg'; return; }
+    msgEl.hidden = false;
+    msgEl.textContent = text;
+    msgEl.className = 'bk-msg' + (kind ? ' ' + kind : '');
+  }
+
+  function hideConfirm() {
+    pending = null;
+    if (confirmEl) confirmEl.hidden = true;
+  }
+
+  function toast(msg, ms) { try { showToast(msg, ms || 2000); } catch (e) {} }
+
+  /* ---------- 내보내기 ---------- */
+  function collectLocalStorage() {
+    var data = {};
+    for (var i = 0; i < localStorage.length; i++) {
+      var key = localStorage.key(i);
+      if (key == null) continue;
+      var value;
+      try { value = localStorage.getItem(key); } catch (e) { continue; }
+      if (typeof value === 'string') data[key] = value;
+    }
+    return data;
+  }
+
+  function exportBackup() {
+    hideConfirm();
+    var data = collectLocalStorage();
+    var payload = {
+      app: APP_ID,
+      version: BACKUP_VERSION,
+      appVersion: APP_VERSION,
+      exportedAt: new Date().toISOString(),
+      data: data
+    };
+    var now = new Date();
+    var fileName = 'yelli-note-backup-' + now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()) + '.json';
+    var text = JSON.stringify(payload, null, 2);
+    var failed = false;
+    try {
+      var blob = new Blob([text], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      a.rel = 'noopener';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        try { if (a.parentNode) a.parentNode.removeChild(a); } catch (e) {}
+        try { URL.revokeObjectURL(url); } catch (e) {}
+      }, 1500);
+    } catch (e) { failed = true; }
+    if (failed) {
+      showMsg('이 브라우저에서는 파일 저장을 바로 하지 못했어요. 브라우저 메뉴의 공유·다운로드로 다시 시도해 주세요.', 'err');
+      return;
+    }
+    showMsg('백업 파일(' + fileName + ')로 저장했어요. 카톡 "나에게 보내기"로 보내 두면 새 폰에서 그대로 불러올 수 있어요.', 'ok');
+    toast('백업 파일을 저장했어요', 2600);
+  }
+
+  /* ---------- 검증 ---------- */
+  function validateBackup(obj) {
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
+      return { ok: false, error: '백업 파일 내용을 읽을 수 없어요. 옐리노트에서 내보낸 .json 파일을 골라 주세요.' };
+    }
+    if (obj.app !== APP_ID) {
+      return { ok: false, error: '옐리노트 백업 파일이 아니에요. 옐리노트에서 "백업 저장"으로 내보낸 .json 파일을 골라 주세요.' };
+    }
+    var data = obj.data;
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+      return { ok: false, error: '백업 파일에 데이터가 들어 있지 않아요. 파일이 손상됐을 수 있어요.' };
+    }
+    var keys = Object.keys(data);
+    if (!keys.length) {
+      return { ok: false, error: '백업 파일이 비어 있어요. 옐리노트에서 다시 백업 저장을 해 주세요.' };
+    }
+
+    var normalized = {};
+    for (var i = 0; i < keys.length; i++) {
+      var key = keys[i];
+      var value = data[key];
+      if (typeof value === 'number' || typeof value === 'boolean') value = String(value);
+      if (typeof value !== 'string') {
+        return { ok: false, error: '백업 파일 내용이 손상됐어요. 옐리노트에서 다시 백업 저장을 해 주세요.' };
+      }
+      normalized[key] = value;
+    }
+
+    var shapeKeys = Object.keys(JSON_SHAPE);
+    for (var j = 0; j < shapeKeys.length; j++) {
+      var sk = shapeKeys[j];
+      if (!has(normalized, sk)) continue;
+      var parsed;
+      try { parsed = JSON.parse(normalized[sk]); } catch (e) {
+        return { ok: false, error: '백업 파일의 ' + labelOf(sk) + ' 데이터가 손상됐어요. 옐리노트에서 다시 백업 저장을 해 주세요.' };
+      }
+      var want = JSON_SHAPE[sk];
+      if (want === 'array' && !Array.isArray(parsed)) {
+        return { ok: false, error: '백업 파일의 ' + labelOf(sk) + ' 데이터 형식이 올바르지 않아요.' };
+      }
+      if (want === 'object' && (!parsed || typeof parsed !== 'object' || Array.isArray(parsed))) {
+        return { ok: false, error: '백업 파일의 ' + labelOf(sk) + ' 데이터 형식이 올바르지 않아요.' };
+      }
+      if (sk === 'yelli_seq_saved_v1') {
+        for (var s = 0; s < parsed.length; s++) {
+          var seq = parsed[s];
+          if (!seq || typeof seq !== 'object' || Array.isArray(seq) || typeof seq.id !== 'string' || !seq.id) {
+            return { ok: false, error: '백업 파일의 시퀀스 데이터 형식이 올바르지 않아요.' };
+          }
+          if (seq.items !== undefined && !Array.isArray(seq.items)) {
+            return { ok: false, error: '백업 파일의 시퀀스 데이터 형식이 올바르지 않아요.' };
+          }
+        }
+      }
+      if (sk === 'yelli_settlement_v1' && parsed.entries !== undefined) {
+        if (!parsed.entries || typeof parsed.entries !== 'object' || Array.isArray(parsed.entries)) {
+          return { ok: false, error: '백업 파일의 수업 정산 데이터 형식이 올바르지 않아요.' };
+        }
+      }
+    }
+    return { ok: true, data: normalized, exportedAt: typeof obj.exportedAt === 'string' ? obj.exportedAt : '' };
+  }
+
+  function parseOr(value, fallback) {
+    try { var p = JSON.parse(value); return p == null ? fallback : p; } catch (e) { return fallback; }
+  }
+
+  function summaryOf(data) {
+    var parts = [];
+    var seqs = parseOr(data.yelli_seq_saved_v1, []);
+    parts.push('시퀀스 ' + (Array.isArray(seqs) ? seqs.length : 0) + '개');
+    var notes = parseOr(data.yelli_class_notes_v1, {});
+    parts.push('수업노트 ' + (notes && typeof notes === 'object' ? Object.keys(notes).length : 0) + '일');
+    var st = parseOr(data.yelli_settlement_v1, {});
+    var cnt = 0;
+    if (st && st.entries && typeof st.entries === 'object') {
+      Object.keys(st.entries).forEach(function (k) {
+        if (Array.isArray(st.entries[k])) cnt += st.entries[k].length;
+      });
+    }
+    parts.push('정산 기록 ' + cnt + '건');
+    return parts.join(' · ');
+  }
+
+  /* ---------- 불러오기 ---------- */
+  function onFileChosen() {
+    hideConfirm();
+    var file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    if (file.size > 25 * 1024 * 1024) {
+      showMsg('백업 파일이 너무 커요(25MB 초과). 옐리노트 백업 파일이 맞는지 확인해 주세요.', 'err');
+      fileInput.value = '';
+      return;
+    }
+    var handleText = function (text) {
+      fileInput.value = '';
+      var obj;
+      try { obj = JSON.parse(text); } catch (e) {
+        showMsg('파일을 읽지 못했어요. 옐리노트에서 내보낸 .json 백업 파일이 맞는지 확인해 주세요.', 'err');
+        toast('백업 파일을 불러오지 못했어요', 2400);
+        return;
+      }
+      var result = validateBackup(obj);
+      if (!result.ok) {
+        showMsg(result.error, 'err');
+        toast('백업 파일을 불러오지 못했어요', 2400);
+        return;
+      }
+      showMsg('');
+      pending = {
+        data: result.data,
+        summary: summaryOf(result.data),
+        exportedAt: result.exportedAt,
+        licenseCode: result.data.yelli_license_code_v1 || ''
+      };
+      var lines = [];
+      if (pending.exportedAt) {
+        var d = new Date(pending.exportedAt);
+        if (!isNaN(d.getTime())) {
+          lines.push('백업 시각: ' + d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '. ' + pad(d.getHours()) + ':' + pad(d.getMinutes()));
+        }
+      }
+      lines.push('백업 내용: ' + pending.summary);
+      lines.push('지금 이 기기의 시퀀스·수업노트·정산·설정이 모두 백업 내용으로 바뀌어요. (되돌릴 수 없어요)');
+      if (pending.licenseCode) {
+        lines.push('이용권·기기 인증은 기기에 묶여 있어 그대로 유지돼요. 백업 속 이용권 코드(' + pending.licenseCode + ')는 새 폰에서 "이용권 입력"에 넣어 주세요.');
+      } else {
+        lines.push('이용권·기기 인증은 기기에 묶여 있어 그대로 유지돼요.');
+      }
+      confirmDetail.textContent = lines.join('\n');
+      confirmEl.hidden = false;
+      try { confirmEl.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+    };
+    if (typeof file.text === 'function') {
+      file.text().then(handleText).catch(function () {
+        showMsg('파일을 읽지 못했어요. 파일을 다시 골라 주세요.', 'err');
+        fileInput.value = '';
+      });
+    } else {
+      var reader = new FileReader();
+      reader.onload = function () { handleText(String(reader.result || '')); };
+      reader.onerror = function () {
+        showMsg('파일을 읽지 못했어요. 파일을 다시 골라 주세요.', 'err');
+        fileInput.value = '';
+      };
+      reader.readAsText(file);
+    }
+  }
+
+  function applyRestore() {
+    if (!pending) return;
+    var data = pending.data;
+    try {
+      // 1) 이 기기의 앱 데이터 중 기기에 묶이지 않은 키는 비운다 (백업에 없는 항목이 남지 않게)
+      var toRemove = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k == null) continue;
+        if (isDeviceBound(k)) continue;
+        if (APP_KEYS_RE.test(k) || has(data, k)) toRemove.push(k);
+      }
+      toRemove.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+      // 2) 백업 데이터를 쓴다 (이용권·기기 인증 키는 건너뛴다)
+      Object.keys(data).forEach(function (k) {
+        if (isDeviceBound(k)) return;
+        try { localStorage.setItem(k, data[k]); } catch (e) {}
+      });
+    } catch (e) {
+      showMsg('복원하는 중 문제가 생겼어요. 브라우저 저장 공간이 부족하지 않은지 확인한 뒤 다시 시도해 주세요.', 'err');
+      hideConfirm();
+      return;
+    }
+    var summary = pending.summary;
+    hideConfirm();
+    try {
+      sessionStorage.setItem(RESTORE_FLAG, JSON.stringify({ at: Date.now(), summary: summary }));
+    } catch (e) {}
+    showMsg('복원했어요. 새 데이터로 화면을 새로 고칠게요…', 'ok');
+    toast('복원했어요 · 화면을 새로 고쳐요', 1600);
+    setTimeout(function () { try { location.reload(); } catch (e) {} }, 450);
+  }
+
+  exportBtn.addEventListener('click', exportBackup);
+  importBtn.addEventListener('click', function () {
+    hideConfirm();
+    showMsg('');
+    fileInput.value = '';
+    fileInput.click();
+  });
+  fileInput.addEventListener('change', onFileChosen);
+  if (confirmOk) confirmOk.addEventListener('click', applyRestore);
+  if (confirmCancel) confirmCancel.addEventListener('click', function () { hideConfirm(); showMsg(''); });
+
+  /* 새로고침 후 복원 완료 안내 */
+  try {
+    var flag = sessionStorage.getItem(RESTORE_FLAG);
+    if (flag) {
+      sessionStorage.removeItem(RESTORE_FLAG);
+      var info = null;
+      try { info = JSON.parse(flag); } catch (e) {}
+      if (info && Date.now() - (info.at || 0) < 60000) {
+        showMsg('백업에서 복원했어요' + (info.summary ? ' · ' + info.summary : '') + '. 이용권 상태는 이 기기 그대로 유지돼요.', 'ok');
+        toast('백업에서 복원했어요', 3200);
+      }
+    }
+  } catch (e) {}
 })();
 </script>
 <script>
