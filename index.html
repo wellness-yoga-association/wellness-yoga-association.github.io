@@ -1822,12 +1822,12 @@
     padding: 5px 5px calc(5px + env(safe-area-inset-bottom));
     box-shadow: 0 -8px 22px rgba(31, 27, 24, 0.07);
   }
-  .tabbar-inner { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; max-width: 560px; margin: 0 auto; }
+  .tabbar-inner { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; max-width: 560px; margin: 0 auto; }
   .nav-btn {
     position: relative; appearance: none; border: 0; background: transparent; color: var(--ink-muted);
-    font-family: inherit; font-size: 0.68rem; font-weight: 800; letter-spacing: -0.03em;
+    font-family: inherit; font-size: 0.64rem; font-weight: 800; letter-spacing: -0.04em;
     display: flex; flex-direction: column; align-items: center; gap: 3px;
-    padding: 8px 1px 6px; border-radius: 12px; cursor: pointer; min-width: 0; line-height: 1.15;
+    padding: 8px 0 6px; border-radius: 12px; cursor: pointer; min-width: 0; line-height: 1.15;
   }
   .nav-btn .nav-ico { display: grid; place-items: center; width: 26px; height: 26px; line-height: 1; opacity: 0.78; }
   .nav-btn .nav-ico img { width: 24px; height: 24px; object-fit: contain; vertical-align: middle; display: block; filter: drop-shadow(0 1px 1.5px rgba(70, 52, 38, 0.22)); }
@@ -1835,6 +1835,14 @@
   .nav-btn.active { color: var(--sage); background: var(--sage-soft); }
   .nav-btn.active .nav-ico { opacity: 1; }
   .nav-btn:active { transform: scale(0.97); }
+  /* 360px 폰에서도 6개 탭이 좁아지거나 줄바꿈으로 깨지지 않게 */
+  @media (max-width: 400px) {
+    .tabbar { padding-left: 2px; padding-right: 2px; }
+    .tabbar-inner { gap: 0; }
+    .nav-btn { font-size: 0.58rem; letter-spacing: -0.07em; padding: 7px 0 5px; gap: 2px; }
+    .nav-btn .nav-ico { width: 24px; height: 24px; }
+    .nav-btn .nav-ico img { width: 22px; height: 22px; }
+  }
 
   .tb-emoji { display: grid; place-items: center; font-size: 1.05rem; line-height: 1; background: var(--sage-soft); }
   .tb-emoji img { width: 26px; height: 26px; object-fit: contain; vertical-align: middle; display: block; filter: drop-shadow(0 1px 1.5px rgba(70, 52, 38, 0.22)); }
@@ -2097,6 +2105,9 @@
   .job-filters select { width: 100%; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 0.78rem; padding: 8px 6px; border-radius: 10px; min-width: 0; }
   /* 공고 종류(전체·공공기관·스튜디오) 한 줄 칩 */
   .job-scope { display: flex; gap: 6px; margin-top: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  /* 체험·특강 카테고리 칩은 5개라 좁은 폰에서도 잘리지 않게 두 줄로 접어 보여 준다 */
+  #pgCat { flex-wrap: wrap; overflow-x: visible; }
+  #pgCat .job-scope-chip { padding: 5px 9px; font-size: 0.76rem; }
   .job-scope::-webkit-scrollbar { display: none; }
   .job-scope-chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--border); background: var(--surface); color: var(--ink-muted); font-family: inherit; font-size: 0.79rem; font-weight: 800; padding: 6px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; line-height: 1.2; }
   .job-scope-chip .chip-ico { width: 18px; height: 18px; object-fit: contain; vertical-align: middle; flex: 0 0 auto; display: block; filter: drop-shadow(0 1px 1px rgba(70, 52, 38, 0.22)); }
@@ -2150,6 +2161,12 @@
   .job-check { font-size: 0.6rem; font-weight: 800; color: var(--pay); background: var(--pay-soft); border: 1px solid var(--pay); border-radius: 999px; padding: 1px 6px; white-space: nowrap; }
   .job-link { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-size: 0.68rem; font-weight: 800; padding: 5px 10px; border-radius: 999px; text-decoration: none; white-space: nowrap; }
   .job-link:active { transform: scale(0.97); }
+  /* 체험·특강 카드 — 카테고리 배지·저장 별 */
+  .pg-badge { display: inline-block; font-size: 0.6rem; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: var(--sage-soft); color: var(--sage); margin-right: 3px; }
+  .pg-card .job-meta { gap: 6px 10px; }
+  .pg-save { flex: 0 0 auto; appearance: none; border: 1px solid var(--border); background: var(--bg); color: var(--ink-muted); font-size: 0.9rem; line-height: 1; padding: 4px 9px; border-radius: 999px; cursor: pointer; }
+  .pg-save.on { color: var(--pay); border-color: var(--pay); background: var(--pay-soft); }
+  .pg-save:active { transform: scale(0.95); }
   .job-free-note { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: var(--lavender-soft); border: 1px solid var(--lavender); color: var(--lavender-deep); border-radius: 11px; padding: 8px 11px; font-size: 0.69rem; font-weight: 700; line-height: 1.4; }
   .job-free-note b { flex: 0 0 auto; font-size: 0.66rem; font-weight: 800; background: var(--surface); border-radius: 999px; padding: 2px 7px; }
   .job-locked { position: relative; overflow: hidden; height: 102px; min-height: 102px; padding: 0; border-style: dashed; }
@@ -2609,6 +2626,7 @@
     <button class="nav-btn" type="button" role="tab" data-tab="notes" aria-selected="false" aria-controls="view-notes"><span class="nav-ico"><img src="assets/icons/v3/nav-notes.png" alt="" aria-hidden="true"></span><span class="nav-txt">수업노트</span></button>
     <button class="nav-btn" type="button" role="tab" data-tab="settle" aria-selected="false" aria-controls="view-settle"><span class="nav-ico"><img src="assets/icons/v3/nav-settle.png" alt="" aria-hidden="true"></span><span class="nav-txt">정산</span></button>
     <button class="nav-btn" type="button" role="tab" data-tab="jobs" aria-selected="false" aria-controls="view-jobs"><span class="nav-ico"><img src="assets/icons/v3/nav-jobs.png" alt="" aria-hidden="true"></span><span class="nav-txt">공고</span></button>
+    <button class="nav-btn" type="button" role="tab" data-tab="programs" aria-selected="false" aria-controls="view-programs"><span class="nav-ico"><img src="assets/icons/v3/nav-programs.png" alt="" aria-hidden="true"></span><span class="nav-txt">체험·특강</span></button>
   </div>
 </nav>
 
@@ -2677,6 +2695,12 @@
       <span class="hg-t">강사 공고</span>
       <span class="hg-d">지역 필터 · 매일 6시</span>
     </button>
+    <button class="hg-card" type="button" data-go="programs">
+      <span class="hg-ico"><img src="assets/icons/v3/nav-programs.png" alt="" aria-hidden="true"></span>
+      <span class="hg-t">체험·특강</span>
+      <span class="hg-d">무료 체험 · 원데이 · 지원사업</span>
+    </button>
+  </div>
   </div>
 
   <div class="home-sec">👑 올인원 전용 보너스</div>
@@ -3109,6 +3133,45 @@
   </section>
 
   <div class="job-list" id="jobList"></div>
+</div>
+
+<!-- ===================== 6. 체험·특강 ===================== -->
+<div class="app view" id="view-programs" data-view="programs" hidden>
+  <header class="header">
+    <div class="brand">
+      <div class="brand-thumb tb-emoji" role="img" aria-label="체험·특강"><img src="assets/icons/v3/nav-programs.png" alt="" aria-hidden="true"></div>
+      <div>
+        <h1>체험·특강</h1>
+        <p>무료 체험 · 특강 · 원데이 · 지도자과정</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="job-banner"><span>🕘</span><span>매일 오전 6시 공공기관 자동 수집 · 지난 일정은 자동으로 빠져요</span></div>
+
+  <section class="panel">
+    <div class="job-search">
+      <input id="pgSearch" type="search" inputmode="search" placeholder="키워드 (예: 요가, 아로마, 무료)" aria-label="특강 키워드 검색">
+      <button type="button" id="pgSearchClear" aria-label="검색어 지우기">✕</button>
+    </div>
+    <div class="job-filters">
+      <select id="pgSido" aria-label="시·도"><option value="">시·도 전체</option></select>
+      <select id="pgSigungu" aria-label="시·군·구"><option value="">시·군·구 전체</option></select>
+    </div>
+    <div class="job-scope" id="pgCat" role="group" aria-label="특강 종류">
+      <button type="button" class="job-scope-chip active" data-cat="" aria-pressed="true">전체</button>
+      <button type="button" class="job-scope-chip" data-cat="무료체험" aria-pressed="false">무료체험</button>
+      <button type="button" class="job-scope-chip" data-cat="특강·워크숍" aria-pressed="false">특강·워크숍</button>
+      <button type="button" class="job-scope-chip" data-cat="원데이클래스" aria-pressed="false">원데이클래스</button>
+      <button type="button" class="job-scope-chip" data-cat="지도자과정 설명회" aria-pressed="false">지도자과정</button>
+    </div>
+    <div class="job-save-row">
+      <button class="job-scope-chip" type="button" id="pgSavedBtn" aria-pressed="false">⭐ 저장한 특강</button>
+      <span class="job-saved" id="pgSavedCount">저장 0개 · 카드의 ☆를 누르면 저장돼요</span>
+    </div>
+  </section>
+
+  <div class="job-list" id="pgList"></div>
 </div>
 
 <div class="pose-modal-backdrop" id="poseModalBackdrop" aria-hidden="true">
@@ -6073,8 +6136,8 @@ setTimeout(recheckLicense, 600);
   }
 
   /* ---------- 탭 셸 ---------- */
-  var TABS = ['home', 'seq', 'notes', 'settle', 'jobs'];
-  var ALL_VIEWS = ['home', 'seq', 'aroma', 'notes', 'settle', 'jobs'];
+  var TABS = ['home', 'seq', 'notes', 'settle', 'jobs', 'programs'];
+  var ALL_VIEWS = ['home', 'seq', 'aroma', 'notes', 'settle', 'jobs', 'programs'];
   var TAB_KEY = 'yelli_tab_v1';
 
   function paintNav(active) {
@@ -6104,6 +6167,7 @@ setTimeout(recheckLicense, 600);
     if (name === 'notes') nbRender();
     if (name === 'settle') stRender();
     if (name === 'jobs') jobRender();
+    if (name === 'programs') pgRender();
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('.nav-btn'), function (b) {
@@ -8002,6 +8066,318 @@ setTimeout(recheckLicense, 600);
   }
 
   /* =========================================================
+     🎓 체험·특강 — GET /api/programs 실시간 연동 + 저장(북마크)
+     카테고리 4종: 무료체험 · 특강·워크숍 · 원데이클래스 · 지도자과정 설명회
+     ========================================================= */
+  var PG_API_URL = 'https://yelli-license-api.vercel.app/api/programs?limit=500';
+  /* 네트워크가 막힌 환경(피클 미니앱)에서도 화면이 비지 않도록 /api/programs 스냅샷을 기본값으로 내장 */
+  var PG_FALLBACK = {"today":"2026-12-19","count":1,"programs":[{"id":"j_89facbbe5d482d76","title":"[경력온(ON)페스타] 창업 체험 특강 [이케바나 & 아로마테라피]","category":"특강·워크숍","host":"부산진여성인력개발센터","region":"부산 부산진구","sido":"부산","sigungu":"부산진구","date":null,"time":null,"place":null,"price":null,"deadline":null,"apply":null,"source_url":"https://www.bswoman.or.kr/sub4/sub1_view.aspx?b=881&p=0&cdt=&txt=","source":"부산진여성인력개발센터","tags":["특강·지원","특강·워크숍","아로마","체험","지원사업"]}]};
+  /* 네트워크가 막힌 환경(피클 미니앱)에서도 화면이 비지 않도록 /api/programs 스냅샷을 기본값으로 내장 */
+  var K_PG_SAVES = 'yelli_program_saves_v1';
+  var PG_CATS = ['무료체험', '특강·워크숍', '원데이클래스', '지도자과정 설명회'];
+  var PG_PAGE = 40;
+  var PROGRAMS = [];
+  var pgShown = PG_PAGE;
+  var pgFilterSig = '';
+  var pgSaves = null;
+  try { pgSaves = readJSON(K_PG_SAVES, {}); } catch (e) { pgSaves = {}; }
+  if (!pgSaves || typeof pgSaves !== 'object' || Object.prototype.toString.call(pgSaves) === '[object Array]') pgSaves = {};
+  var pgState = { q: '', sido: '', sigungu: '', cat: '', savedOnly: false };
+
+  function pgSaveSaved() {
+    try { writeJSON(K_PG_SAVES, pgSaves); } catch (e) {}
+  }
+
+  function pgSavedList() {
+    return Object.keys(pgSaves).map(function (k) { return pgSaves[k]; }).filter(function (p) { return !!(p && p.title); });
+  }
+
+  function pgIsSaved(p) { return !!(p && p.id && pgSaves[p.id]); }
+
+  function pgToggleSave(p) {
+    if (!p || !p.id) return;
+    if (pgSaves[p.id]) {
+      delete pgSaves[p.id];
+      pgSaveSaved();
+      pgRender();
+      toast('저장한 특강에서 뺐어요');
+      return;
+    }
+    pgSaves[p.id] = p;
+    pgSaveSaved();
+    pgRender();
+    toast('⭐ 저장했어요 · 저장한 특강에서 모아 볼 수 있어요');
+  }
+
+  /* 저장한 특강 + 받아 온 특강을 id 기준으로 합친다 */
+  function pgAll() {
+    var map = {};
+    var out = [];
+    pgSavedList().forEach(function (p) { if (!map[p.id]) { map[p.id] = 1; out.push(p); } });
+    PROGRAMS.forEach(function (p) { if (!p || !p.id) return; if (map[p.id]) { for (var i = 0; i < out.length; i += 1) { if (out[i].id === p.id) out[i] = p; } return; } map[p.id] = 1; out.push(p); });
+    return out;
+  }
+
+  function pgIsPast(p) {
+    var base = (p && (p.date || p.deadline)) || '';
+    if (!base) return false;
+    var d = yParse(base);
+    if (!d) return false;
+    d.setHours(0, 0, 0, 0);
+    return d < yToday();
+  }
+
+  function pgDateText(p) {
+    if (!p || !p.date) return '';
+    var d = yParse(p.date);
+    if (!d) return String(p.date) + (p.time ? ' ' + p.time : '');
+    var dow = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일(' + dow + ')' + (p.time ? ' ' + p.time : '');
+  }
+
+  function pgSidoCode(p) {
+    if (p && p.sido) return jobSidoCode(p.sido) || null;
+    var region = String((p && p.region) || '').trim();
+    if (!region) return null;
+    return jobSidoCode(region.split(/[\s·,]/)[0]) || null;
+  }
+
+  function pgSigunguOf(sido, p) {
+    if (!p) return null;
+    if (p.sigungu) return jobDistrictUnit(sido || jobSidoCode(p.sido), p.sigungu);
+    var region = String(p.region || '').trim();
+    if (!region) return null;
+    var parts = region.split(/[\s·,]+/).filter(Boolean);
+    var rest = parts.slice(1).join(' ');
+    return rest ? jobDistrictUnit(sido, rest) : null;
+  }
+
+  function pgRows() {
+    var q = String(pgState.q || '').trim().toLowerCase();
+    var list = pgAll().filter(function (p) {
+      if (!p || !p.title) return false;
+      if (pgState.savedOnly && !pgIsSaved(p)) return false;
+      if (pgIsPast(p)) return false;
+      if (pgState.cat && p.category !== pgState.cat) return false;
+      if (pgState.sido) {
+        if (pgSidoCode(p) !== pgState.sido) return false;
+        if (pgState.sigungu && pgSigunguOf(pgState.sido, p) !== pgState.sigungu) return false;
+      }
+      if (!q) return true;
+      var hay = [p.title, p.host, p.region, p.place, p.price, p.category, (p.tags || []).join(' ')]
+        .filter(Boolean).join(' ').toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+    list.sort(function (a, b) {
+      var da = a.date || a.deadline || '9999-99-99';
+      var db = b.date || b.deadline || '9999-99-99';
+      return da < db ? -1 : da > db ? 1 : 0;
+    });
+    return list;
+  }
+
+  function pgDday(p) {
+    if (!p || !p.deadline) return null;
+    var d = yParse(p.deadline);
+    if (!d) return null;
+    d.setHours(0, 0, 0, 0);
+    var diff = Math.round((d - yToday()) / 86400000);
+    if (diff === 0) return { txt: '마감 D-DAY', cls: 'urgent' };
+    if (diff < 0) return { txt: '신청 마감', cls: '' };
+    if (diff <= 7) return { txt: '마감 D-' + diff, cls: 'urgent' };
+    if (diff <= 14) return { txt: '마감 D-' + diff, cls: 'soon' };
+    return { txt: '마감 D-' + diff, cls: '' };
+  }
+
+  function pgCardHtml(p) {
+    var dd = pgDday(p);
+    var tags = (p.tags || []).filter(function (t) {
+      return t !== '특강·지원' && t !== p.category && PG_CATS.indexOf(t) === -1;
+    }).slice(0, 4);
+    var meta = '';
+    if (p.region) meta += '<span>📍 ' + yEsc(p.region) + '</span>';
+    var when = pgDateText(p);
+    if (when) meta += '<span>🗓 ' + yEsc(when) + '</span>';
+    if (p.place) meta += '<span>🏠 ' + yEsc(p.place) + '</span>';
+    if (p.price) meta += '<span>💰 ' + yEsc(p.price) + '</span>';
+    if (p.deadline) meta += '<span>신청 마감 ' + yEsc(String(p.deadline).slice(5).replace('-', '.')) + '</span>';
+    var applyUrl = /^https?:\/\//i.test(p.apply || '') ? p.apply : '';
+    var sourceUrl = /^https?:\/\//i.test(p.source_url || '') ? p.source_url : '';
+    var saved = pgIsSaved(p);
+    return '<article class="job-card pg-card">'
+      + '<div class="job-top"><div>'
+      + '<div class="job-org"><span class="pg-badge">' + yEsc(p.category || '특강') + '</span> '
+      + yEsc(p.host || p.source || '주최 미상') + '</div>'
+      + '<h3 class="job-title">' + yEsc(p.title) + '</h3></div>'
+      + (dd ? '<span class="job-dday ' + dd.cls + '">' + dd.txt + '</span>' : '')
+      + '</div>'
+      + '<div class="job-meta">' + meta + '</div>'
+      + '<div class="job-foot"><div class="job-tags">'
+      + tags.map(function (t) { return '<span class="job-tag">#' + yEsc(t) + '</span>'; }).join('')
+      + '</div>'
+      + '<button class="pg-save' + (saved ? ' on' : '') + '" type="button" data-pg-save="' + yEsc(p.id) + '" aria-label="' + (saved ? '저장 취소' : '저장') + '" aria-pressed="' + (saved ? 'true' : 'false') + '">' + (saved ? '★' : '☆') + '</button>'
+      + (applyUrl ? '<a class="job-link" href="' + yEsc(applyUrl) + '" target="_blank" rel="noopener noreferrer">신청하기 ↗</a>' : '')
+      + (sourceUrl ? '<a class="job-link" href="' + yEsc(sourceUrl) + '" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>' : '')
+      + '</div></article>';
+  }
+
+  function pgCounts() {
+    var sido = {}, unit = {};
+    pgAll().forEach(function (p) {
+      if (!p || !p.title || pgIsPast(p)) return;
+      if (pgState.cat && p.category !== pgState.cat) return;
+      var s = pgSidoCode(p);
+      if (!s) return;
+      sido[s] = (sido[s] || 0) + 1;
+      var u = pgSigunguOf(s, p);
+      if (u) unit[s + '|' + u] = (unit[s + '|' + u] || 0) + 1;
+    });
+    return { sido: sido, unit: unit };
+  }
+
+  function pgFillSido() {
+    var sel = $('pgSido'); if (!sel) return;
+    var counts = pgCounts().sido;
+    var total = 0;
+    Object.keys(counts).forEach(function (k) { total += counts[k]; });
+    sel.innerHTML = '<option value="">시·도 전체 (' + total + ')</option>'
+      + jobSidoList().map(function (s) {
+        return '<option value="' + yEsc(s) + '">' + yEsc(s) + ' (' + (counts[s] || 0) + ')</option>';
+      }).join('');
+    sel.value = pgState.sido || '';
+    if (sel.value !== (pgState.sido || '')) { sel.value = ''; pgState.sido = ''; pgState.sigungu = ''; }
+  }
+
+  function pgFillSigungu(sido, keep) {
+    var sel = $('pgSigungu'); if (!sel) return;
+    var list = JOB_DISTRICTS[sido] || [];
+    var counts = pgCounts().unit;
+    var html = '<option value="">' + (!sido || list.length ? '시·군·구 전체' : '시·군·구 없음') + '</option>';
+    list.forEach(function (sg) {
+      html += '<option value="' + yEsc(sg) + '">' + yEsc(sg) + ' (' + (counts[sido + '|' + sg] || 0) + ')</option>';
+    });
+    sel.innerHTML = html;
+    sel.value = (keep && list.indexOf(keep) !== -1) ? keep : '';
+    sel.disabled = !list.length;
+  }
+
+  function pgCatSync() {
+    var wrap = $('pgCat'); if (!wrap) return;
+    Array.prototype.forEach.call(wrap.querySelectorAll('[data-cat]'), function (b) {
+      var on = (b.getAttribute('data-cat') || '') === (pgState.cat || '');
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var savedBtn = $('pgSavedBtn');
+    if (savedBtn) {
+      savedBtn.classList.toggle('active', !!pgState.savedOnly);
+      savedBtn.setAttribute('aria-pressed', pgState.savedOnly ? 'true' : 'false');
+    }
+    var cnt = $('pgSavedCount');
+    if (cnt) {
+      var n = pgSavedList().length;
+      cnt.textContent = n ? ('저장 ' + n + '개') : '저장 0개 · 카드의 ☆를 누르면 저장돼요';
+    }
+  }
+
+  function pgRender() {
+    var list = $('pgList'); if (!list) return;
+    pgFillSido();
+    pgFillSigungu(pgState.sido || '', pgState.sigungu || '');
+    pgState.sigungu = $('pgSigungu') ? ($('pgSigungu').value || '') : '';
+    pgCatSync();
+    var rows = pgRows();
+    var sig = [pgState.q, pgState.sido, pgState.sigungu, pgState.cat, pgState.savedOnly ? '1' : '0', PROGRAMS.length].join('|');
+    if (sig !== pgFilterSig) { pgFilterSig = sig; pgShown = PG_PAGE; }
+    if (!rows.length) {
+      list.innerHTML = '<div class="job-empty">'
+        + (pgState.savedOnly ? '저장한 특강이 아직 없어요.<br>마음에 드는 특강 카드의 ☆를 눌러 보세요.'
+          : pgState.cat ? '이 조건에 맞는 특강이 아직 없어요.<br>종류를 바꾸거나 지역을 넓혀 보세요.'
+          : '지금은 모집 중인 체험·특강이 없어요.<br>매일 오전 6시에 공공기관 특강을 다시 모아 둘게요.')
+        + '</div>';
+      return;
+    }
+    var shown = rows.slice(0, Math.min(rows.length, pgShown));
+    var html = '';
+    shown.forEach(function (p) { html += pgCardHtml(p); });
+    if (shown.length < rows.length) {
+      html += '<button class="job-more" type="button" id="pgMoreBtn">더 보기 · ' + (rows.length - shown.length) + '건 남음</button>';
+    }
+    list.innerHTML = html;
+    var more = $('pgMoreBtn');
+    if (more) more.addEventListener('click', function () { pgShown += 80; pgRender(); });
+  }
+
+  function pgLoadLive() {
+    if (typeof fetch !== 'function') return;
+    var controller = null;
+    try { controller = typeof AbortController !== 'undefined' ? new AbortController() : null; } catch (e) { controller = null; }
+    var timer = setTimeout(function () { if (controller) { try { controller.abort(); } catch (e) {} } }, 8000);
+    fetch(PG_API_URL, { method: 'GET', headers: { 'Accept': 'application/json' }, cache: 'no-store', signal: controller ? controller.signal : undefined })
+      .then(function (res) { return res && res.ok ? res.json() : null; })
+      .then(function (data) {
+        clearTimeout(timer);
+        var incoming = data && Array.isArray(data.programs) ? data.programs : null;
+        if (!incoming) return;
+        PROGRAMS = incoming;
+        pgRender();
+      })
+      .catch(function () { clearTimeout(timer); });
+  }
+
+  if ($('pgCat')) {
+    $('pgCat').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-cat]');
+      if (!b) return;
+      pgState.cat = b.getAttribute('data-cat') || '';
+      pgRender();
+    });
+  }
+  if ($('pgSavedBtn')) {
+    $('pgSavedBtn').addEventListener('click', function () {
+      pgState.savedOnly = !pgState.savedOnly;
+      pgRender();
+    });
+  }
+  if ($('pgSido')) {
+    $('pgSido').addEventListener('change', function () {
+      pgState.sido = this.value;
+      pgState.sigungu = '';
+      pgFillSigungu(pgState.sido, '');
+      pgRender();
+    });
+  }
+  if ($('pgSigungu')) {
+    $('pgSigungu').addEventListener('change', function () { pgState.sigungu = this.value; pgRender(); });
+  }
+  if ($('pgSearch')) {
+    $('pgSearch').addEventListener('input', function () {
+      pgState.q = this.value;
+      var c = $('pgSearchClear');
+      if (c) c.classList.toggle('show', !!this.value);
+      pgRender();
+    });
+  }
+  if ($('pgSearchClear')) {
+    $('pgSearchClear').addEventListener('click', function () {
+      pgState.q = '';
+      if ($('pgSearch')) $('pgSearch').value = '';
+      this.classList.remove('show');
+      pgRender();
+    });
+  }
+  if ($('pgList')) {
+    $('pgList').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-pg-save]');
+      if (!b) return;
+      var id = b.getAttribute('data-pg-save');
+      var found = null;
+      pgAll().forEach(function (p) { if (p.id === id) found = p; });
+      pgToggleSave(found);
+    });
+  }
+
+  /* =========================================================
      🏠 홈 대시보드
      ========================================================= */
   function homeRegionLabel() {
@@ -8127,6 +8503,9 @@ setTimeout(recheckLicense, 600);
   stRender();
   homeRender();
   jobLoadLive();
+  PROGRAMS = (PG_FALLBACK && PG_FALLBACK.programs) ? PG_FALLBACK.programs.slice() : [];
+  pgRender();
+  pgLoadLive();
 
   var startTab = 'home';
   try { startTab = sessionStorage.getItem(TAB_KEY) || 'home'; } catch (e) {}
@@ -8490,13 +8869,7 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!hadController || swReloaded) return;
     swReloaded = true;
-    // 스플래시가 떠 있는 도중에 갑자기 새로고침되지 않도록, 스플래시가 끝난 뒤에 새로고침한다.
-    // (새로고침된 화면에서는 sessionStorage 기록 덕분에 스플래시가 다시 뜨지 않는다.)
-    if (window.__yelliSplashDone) { location.reload(); return; }
-    let reloaded = false;
-    const reloadNow = () => { if (reloaded) return; reloaded = true; location.reload(); };
-    window.addEventListener('yelli:splashdone', reloadNow, { once: true });
-    setTimeout(reloadNow, 3000);
+    location.reload();
   });
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js')
