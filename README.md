@@ -77,15 +77,23 @@
 - **필터·건수**: `시·도 전체 (151)` 건수와 종류·키워드·지역 필터는 그대로이며, 어느 필터를 눌러도 무료 상태에서는 최대 3건까지만 열리고 나머지는 잠금 안내 카드로 처리합니다. 이용권을 입력하면 `refreshLicenseUI` 가 `체험·특강` 목록도 다시 그려 즉시 전체가 열립니다.
 - 미니앱(`mini-apps/yelli-sequence-builder/index.html`)도 같은 내용으로 동기화했습니다.
 
+## 전용 링크 페이지 /links/ 카카오톡 오픈채팅 추가 · 카드 정돈 (2026-12-20)
+
+- **카카오톡 상담·문의 카드 추가**: `https://open.kakao.com/o/sksVhj2i` (1:1 오픈채팅 · 새 탭 · `target="_blank" rel="noopener noreferrer"` · `#linkKakao`). 왼쪽에 노란 카카오톡 타일(`#FEE500`)과 `TALK` 말풍선 아이콘, 카드 테두리도 은은한 노란 톤(`#F1DE7C`, 다크 모드 `#6B5B12`)으로 한눈에 띄게 했습니다.
+- **링크 순서(4개)**: ① 옐리노트 (YELLI NOTE) — 강조 카드 ② 웰니스요가협회 홈페이지 ③ 카카오톡 상담·문의 ④ 인스타그램 `@yoga_ratna_`.
+- **카드 디자인 정돈**: 이모지 대신 왼쪽 46×46 아이콘 타일(옐리 캐릭터 `../icon-192.png` · 홈페이지 집 아이콘 · 카카오톡 `TALK` · 인스타그램 그라데이션 카메라), 가운데 정렬 제목·부제, 오른쪽 화살표 아이콘. 크림 배경·딥 그린·라벤더 포인트와 다크 모드는 그대로 유지했습니다.
+- `sw.js`는 기존처럼 `/links` · `/links/*`를 캐시에서 제외합니다(변경 없음).
+
 ## 통신판매업 문구 제거 · 전용 링크 페이지 /links/ (v79)
 
 - **법적 고지 '사업자 정보' 탭**: `통신판매업 신고번호 / 신고 진행 중 (발급 후 반영 예정)` 줄을 뺐습니다. 상호(`웰니스요가협회`) · 대표자(`윤수정`) · 사업자등록번호(`407-82-83682`) · 사업장 주소 · 고객문의 · `© 웰니스요가협회 · 옐리노트 (YELLI NOTE)` 와 약관·환불·개인정보 탭은 그대로입니다.
 - **미니앱 동기화**: `mini-apps/yelli-sequence-builder/index.html`도 같은 내용으로 동기화했습니다.
 - **서비스 워커(`sw.js` v79)**: `/links` · `/links/*` 요청은 옐리노트 캐시에서 제외했습니다(앱의 `/index.html` 캐시를 덮어쓰지 않도록). 페이지 캐시 저장도 앱 본체(`/`, `/index.html`)에서만 합니다.
 - **전용 링크 페이지(`/links/index.html`)**: 라트나 · 웰니스요가협회 링크 모음. 크림 배경(`#FAF7F0`)에 딥 그린(`#2E4F3E`)·라벤더(`#6D528C`) 포인트, 옐리 아이콘(`../icon-192.png`), 1열 링크 카드 3개.
-  1. 🧘‍♀️ 옐리노트 (YELLI NOTE) → `https://wellness-yoga-association.github.io/` (강조 카드 · `아사나 500종+ · 전국 공고 · 수업정산 (코드 YELLI-FREE3 3일 무료체험)`)
-  2. 🌿 웰니스요가협회 홈페이지 → `https://ratna-wellness-links.marinefeast4.chatgpt.site/` (`#linkHomepage` · 새 탭 · `rel="noopener noreferrer"`)
-  3. 📸 인스타그램 @yoga_ratna_ → `https://www.instagram.com/yoga_ratna_/`
+  1. 옐리노트 (YELLI NOTE) → `https://wellness-yoga-association.github.io/` (강조 카드 · `아사나 500종+ · 전국 공고 · 수업정산 (코드 YELLI-FREE3 3일 무료체험)`)
+  2. 웰니스요가협회 홈페이지 → `https://ratna-wellness-links.marinefeast4.chatgpt.site/` (`#linkHomepage` · 새 탭 · `rel="noopener noreferrer"`)
+  3. 인스타그램 @yoga_ratna_ → `https://www.instagram.com/yoga_ratna_/`
+  - (2026-12-20) 카카오톡 상담·문의 카드를 3번째에 추가해 4개가 되었고, 카드 아이콘 타일·가운데 정렬로 다듬었습니다 — 위 항목 참고.
   - 안내 토스트·미연결 스크립트와 `수업 · 행사 · 출강 문의`(`mailto`) 카드는 제거했습니다.
 
 ## 시퀀스 카드 하단 멘트 · 12동작 넘으면 여러 장 저장 (v78)

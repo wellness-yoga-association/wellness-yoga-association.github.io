@@ -115,9 +115,9 @@
   .link-card {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     min-height: 68px;
-    padding: 17px 18px;
+    padding: 14px 14px 14px 16px;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -127,16 +127,62 @@
     transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
   }
 
-  .link-emoji {
+  .link-icon {
     flex: 0 0 auto;
-    font-size: 24px;
-    line-height: 1;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--lavender-soft);
+  }
+
+  .link-icon img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .link-icon svg {
+    display: block;
+    width: 26px;
+    height: 26px;
+  }
+
+  .link-icon--home {
+    background: #E8F0E9;
+    color: #2E4F3E;
+  }
+
+  .link-icon--kakao {
+    background: #FEE500;
+  }
+
+  .link-icon--kakao svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .link-icon--insta {
+    background: linear-gradient(135deg, #F9CE34 0%, #EE2A7B 50%, #6228D7 100%);
+    color: #FFFFFF;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .link-icon--home {
+      background: #24382C;
+      color: #A9C9AE;
+    }
   }
 
   .link-body {
     flex: 1 1 auto;
     min-width: 0;
     display: block;
+    text-align: center;
   }
 
   .link-title {
@@ -161,11 +207,16 @@
 
   .link-arrow {
     flex: 0 0 auto;
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 1;
+    width: 16px;
+    height: 16px;
     color: var(--lavender);
     transition: transform 0.15s ease;
+  }
+
+  .link-arrow svg {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 
   @media (hover: hover) {
@@ -195,8 +246,8 @@
     box-shadow: 0 8px 22px rgba(46, 79, 62, 0.24);
   }
 
-  .link-card--primary .link-emoji {
-    font-size: 26px;
+  .link-card--primary .link-icon {
+    background: #EFE9F5;
   }
 
   .link-card--primary .link-title {
@@ -220,6 +271,25 @@
 
   .link-card--primary:focus-visible {
     outline-color: var(--lavender);
+  }
+
+  /* ---- 카카오톡 카드 ---- */
+  .link-card--kakao {
+    border-color: #F1DE7C;
+    box-shadow: 0 3px 12px rgba(254, 229, 0, 0.16);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .link-card--kakao {
+      border-color: #6B5B12;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+  }
+
+  @media (hover: hover) {
+    .link-card--kakao:hover {
+      border-color: #E5C93F;
+    }
   }
 
   /* ---- 하단 ---- */
@@ -261,30 +331,58 @@
 
   <nav class="links" aria-label="링크 모음">
     <a class="link-card link-card--primary" href="https://wellness-yoga-association.github.io/" target="_blank" rel="noopener noreferrer">
-      <span class="link-emoji" aria-hidden="true">🧘‍♀️</span>
+      <span class="link-icon" aria-hidden="true">
+        <img src="../icon-192.png" width="46" height="46" alt="">
+      </span>
       <span class="link-body">
         <span class="link-title">옐리노트 (YELLI NOTE)</span>
         <span class="link-sub">아사나 500종+ · 전국 공고 · 수업정산 (코드 <span class="nowrap">YELLI-FREE3</span> 3일 무료체험)</span>
       </span>
-      <span class="link-arrow" aria-hidden="true">→</span>
+      <span class="link-arrow" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+      </span>
     </a>
 
     <a class="link-card" id="linkHomepage" href="https://ratna-wellness-links.marinefeast4.chatgpt.site/" target="_blank" rel="noopener noreferrer">
-      <span class="link-emoji" aria-hidden="true">🌿</span>
+      <span class="link-icon link-icon--home" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>
+      </span>
       <span class="link-body">
         <span class="link-title">웰니스요가협회 홈페이지</span>
         <span class="link-sub">협회 프로그램 · 교육 · 행사 안내</span>
       </span>
-      <span class="link-arrow" aria-hidden="true">→</span>
+      <span class="link-arrow" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+      </span>
+    </a>
+
+    <a class="link-card link-card--kakao" id="linkKakao" href="https://open.kakao.com/o/sksVhj2i" target="_blank" rel="noopener noreferrer">
+      <span class="link-icon link-icon--kakao" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path fill="#3C1E1E" d="M12 4C7.03 4 3 7.13 3 11c0 2.42 1.56 4.55 3.96 5.87-.17.65-.63 2.36-.72 2.73-.11.45.17.44.35.32.15-.1 2.33-1.58 3.28-2.23.69.1 1.4.16 2.13.16 4.97 0 9-3.13 9-7S16.97 4 12 4z"/>
+          <text x="12" y="12.9" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="5.6" font-weight="800" fill="#FEE500">TALK</text>
+        </svg>
+      </span>
+      <span class="link-body">
+        <span class="link-title">카카오톡 상담·문의</span>
+        <span class="link-sub">1:1 오픈채팅 · 수업·행사·출강 문의</span>
+      </span>
+      <span class="link-arrow" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+      </span>
     </a>
 
     <a class="link-card" href="https://www.instagram.com/yoga_ratna_/" target="_blank" rel="noopener noreferrer">
-      <span class="link-emoji" aria-hidden="true">📸</span>
+      <span class="link-icon link-icon--insta" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r="1" fill="currentColor" stroke="none"/></svg>
+      </span>
       <span class="link-body">
         <span class="link-title">인스타그램 @yoga_ratna_</span>
         <span class="link-sub">김해 요가·웰니스 소식</span>
       </span>
-      <span class="link-arrow" aria-hidden="true">→</span>
+      <span class="link-arrow" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+      </span>
     </a>
 
   </nav>
