@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>라트나 · 웰니스요가협회</title>
+<meta name="description" content="김해 요가크루 · 웰니스 프로그램 기획 &amp; 옐리노트 — 라트나 · 웰니스요가협회 링크">
+<meta name="theme-color" content="#FAF7F0">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<link rel="canonical" href="https://wellness-yoga-association.github.io/links/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="웰니스요가협회">
+<meta property="og:title" content="라트나 · 웰니스요가협회">
+<meta property="og:description" content="김해 요가크루 · 웰니스 프로그램 기획 &amp; 옐리노트">
+<meta property="og:image" content="https://wellness-yoga-association.github.io/icon-512.png">
+<meta property="og:url" content="https://wellness-yoga-association.github.io/links/">
+<meta name="twitter:card" content="summary">
+<style>
+  :root {
+    --bg: #FAF7F0;
+    --surface: #FFFFFF;
+    --ink: #1F2A24;
+    --ink-soft: #5F6B63;
+    --green: #2E4F3E;
+    --green-deep: #223D30;
+    --lavender: #6D528C;
+    --lavender-soft: #EFE9F5;
+    --border: #E7E0D4;
+    --radius: 20px;
+    --shadow: 0 2px 10px rgba(46, 79, 62, 0.05);
+    --shadow-hover: 0 8px 20px rgba(46, 79, 62, 0.12);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141312;
+      --surface: #1E1C1A;
+      --ink: #F5F2ED;
+      --ink-soft: #BEB5AB;
+      --green: #A9C9AE;
+      --green-deep: #8FB596;
+      --lavender: #B89FD4;
+      --lavender-soft: #2F2638;
+      --border: #38332E;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  body {
+    min-height: 100vh;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 48px 20px calc(32px + env(safe-area-inset-bottom));
+  }
+
+  /* ---- 프로필 헤더 ---- */
+  .profile {
+    text-align: center;
+  }
+
+  .avatar {
+    display: block;
+    width: 104px;
+    height: 104px;
+    margin: 0 auto;
+    border-radius: 50%;
+    border: 3px solid var(--surface);
+    box-shadow: 0 6px 18px rgba(46, 79, 62, 0.14);
+    object-fit: cover;
+    background: var(--lavender-soft);
+  }
+
+  .profile h1 {
+    margin: 18px 0 0;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    color: var(--green);
+    word-break: keep-all;
+  }
+
+  .tagline {
+    margin: 8px 0 0;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    word-break: keep-all;
+  }
+
+  /* ---- 링크 카드 (1열) ---- */
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 34px;
+  }
+
+  .link-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 68px;
+    padding: 17px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+
+  .link-emoji {
+    flex: 0 0 auto;
+    font-size: 24px;
+    line-height: 1;
+  }
+
+  .link-body {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: block;
+  }
+
+  .link-title {
+    display: block;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+
+  .link-sub {
+    display: block;
+    margin-top: 3px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    word-break: keep-all;
+  }
+
+  .nowrap { white-space: nowrap; }
+
+  .link-arrow {
+    flex: 0 0 auto;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--lavender);
+    transition: transform 0.15s ease;
+  }
+
+  @media (hover: hover) {
+    .link-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(109, 82, 140, 0.35);
+    }
+    .link-card:hover .link-arrow {
+      transform: translateX(3px);
+    }
+  }
+
+  .link-card:active {
+    transform: scale(0.99);
+  }
+
+  .link-card:focus-visible {
+    outline: 3px solid var(--lavender);
+    outline-offset: 2px;
+  }
+
+  /* ---- 강조 카드: 옐리노트 ---- */
+  .link-card--primary {
+    background: linear-gradient(135deg, #2E4F3E 0%, #3A624E 100%);
+    border-color: transparent;
+    box-shadow: 0 8px 22px rgba(46, 79, 62, 0.24);
+  }
+
+  .link-card--primary .link-emoji {
+    font-size: 26px;
+  }
+
+  .link-card--primary .link-title {
+    color: #FFFFFF;
+  }
+
+  .link-card--primary .link-sub {
+    color: #D9E5DC;
+  }
+
+  .link-card--primary .link-arrow {
+    color: #E6DDF1;
+  }
+
+  @media (hover: hover) {
+    .link-card--primary:hover {
+      border-color: transparent;
+      box-shadow: 0 12px 26px rgba(46, 79, 62, 0.32);
+    }
+  }
+
+  .link-card--primary:focus-visible {
+    outline-color: var(--lavender);
+  }
+
+  /* ---- 하단 ---- */
+  .footer {
+    margin-top: 38px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    opacity: 0.85;
+  }
+
+  /* ---- 안내 토스트 ---- */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 8px);
+    max-width: calc(100% - 40px);
+    padding: 12px 18px;
+    border-radius: 14px;
+    background: var(--green-deep);
+    color: #FAF7F0;
+    font-size: 13.5px;
+    line-height: 1.45;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 10;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  /* ---- 데스크톱 ---- */
+  @media (min-width: 640px) {
+    .wrap {
+      padding-top: 72px;
+      padding-bottom: 48px;
+    }
+    .avatar {
+      width: 112px;
+      height: 112px;
+    }
+    .profile h1 {
+      font-size: 26px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .link-card, .link-arrow, .toast { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="profile">
+    <img class="avatar" src="../icon-192.png" width="104" height="104" alt="옐리 캐릭터">
+    <h1>라트나 · 웰니스요가협회</h1>
+    <p class="tagline">김해 요가크루 · 웰니스 프로그램 기획 &amp; 옐리노트</p>
+  </header>
+
+  <nav class="links" aria-label="링크 모음">
+    <a class="link-card link-card--primary" href="https://wellness-yoga-association.github.io/" target="_blank" rel="noopener noreferrer">
+      <span class="link-emoji" aria-hidden="true">🧘‍♀️</span>
+      <span class="link-body">
+        <span class="link-title">옐리노트 (YELLI NOTE)</span>
+        <span class="link-sub">아사나 500종+ · 전국 공고 · 수업정산 (코드 <span class="nowrap">YELLI-FREE3</span> 3일 무료체험)</span>
+      </span>
+      <span class="link-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <!-- 협회 홈페이지: 주소가 정해지면 아래 data-url 에 URL을 넣어 주세요. 비어 있으면 클릭 시 안내가 뜹니다. -->
+    <a class="link-card" id="linkHomepage" href="#" data-url="">
+      <span class="link-emoji" aria-hidden="true">🌿</span>
+      <span class="link-body">
+        <span class="link-title">웰니스요가협회 홈페이지</span>
+        <span class="link-sub">협회 프로그램 · 교육 · 행사 안내</span>
+      </span>
+      <span class="link-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="link-card" href="https://www.instagram.com/yoga_ratna_/" target="_blank" rel="noopener noreferrer">
+      <span class="link-emoji" aria-hidden="true">📸</span>
+      <span class="link-body">
+        <span class="link-title">인스타그램 @yoga_ratna_</span>
+        <span class="link-sub">김해 요가·웰니스 소식</span>
+      </span>
+      <span class="link-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="link-card" href="mailto:wellness_ratna@naver.com">
+      <span class="link-emoji" aria-hidden="true">✉️</span>
+      <span class="link-body">
+        <span class="link-title">수업 · 행사 · 출강 문의</span>
+        <span class="link-sub">wellness_ratna@naver.com</span>
+      </span>
+      <span class="link-arrow" aria-hidden="true">→</span>
+    </a>
+  </nav>
+
+  <p class="footer">© 웰니스요가협회 · 라트나</p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var home = document.getElementById('linkHomepage');
+  var toast = document.getElementById('toast');
+  var timer = null;
+
+  function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function () { toast.classList.remove('show'); }, 3400);
+  }
+
+  if (home) {
+    var url = (home.getAttribute('data-url') || '').trim();
+    if (url && url !== '#') {
+      home.href = url;
+      home.target = '_blank';
+      home.rel = 'noopener noreferrer';
+    }
+    home.addEventListener('click', function (e) {
+      var u = (home.getAttribute('data-url') || '').trim();
+      if (!u || u === '#') {
+        e.preventDefault();
+        showToast('협회 홈페이지 주소는 아직 연결되지 않았어요. 수업·행사 문의는 메일이나 인스타그램 DM으로 보내 주세요.');
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

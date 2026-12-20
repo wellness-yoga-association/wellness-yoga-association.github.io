@@ -1,5 +1,5 @@
 /* 옐리노트 오프라인 캐시 (루트 도메인 / 기준) */
-const CACHE = 'yelli-sequence-builder-v78';
+const CACHE = 'yelli-sequence-builder-v79';
 const ASSETS = [
   '/',
   '/index.html',
@@ -50,19 +50,28 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  // /links/ 전용 링크 페이지는 옐리노트 캐시에서 제외한다 (앱 index.html을 덮어쓰지 않도록).
+  if (url.pathname === '/links' || url.pathname.startsWith('/links/')) return;
+
   // 페이지(HTML)는 네트워크 우선: 새로 배포한 버전이 바로 보이게 하고,
-  // 인터넷이 없을 때만 캐시로 연다.
+  // 인터넷이 없을 때만 캐시로 연다. 캐시 저장은 앱 본체(/)만.
   if (req.mode === 'navigate') {
+    const isAppPage = url.pathname === '/' || url.pathname === '/index.html';
     event.respondWith(
       fetch(req)
         .then((res) => {
-          if (res && res.ok) {
+          if (res && res.ok && isAppPage) {
             const copy = res.clone();
             caches.open(CACHE).then((cache) => cache.put('/index.html', copy));
           }
           return res;
         })
-        .catch(() => caches.match('/index.html', { ignoreSearch: true }))
+        .catch(() => (isAppPage
+          ? caches.match('/index.html', { ignoreSearch: true })
+          : caches.match(req, { ignoreSearch: true })))
     );
     return;
   }

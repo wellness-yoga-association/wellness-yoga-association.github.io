@@ -41,7 +41,7 @@
 
 ## 업데이트 방법
 
-`index.html`을 고친 뒤 `sw.js`의 `CACHE` 값을 올리면(`-v7` → `-v8`) 기존 방문자 브라우저에도 새 버전이 바로 반영됩니다. 현재 `-v78`.
+`index.html`을 고친 뒤 `sw.js`의 `CACHE` 값을 올리면(`-v7` → `-v8`) 기존 방문자 브라우저에도 새 버전이 바로 반영됩니다. 현재 `-v79`.
 
 ## 계좌이체 결제 · 입금 확인 요청 (v75)
 
@@ -69,6 +69,17 @@
   - 고양이-소·테이블탑 미세 변주: `cat-cow-knees-lifted` · `cat-cow-rib-circles` · `cat-pose-feet-side` · `side-lying-cat-cow` · `prone-scapular-retraction`.
   - 그림으로 표현되지 않아 재생성 후 제외: `standing-calf-raises`(발뒤꿈치 들림) · `table-top-wrist-stretch`(손가락을 뒤집어 짚는 손목 자세).
 - **아사나 전체 692종** (시팅 182 · 스탠딩 157 · 쪼그려앉기 35 · 닐링 59 · 프론 67 · 라잉 98 · 사이드 라이잉 19 · 암밸런스 58 · 역자세 17). 스프라이트 시트 재조립: seated 156 · standing 150 · core 108 · fold 70 · backbend 100 · hips 108.
+
+## 통신판매업 문구 제거 · 전용 링크 페이지 /links/ (v79)
+
+- **법적 고지 '사업자 정보' 탭**: `통신판매업 신고번호 / 신고 진행 중 (발급 후 반영 예정)` 줄을 뺐습니다. 상호(`웰니스요가협회`) · 대표자(`윤수정`) · 사업자등록번호(`407-82-83682`) · 사업장 주소 · 고객문의 · `© 웰니스요가협회 · 옐리노트 (YELLI NOTE)` 와 약관·환불·개인정보 탭은 그대로입니다.
+- **미니앱 동기화**: `mini-apps/yelli-sequence-builder/index.html`도 같은 내용으로 동기화했습니다.
+- **서비스 워커(`sw.js` v79)**: `/links` · `/links/*` 요청은 옐리노트 캐시에서 제외했습니다(앱의 `/index.html` 캐시를 덮어쓰지 않도록). 페이지 캐시 저장도 앱 본체(`/`, `/index.html`)에서만 합니다.
+- **전용 링크 페이지(`/links/index.html`)**: 라트나 · 웰니스요가협회 링크 모음. 크림 배경(`#FAF7F0`)에 딥 그린(`#2E4F3E`)·라벤더(`#6D528C`) 포인트, 옐리 아이콘(`../icon-192.png`), 1열 링크 카드 4개.
+  1. 🧘‍♀️ 옐리노트 (YELLI NOTE) → `https://wellness-yoga-association.github.io/` (강조 카드 · `아사나 500종+ · 전국 공고 · 수업정산 (코드 YELLI-FREE3 3일 무료체험)`)
+  2. 🌿 웰니스요가협회 홈페이지 → **주소 확정 전**: `#linkHomepage` 의 `data-url=""` 만 바꾸면 연결됩니다(비어 있으면 클릭 시 안내 토스트).
+  3. 📸 인스타그램 @yoga_ratna_ → `https://www.instagram.com/yoga_ratna_/`
+  4. ✉️ 수업 · 행사 · 출강 문의 → `mailto:wellness_ratna@naver.com`
 
 ## 시퀀스 카드 하단 멘트 · 12동작 넘으면 여러 장 저장 (v78)
 
