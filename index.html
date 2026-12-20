@@ -4415,6 +4415,8 @@
 <script>
 const POSES = [
   // ── 시팅 (Sitting) ──
+  { id: "seated-cat-cow", name: "앉아서 고양이 소", sanskrit: "Seated Cat-Cow", cat: "seated", dur: "6회", cue: "이지 포즈에서 손 무릎에 얹고 등 말았다 펴기", props: [] },
+  { id: "seated-hip-circles", name: "앉아서 골반 돌리기", sanskrit: "Seated Hip Circles", cat: "seated", dur: "좌우 5회", cue: "이지 포즈에서 손 무릎에 두고 상체로 원 그리기", props: [] },
   { id: "sukhasana", name: "수카아사나", sanskrit: "Sukhasana", cat: "seated", dur: "3분", cue: "어깨 힘 빼고 호흡 고르기", props: [] },
   { id: "meditation", name: "디아나 수카아사나", sanskrit: "Dhyana", cat: "hips", dur: "5분", cue: "눈 감고 호흡만 남기기", props: [] },
   { id: "siddhasana", name: "싣다아사나", sanskrit: "Siddhasana", cat: "seated", dur: "3분", cue: "발 포개고 척추 세우기", props: [] },
@@ -4624,11 +4626,28 @@ const POSES = [
   { id: "eka-pada-padangusthasana-squat", name: "에카 파다 파당구스타아사나 스쿼트", sanskrit: "Eka Pada Padangusthasana Squat", cat: "hips", dur: "좌우 5호흡", cue: "한 다리 앞으로 펴 두 손으로 발 잡고 쪼그려 앉기", props: [] },
   { id: "garudasana-variation-1", name: "가루다사나 변형 1", sanskrit: "Garudasana Variation 1", cat: "hips", dur: "좌우 5호흡", cue: "독수리 다리·팔로 반쯤 앉아 상체 숙이기", props: [] },
   { id: "yoga-squat-variation", name: "요가 스쿼트 변형", sanskrit: "Yoga Squat Variation", cat: "hips", dur: "5 호흡", cue: "깊은 스쿼트에서 두 팔 무릎 안쪽으로 늘어뜨려 손끝 바닥에", props: [] },
+  { id: "squat-ankle-mobility", name: "스쿼트 발목 풀기", sanskrit: "Squat Ankle Mobility", cat: "hips", dur: "1분", cue: "깊은 스쿼트로 앉아 발뒤꿈치를 바닥에 누르기", props: [] },
+  { id: "squat-knee-circles", name: "스쿼트 무릎 돌리기", sanskrit: "Squat Knee Circles", cat: "hips", dur: "좌우 5회", cue: "깊은 스쿼트에서 두 손 무릎에 얹고 무릎 함께 돌리기", props: [] },
+  { id: "squat-hip-circles", name: "스쿼트 골반 돌리기", sanskrit: "Squat Hip Circles", cat: "hips", dur: "좌우 5회", cue: "깊은 스쿼트에서 손 허리에 얹고 골반 돌리기", props: [] },
   { id: "prapadasana", name: "프라파다아사나", sanskrit: "Prapadasana", cat: "seated", dur: "", cue: "발끝으로 쪼그려 앉아 합장 · 발끝 균형", props: [] },
   { id: "parivrtta-prapadasana", name: "파리브리타 프라파다아사나", sanskrit: "Parivrtta Prapadasana", cat: "seated", dur: "좌우 5호흡", cue: "발끝으로 쪼그려 앉아 비틀기 · 발목 밸런스", props: [] },
   { id: "pasasana", name: "파사아사나", sanskrit: "Pasasana", cat: "seated", dur: "", cue: "쪼그려 앉아 두 팔 올가미처럼 감아 비틀기", props: [] },
   { id: "block-malasana", name: "블록을 사용한 말라아사나", sanskrit: "Block Malasana", cat: "hips", dur: "1분", cue: "블록 위에 앉아 스쿼트로 가슴 앞 합장", props: ["블록"] },
   // ── 스탠딩 (Standing) ──
+  { id: "neck-rolls", name: "목 돌리기", sanskrit: "Griva Chakra (Neck Rolls)", cat: "standing", dur: "좌우 5회", cue: "귀를 어깨로 천천히 굴리며 목 힘 빼기", props: [] },
+  { id: "shoulder-circles", name: "어깨 돌리기", sanskrit: "Skandha Chakra (Shoulder Circles)", cat: "standing", dur: "앞뒤 8회", cue: "손끝을 어깨에 얹고 팔꿈치로 큰 원 그리기", props: [] },
+  { id: "arm-circles", name: "팔 원 그리기", sanskrit: "Bhuja Chakra (Arm Circles)", cat: "standing", dur: "앞뒤 8회", cue: "팔 옆으로 길게 펴고 점점 크게 원 그리기", props: [] },
+  { id: "wrist-rotations", name: "손목 돌리기", sanskrit: "Mani Chakra (Wrist Rotations)", cat: "standing", dur: "양쪽 8회", cue: "손깍지 껴 가슴 앞에서 손목 부드럽게 돌리기", props: [] },
+  { id: "standing-wrist-stretch", name: "서서 손목 앞뒤로 펴기", sanskrit: "Standing Wrist Flexion Extension", cat: "standing", dur: "좌우 30초", cue: "팔 앞으로 뻗어 손끝을 부드럽게 당겨 손목 펴기", props: [] },
+  { id: "standing-pelvic-circles", name: "골반 돌리기", sanskrit: "Kati Chakra (Standing Pelvic Circles)", cat: "standing", dur: "좌우 5회", cue: "손 허리에 얹고 골반으로 천천히 원 그리기", props: [] },
+  { id: "knee-circles-standing", name: "무릎 돌리기", sanskrit: "Janu Chakra (Knee Circles)", cat: "standing", dur: "좌우 5회", cue: "무릎 살짝 굽혀 두 손 무릎에 얹고 함께 돌리기", props: [] },
+  { id: "ankle-rotations-standing", name: "발목 돌리기", sanskrit: "Pada Chakra (Ankle Rotations)", cat: "standing", dur: "양쪽 8회", cue: "한 발 들고 발목 천천히 돌리기 · 중심 잡기", props: [] },
+  { id: "standing-cat-cow", name: "서서 고양이 소", sanskrit: "Standing Cat-Cow", cat: "standing", dur: "6회", cue: "무릎 굽히고 손 허벅지에 얹어 등 말았다 펴기", props: [] },
+  { id: "leg-swings-front-back", name: "다리 앞뒤 흔들기", sanskrit: "Eka Pada Dolana (Leg Swings)", cat: "standing", dur: "좌우 8회", cue: "한 다리씩 앞뒤로 부드럽게 흔들기", props: [] },
+  { id: "standing-knee-lifts", name: "무릎 높이 들기", sanskrit: "Standing Knee Lifts (Marching)", cat: "standing", dur: "좌우 8회", cue: "제자리 걷듯 무릎을 배까지 끌어올리기", props: [] },
+  { id: "kati-chakrasana", name: "서서 허리 비틀기", sanskrit: "Kati Chakrasana", cat: "standing", dur: "좌우 5회", cue: "두 발 어깨너비, 팔 힘 빼고 허리부터 비틀기", props: [] },
+  { id: "standing-cross-body-shoulder-stretch", name: "서서 팔 앞 교차 어깨 늘이기", sanskrit: "Standing Cross-Body Shoulder Stretch", cat: "standing", dur: "좌우 30초", cue: "한 팔 가슴 앞으로 가로질러 반대 손으로 당기기", props: [] },
+  { id: "standing-side-leg-swings", name: "다리 옆으로 흔들기", sanskrit: "Side Leg Swings", cat: "standing", dur: "좌우 8회", cue: "한 다리씩 옆으로 부드럽게 흔들기", props: [] },
   { id: "tadasana", name: "타다아사나", sanskrit: "Tadasana", cat: "standing", dur: "5 호흡", cue: "발바닥으로 바닥 밀며 서기", props: [] },
   { id: "urdhva-hastasana", name: "우르드바 하스타아사나", sanskrit: "Urdhva Hastasana", cat: "standing", dur: "5 호흡", cue: "옆구리 길게, 어깨 아래로", props: [] },
   { id: "tadasana-hasta-45-down", name: "타다사나 팔 45도 아래로", sanskrit: "Tadasana Hasta 45 Down", cat: "standing", dur: "5 호흡", cue: "두 팔 45도 아래로 내려 정렬하기", props: [] },
@@ -4773,6 +4792,9 @@ const POSES = [
   { id: "block-ardha-chandrasana", name: "블록을 사용한 아르다 찬드라아사나", sanskrit: "Block Ardha Chandrasana", cat: "standing", dur: "좌우 5호흡", cue: "블록 짚고 반달 자세로 균형", props: ["블록"] },
   { id: "block-trikonasana", name: "블록을 사용한 트리코나아사나", sanskrit: "Block Trikonasana", cat: "standing", dur: "좌우 5호흡", cue: "블록 짚고 옆구리 길게, 위 팔 하늘로", props: ["블록"] },
   // ── 닐링 (Kneeling) ──
+  { id: "table-top-knee-to-nose", name: "테이블탑 무릎 코 대기", sanskrit: "Bharmanasana Knee to Nose", cat: "core", dur: "좌우 6회", cue: "네발에서 무릎을 코 쪽으로 당겨 등 굽히기", props: [] },
+  { id: "bharmanasana-eka-hasta", name: "테이블탑 한 손 들기", sanskrit: "Bharmanasana Eka Hasta", cat: "core", dur: "좌우 6회", cue: "네발에서 한 팔 앞으로 길게 뻗어 어깨 안정", props: [] },
+  { id: "kneeling-side-leg-raise", name: "무릎 꿇고 예다리 들기", sanskrit: "Kneeling Side Leg Raise", cat: "hips", dur: "좌우 8회", cue: "네발에서 무릎 굽힌 채 옆으로 다리 들어 올리기", props: [] },
   { id: "vajrasana", name: "바즈라아사나", sanskrit: "Vajrasana", cat: "seated", dur: "1분", cue: "정강이·발등으로 바닥 누르기", props: [] },
   { id: "virasana", name: "비라아사나", sanskrit: "Virasana", cat: "seated", dur: "1분", cue: "무릎 모으고 골반 아래로", props: [] },
   { id: "laghu-vajrasana", name: "라구 바즈라아사나", sanskrit: "Laghu Vajrasana", cat: "backbend", dur: "", cue: "무릎 꿇고 앉아 깊게 후굴 · 머리 발 쪽으로 · 작은 번개", props: [] },
@@ -4870,6 +4892,9 @@ const POSES = [
   { id: "dolphin", name: "아르다 핀차 마유라아사나", sanskrit: "Ardha Pincha Mayurasana", cat: "core", dur: "5 호흡", cue: "팔꿈치 밀고 꼬리뼈 천장", props: [] },
   { id: "lizard", name: "우탄 프리스타아사나", sanskrit: "Utthan Pristhasana", cat: "standing", dur: "좌우 1분", cue: "팔꿈치 바닥, 골반 아래로", props: [] },
   { id: "hasta-vimanasana-utthan-pristhasana", name: "발 잡고 트위스트한 우탄 프리스타아사나", sanskrit: "Parivrtta Utthan Pristhasana (Foot Hold)", cat: "hips", dur: "좌우 1분", cue: "도마뱀에서 뒤발 잡아 가슴 활짝 열기 · 비행기 팔", props: [] },
+  { id: "prone-t-raise", name: "프론 T 레이즈", sanskrit: "Prone T Raise", cat: "backbend", dur: "8회", cue: "엎드려 두 팔 옆으로 벌려 T자로 들어 올리기", props: [] },
+  { id: "prone-w-raise", name: "프론 W 레이즈", sanskrit: "Prone W Raise", cat: "backbend", dur: "8회", cue: "엎드려 팔꿈치 굽혀 W자로 어깨 모으기", props: [] },
+  { id: "prone-single-leg-lift", name: "프론 한 다리 들기", sanskrit: "Prone Single Leg Lift", cat: "backbend", dur: "좌우 8회", cue: "엎드려 한 다리만 길게 들어 올리기", props: [] },
   { id: "block-bolster-salamba-bhujangasana", name: "블록과 볼스터를 사용한 살람바 부장가아사나", sanskrit: "Salamba Bhujangasana with Block and Bolster", cat: "backbend", dur: "5 호흡", cue: "가슴 아래 블록, 허벅지 아래 볼스터 받치고 상체 들기", props: ["블록", "볼스터"] },
   { id: "block-forehead-sphinx", name: "이마 아래 블록을 받친 살람바 부장가아사나", sanskrit: "Salamba Bhujangasana with Block under Forehead", cat: "backbend", dur: "1분", cue: "이마를 블록에 대고 목·어깨 내려놓기", props: ["블록"] },
   { id: "block-dhanurasana", name: "블록을 사용한 다누라아사나", sanskrit: "Dhanurasana with Block under Chest", cat: "backbend", dur: "5 호흡", cue: "가슴 아래 블록 받치고 활 자세", props: ["블록"] },
@@ -4899,6 +4924,11 @@ const POSES = [
   { id: "apanasana", name: "아파나아사나", sanskrit: "Apanasana", cat: "hips", dur: "1분", cue: "무릎 끌어안고 허리 이완", props: [] },
   { id: "dead-bug", name: "숩타 코어 변형 단다아사나", sanskrit: "Supta Dandasana Variation", cat: "core", dur: "좌우 5호흡", cue: "허리 바닥에 붙이고 천천히", props: [] },
   { id: "yastikasana", name: "야스티카아사나 (막대 자세)", sanskrit: "Yastikasana", cat: "hips", dur: "1분", cue: "누워 두 팔 머리 위로 길게, 발끝까지 뻗기", props: [] },
+  { id: "supine-heel-slides", name: "누운 발뒤꿈치 미끄러뜨리기", sanskrit: "Supine Heel Slides", cat: "hips", dur: "좌우 8회", cue: "누워 무릎 굽혔다 펴며 발뒤꿈치 미끄러뜨리기", props: [] },
+  { id: "reclined-knee-circles", name: "누운 무릎 돌리기", sanskrit: "Reclined Knee Circles", cat: "hips", dur: "좌우 5회", cue: "누워 무릎 굽혀 모으고 천천히 원 그리기", props: [] },
+  { id: "supine-leg-circles", name: "누운 다리 원 그리기", sanskrit: "Supine Leg Circles", cat: "hips", dur: "좌우 5회", cue: "누워 한 다리 하늘로 들고 크게 원 그리기", props: [] },
+  { id: "supine-shoulder-circles", name: "누운 어깨 돌리기", sanskrit: "Supine Shoulder Circles", cat: "hips", dur: "앞뒤 8회", cue: "누워 두 팔 옆으로 벌려 바닥에 닿은 채 원 그리기", props: [] },
+  { id: "supine-cat-cow", name: "누운 고양이 소", sanskrit: "Supine Cat-Cow", cat: "core", dur: "8회", cue: "누워 무릎 굽히고 골반 기울여 허리 펴기", props: [] },
   { id: "bridge", name: "세투 반다 사르방가아사나", sanskrit: "Setu Bandha Sarvangasana", cat: "backbend", dur: "5 호흡", cue: "발바닥 밀어 골반 들어올리기", props: [] },
   { id: "one-leg-bridge", name: "에카 파다 세투 반다 사르방가아사나", sanskrit: "Eka Pada Setu Bandha Sarvangasana", cat: "backbend", dur: "좌우 5호흡", cue: "브릿지에서 한 다리 천장으로 곧게 뻗기", props: [] },
   { id: "supta-virasana", name: "숩타 비라아사나", sanskrit: "Supta Virasana", cat: "seated", dur: "1분", cue: "무릎이 들리지 않게 천천히", props: [] },
@@ -5002,6 +5032,11 @@ const POSES = [
   { id: "parsva-paschimottanasana", name: "파르스바 파스치모타나아사나", sanskrit: "Parsva Paschimottanasana", cat: "fold", dur: "좌우 1분", cue: "옆으로 누워 상체 숙여 두 손으로 발 잡기", props: [] },
   { id: "shukti-asana-samyojita-janu-pada", name: "슈크티 아사나 (무릎 모아 발 벌리기)", sanskrit: "Shukti Asana Samyojita Janu Pada", cat: "hips", dur: "좌우 5호흡", cue: "옆으로 누워 무릎 모으고 두 발만 벌리기", props: [] },
   { id: "anantasana-strap", name: "스트랩을 사용한 아난타아사나", sanskrit: "Strap Anantasana", cat: "hips", dur: "좌우 1분", cue: "옆으로 누워 스트랩 걸고 위쪽 다리 당기기", props: ["스트랩"] },
+  { id: "side-lying-shoulder-circles", name: "사이드 라이잉 어깨 돌리기", sanskrit: "Side-Lying Shoulder Circles", cat: "hips", dur: "좌우 8회", cue: "옆으로 누워 위쪽 팔로 천천히 어깨 원 그리기", props: [] },
+  { id: "side-lying-eagle-arms", name: "사이드 라이잉 독수리 팔", sanskrit: "Side-Lying Garudasana Arms", cat: "hips", dur: "좌우 30초", cue: "옆으로 누워 두 팔 독수리처럼 꼬아 어깨 늘이기", props: [] },
+  { id: "side-lying-overhead-stretch", name: "사이드 라이잉 팔 위로 스트레치", sanskrit: "Side-Lying Overhead Stretch", cat: "hips", dur: "좌우 30초", cue: "옆으로 누워 위쪽 팔을 머리 위로 길게 뻗기", props: [] },
+  { id: "side-lying-knee-circles", name: "사이드 라이잉 무릎 돌리기", sanskrit: "Side-Lying Knee Circles", cat: "hips", dur: "좌우 5회", cue: "옆으로 누워 굽힌 무릎을 앞으로 들고 원 그리기", props: [] },
+  { id: "side-lying-hip-circles", name: "사이드 라이잉 골반 돌리기", sanskrit: "Side-Lying Hip Circles", cat: "hips", dur: "좌우 5회", cue: "옆으로 누워 뻗은 다리로 크게 원 그리기", props: [] },
   { id: "side-lying-savasana", name: "파르스바 사바아사나", sanskrit: "Parsva Savasana", cat: "hips", dur: "5분", cue: "옆으로 누워 이완 · 허리 편한 마무리", props: ["담요"] },
   // ── 암밸런스 (Arm Balance) ──
   { id: "plank", name: "팔라카아사나", sanskrit: "Phalakasana", cat: "core", dur: "5 호흡", cue: "복부 당기고 뒤꿈치 뒤로 밀기", props: [] },
@@ -5085,6 +5120,7 @@ const POSES = [
 
 const POS_MAP = {
   // 시팅
+  "seated-cat-cow": "sitting", "seated-hip-circles": "sitting",
   "sukhasana": "sitting", "meditation": "sitting", "siddhasana": "sitting", "ardha-siddhasana": "sitting",
   "sukhasana-side-right": "sitting", "sukhasana-twist": "sitting", "sukhasana-urdhva-hasta": "sitting", "sukhasana-back-clasp": "sitting", "sukhasana-paschima-namaskarasana": "sitting",
   "sukhasana-fold": "sitting", "sukha-ardha-paschimottanasana": "sitting", "neck-side": "sitting", "sukhasana-garudasana-arms": "sitting",
@@ -5131,6 +5167,7 @@ const POS_MAP = {
   "chair-eka-pada-sahaja-navasana": "sitting", "chair-parivrtta-trikonasana": "sitting", "chair-urdhva-upavistha-konasana": "sitting", "chair-padangusthasana": "sitting",
   "chair-parivrtta-baddha-konasana": "sitting", "chair-upavistha-ardha-baddha-padmasana": "sitting",
   // 쪼그려앉기
+  "squat-ankle-mobility": "squat", "squat-knee-circles": "squat", "squat-hip-circles": "squat",
   "malasana": "squat", "utkata-konasana": "squat", "block-malasana": "squat", "parivrtta-malasana": "squat",
   "pasasana": "squat", "prapadasana": "squat", "baddha-skandasana-seated": "squat", "parivrtta-utkata-konasana": "squat", "chandra-pushpa": "squat", "eka-pada-padangusthasana-squat": "squat",
   "spider-pose": "squat", "yoga-squat-variation": "squat", "baddha-malasana-forward-bend": "squat", "malasana-utthita-hasta": "squat",
@@ -5139,6 +5176,10 @@ const POS_MAP = {
   "parivrtta-malasana-eka-hasta": "squat", "parsva-malasana-hasta-janu": "squat", "garudasana-variation-1": "squat", "utkata-konasana-heels-together-arms-up": "squat",
   "malasana-uttanasana-utthita-hasta": "squat", "utkata-konasana-uttanasana-hasta": "squat", "baddha-parivrtta-malasana": "squat", "parivrtta-prapadasana": "squat",
   // 스탠딩
+  "neck-rolls": "standing", "shoulder-circles": "standing", "arm-circles": "standing", "wrist-rotations": "standing",
+  "standing-wrist-stretch": "standing", "standing-pelvic-circles": "standing", "knee-circles-standing": "standing", "ankle-rotations-standing": "standing",
+  "standing-cat-cow": "standing", "leg-swings-front-back": "standing", "standing-knee-lifts": "standing", "kati-chakrasana": "standing",
+  "standing-cross-body-shoulder-stretch": "standing", "standing-side-leg-swings": "standing",
   "downward-dog": "prone", "warrior-1": "standing", "warrior-2": "standing", "tree": "standing",
   "tadasana": "standing", "urdhva-hastasana": "standing", "standing-side-bend": "standing", "uttanasana": "standing",
   "ardha-uttanasana": "standing", "utkatasana": "standing", "warrior-3": "standing", "reverse-warrior": "standing",
@@ -5181,6 +5222,7 @@ const POS_MAP = {
   "uttanasana-feet-turned-out": "standing", "uttanasana-hasta-paschima-namaskara": "standing",
   "utkatasana-airplane-arms": "standing", "utkatasana-cactus-arms": "standing",
   // 닐링
+  "table-top-knee-to-nose": "kneeling", "bharmanasana-eka-hasta": "kneeling", "kneeling-side-leg-raise": "kneeling",
   "cat-cow": "kneeling", "bitilasana": "kneeling", "child": "kneeling", "marjaryasana": "kneeling",
   "thread-needle": "kneeling", "anahatasana": "kneeling", "vajrasana": "kneeling", "virasana": "kneeling",
   "sasangasana": "kneeling", "low-lunge": "kneeling", "low-lunge-backbend": "kneeling", "bird-dog": "kneeling",
@@ -5194,6 +5236,7 @@ const POS_MAP = {
   "parivrtta-balasana": "kneeling", "virasana-on-block": "kneeling", "kapotasana-bolster": "kneeling", "ardha-hanumanasana-block": "kneeling",
   "ustrasana-bolster": "kneeling", "kneeling-urdhva-dhanurasana": "kneeling", "anjaneyasana-hasta-sirsa": "kneeling",
   // 프론
+  "prone-t-raise": "prone", "prone-w-raise": "prone", "prone-single-leg-lift": "prone",
   "cobra": "prone", "sphinx": "prone", "upward-dog": "prone", "salabhasana": "prone",
   "dhanurasana": "prone", "open-wing-sphinx": "prone", "ardha-shalabhasana": "prone",
   "locust-bind": "prone", "bhekasana": "prone", "makarasana": "prone", "advasana": "prone", "sarpasana": "prone", "matsya-kridasana": "prone",
@@ -5212,6 +5255,8 @@ const POS_MAP = {
   "block-foot-utthan-pristhasana": "prone", "hasta-vimanasana-utthan-pristhasana": "prone", "easy-salabhasana-1": "prone", "easy-salabhasana-2": "prone", "easy-salabhasana-3": "prone",
   "eka-pada-rajakapotasana": "kneeling", "eka-pada-rajakapotasana-fold": "kneeling", "eka-pada-rajakapotasana-twist-namaste": "kneeling", "eka-pada-rajakapotasana-same-hand": "kneeling", "eka-pada-rajakapotasana-opposite-hand": "kneeling", "eka-pada-rajakapotasana-king": "kneeling",
   // 라잉
+  "supine-heel-slides": "lying", "reclined-knee-circles": "lying", "supine-leg-circles": "lying", "supine-shoulder-circles": "lying",
+  "supine-cat-cow": "lying",
   "savasana": "lying", "supta-virasana": "lying", "sarvangasana": "lying", "halasana": "lying",
   "viparita-karani": "lying", "dead-bug": "lying", "supta-padangusthasana": "lying", "bridge": "lying",
   "supported-heart-opener": "lying", "supta-baddha-konasana": "lying", "happy-baby": "lying", "apanasana": "lying",
@@ -5237,6 +5282,8 @@ const POS_MAP = {
   "ardha-padma-supta-virasana-variation": "lying", "dwi-pada-kandharasana-variation": "lying", "sarvangasana-ardha-supta-virasana": "lying", "stambhanasana": "lying",
   "matsyasana-on-toes": "lying", "supta-matsyendrasana-1-star": "lying",
   // 사이드 라잉
+  "side-lying-shoulder-circles": "side-lying", "side-lying-eagle-arms": "side-lying", "side-lying-overhead-stretch": "side-lying", "side-lying-knee-circles": "side-lying",
+  "side-lying-hip-circles": "side-lying",
   "anantasana": "side-lying", "anantasana-strap": "side-lying", "ocean-anantasana": "side-lying", "side-pose-both-legs-raised": "side-lying",
   "side-lying-tree-pose": "side-lying", "side-lying-twist": "side-lying", "side-lying-savasana": "side-lying", "broken-wing-pose": "side-lying",
   "parsva-dhanurasana": "side-lying", "ardha-parsva-dhanurasana": "side-lying", "cat-pulling-tail-1": "side-lying", "cat-pulling-tail-2": "side-lying",

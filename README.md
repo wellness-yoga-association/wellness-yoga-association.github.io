@@ -41,7 +41,7 @@
 
 ## 업데이트 방법
 
-`index.html`을 고친 뒤 `sw.js`의 `CACHE` 값을 올리면(`-v7` → `-v8`) 기존 방문자 브라우저에도 새 버전이 바로 반영됩니다. 현재 `-v75`.
+`index.html`을 고친 뒤 `sw.js`의 `CACHE` 값을 올리면(`-v7` → `-v8`) 기존 방문자 브라우저에도 새 버전이 바로 반영됩니다. 현재 `-v76`.
 
 ## 계좌이체 결제 · 입금 확인 요청 (v75)
 
@@ -50,6 +50,25 @@
 - **입금 확인 요청 폼**: ① 입금자명(필수) ② 코드 받으실 연락처(휴대폰 번호 또는 이메일, 필수) ③ 메모(선택). 제출은 `POST https://yelli-license-api.vercel.app/api/inquiry` — `category: 'other'`, `contact: 연락처`, `message: '[계좌이체 입금확인] {상품명} ({금액}) | 입금자: {입금자명} | 연락처: {연락처}'`(+ 메모 입력 시 `\n메모: …`). 접수되면 “입금 확인 요청이 접수되었어요. 통장 확인 후 입력하신 연락처로 이용권 코드를 보내드릴게요.” 안내를 보여 주고, 다음에 이용권 코드를 받으면 `이용권 코드를 받았어요 · 코드 입력하기`로 코드 입력 칸으로 돌아갈 수 있습니다. 앱에서 바로 보내지 못하면 `wellness_ratna@naver.com` 메일 복사·다시 시도 안내로 넘어갑니다.
 - 기존 `스마트스토어 결제 링크는 준비 중이에요` 안내 문구를 계좌이체 안내로 교체했습니다.
 - 미니앱(`mini-apps/yelli-sequence-builder/index.html`)도 최신 v74(파리브리타·회전 자세 교정·시트 포함) 기준으로 동기화해 공개 웹과 동일하게 반영했습니다.
+## B1 워밍업·관절 풀기 신규 35종 (v76)
+
+※ 같은 시각 먼저 올라간 계좌이체 결제(v75)가 `CACHE` `v75`를 이미 사용해, 이 B1 배포는 `CACHE`·README를 **v76**으로 올렸습니다.
+- 수업 시작 5분에 바로 쓰는 **워밍업·관절 풀기 카드 35종**을 새로 그렸습니다. 1,000동작 확장 구상안의 B1 후보 63종 중 기존 657종과 겹치거나 360×450 카드에서 구분되지 않는 미세 변주를 덜어 내고 알짜만 남겼습니다(제외 28종).
+- **신규 35종 (탭별)**:
+  - **스탠딩 14종**: `목 돌리기`(neck-rolls) · `어깨 돌리기`(shoulder-circles) · `팔 원 그리기`(arm-circles) · `손목 돌리기`(wrist-rotations) · `서서 손목 앞뒤로 펴기`(standing-wrist-stretch) · `골반 돌리기`(standing-pelvic-circles) · `무릎 돌리기`(knee-circles-standing) · `발목 돌리기`(ankle-rotations-standing) · `서서 고양이 소`(standing-cat-cow) · `다리 앞뒤 흔들기`(leg-swings-front-back) · `무릎 높이 들기`(standing-knee-lifts) · `서서 허리 비틀기`(kati-chakrasana) · `서서 팔 앞 교차 어깨 늘이기`(standing-cross-body-shoulder-stretch) · `다리 옆으로 흔들기`(standing-side-leg-swings)
+  - **시팅 2종**: `앉아서 고양이 소`(seated-cat-cow) · `앉아서 골반 돌리기`(seated-hip-circles)
+  - **쪼그려앉기 3종**: `스쿼트 발목 풀기`(squat-ankle-mobility) · `스쿼트 무릎 돌리기`(squat-knee-circles) · `스쿼트 골반 돌리기`(squat-hip-circles)
+  - **닐링 3종**: `테이블탑 무릎 코 대기`(table-top-knee-to-nose) · `테이블탑 한 손 들기`(bharmanasana-eka-hasta) · `무릎 꿇고 예다리 들기`(kneeling-side-leg-raise)
+  - **프론 3종**: `프론 T 레이즈`(prone-t-raise) · `프론 W 레이즈`(prone-w-raise) · `프론 한 다리 들기`(prone-single-leg-lift)
+  - **라잉 5종**: `누운 발뒤꿈치 미끄러뜨리기`(supine-heel-slides) · `누운 무릎 돌리기`(reclined-knee-circles) · `누운 다리 원 그리기`(supine-leg-circles) · `누운 어깨 돌리기`(supine-shoulder-circles) · `누운 고양이 소`(supine-cat-cow)
+  - **사이드 라이잉 5종**: `사이드 라이잉 어깨 돌리기`(side-lying-shoulder-circles) · `사이드 라이잉 독수리 팔`(side-lying-eagle-arms) · `사이드 라이잉 팔 위로 스트레치`(side-lying-overhead-stretch) · `사이드 라이잉 무릎 돌리기`(side-lying-knee-circles) · `사이드 라이잉 골반 돌리기`(side-lying-hip-circles)
+- **배치**: 각 탭의 맨몸 패밀리 순서에 맞췄습니다 — 시팅·스탠딩·닐링은 탭 맨 앞(수업 시작용), 쪼그려앉기는 `prapadasana` 앞, 프론은 맨몸 끝(`hasta-vimanasana-utthan-pristhasana` 뒤)·도구 앞, 라잉은 `yastikasana` 뒤, 사이드 라이잉은 `side-lying-savasana` 앞.
+- **B1 후보 63종 중 제외 28종**:
+  - 기존 657종과 중복: `standing-neck-side-stretch`(기존 `neck-side`) · `tiryaka-tadasana`(기존 `parsva-utthita-tadasana`·`standing-side-bend`) · `seated-side-bend-warmup`(기존 `sukhasana-side-right`) · `table-top-leg-raised`(기존 `vyaghrasana`) · `kneeling-foot-stretch`(기존 `vajrasana`·`toe-squat`) · `prone-y-raise`(기존 `arms-raised-salabhasana`) · `savasana-urdhva-hasta`(기존 `yastikasana`) · `reclined-hips-rotation`(기존 `supine-twist`) · `standing-chest-opener`(기존 `tadasana-paschima-baddhanguliyasana`와 같은 서서 팔 뒤로 깍지).
+  - 같은 동작의 자세만 다른 변주(서서↔앉아서·한 다리 등): `seated-neck-rolls` · `seated-shoulder-circles` · `seated-wrist-rotations` · `seated-ankle-rotations` · `eka-pada-kati-chakra` · `standing-torso-circles` · `supine-ankle-rotations` · `supine-wrist-rotations` · `prone-ankle-rotations` · `side-lying-ankle-rotations` · `wrist-mobility-all-fours` · `heel-toe-rocking`.
+  - 고양이-소·테이블탑 미세 변주: `cat-cow-knees-lifted` · `cat-cow-rib-circles` · `cat-pose-feet-side` · `side-lying-cat-cow` · `prone-scapular-retraction`.
+  - 그림으로 표현되지 않아 재생성 후 제외: `standing-calf-raises`(발뒤꿈치 들림) · `table-top-wrist-stretch`(손가락을 뒤집어 짚는 손목 자세).
+- **아사나 전체 692종** (시팅 182 · 스탠딩 157 · 쪼그려앉기 35 · 닐링 59 · 프론 67 · 라잉 98 · 사이드 라이잉 19 · 암밸런스 58 · 역자세 17). 스프라이트 시트 재조립: seated 156 · standing 150 · core 108 · fold 70 · backbend 100 · hips 108.
 
 ## 필터 칩 초기화 · 토글 (v74)
 
