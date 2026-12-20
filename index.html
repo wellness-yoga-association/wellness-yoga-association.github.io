@@ -681,6 +681,34 @@
     margin-bottom: 14px;
   }
 
+  /* 카드 하단 멘트 입력칸 (v78) */
+  .memo-field {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  .memo-input {
+    flex: 1;
+    min-width: 0;
+    display: block;
+    resize: none;
+    line-height: 1.45;
+    min-height: 42px;
+    overflow-y: hidden;
+  }
+  .memo-input::placeholder { color: var(--ink-muted); opacity: 0.85; }
+  .memo-count {
+    flex-shrink: 0;
+    min-width: 34px;
+    padding-bottom: 11px;
+    text-align: right;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .memo-count.full { color: #B4564B; }
+
   .input {
     width: 100%;
     border: 1px solid var(--border);
@@ -1012,6 +1040,21 @@
   body.ic-drag-active .interactive-frame { scroll-behavior: auto; }
   .ic-head { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(111, 79, 145, 0.16); }
   .ic-title { font-size: 1rem; font-weight: 800; color: #261D30; line-height: 1.25; }
+  /* 카드 하단 멘트 미리보기 — 동작 그리드 아래, 은은한 구분선과 함께 */
+  .ic-memo {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(111, 79, 145, 0.24);
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #5F6A58;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    flex-shrink: 0;
+  }
+  .ic-memo[hidden] { display: none; }
   .ic-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3378,6 +3421,10 @@
       </div>
       <div class="meta-inputs">
         <input class="input" id="seqTitle" type="text" placeholder="수업 이름 (예: 모닝 빈야사 베이직)">
+        <div class="memo-field">
+          <textarea class="input memo-input" id="seqMemo" rows="1" maxlength="60" placeholder="카드 밑에 넣을 한 줄 멘트 (선택)" aria-label="카드 하단 멘트 (최대 60자)"></textarea>
+          <span class="memo-count" id="seqMemoCount" aria-live="polite">0/60</span>
+        </div>
       </div>
       <div class="preview-wrap">
         <div class="preview-frame interactive-frame" id="interactiveCard">
@@ -3385,6 +3432,7 @@
             <div class="ic-title" id="icTitle">모닝 빈야사 베이직</div>
           </div>
           <div class="ic-grid" id="icGrid"></div>
+          <div class="ic-memo" id="icMemo" hidden></div>
           <canvas id="cardCanvas" width="1080" height="1350" style="display:none;"></canvas>
         </div>
         <div class="preview-actions">
@@ -5539,8 +5587,12 @@ const DEFAULT_ITEMS = [
 
 const K_TITLE = 'yelli_seq_title';
 const K_ITEMS = 'yelli_seq_items';
+const K_MEMO = 'yelli_seq_memo';
+const MEMO_MAX = 60;
+const PAGE_SIZE = 12;
 
 let stateTitle = localStorage.getItem(K_TITLE) ?? DEFAULT_TITLE;
+let stateMemo = (localStorage.getItem(K_MEMO) ?? '').slice(0, MEMO_MAX);
 let stateItems = [];
 try {
   const raw = localStorage.getItem(K_ITEMS);
@@ -5579,6 +5631,43 @@ function showToast(msg, ms = 2000) {
 function saveItems() {
   localStorage.setItem(K_ITEMS, JSON.stringify(stateItems));
   if (typeof syncActiveSeq === 'function') syncActiveSeq();
+}
+
+/* ── 카드 하단 멘트 (v78) ── */
+function memoText() {
+  return String(stateMemo || '').replace(/\s+/g, ' ').trim().slice(0, MEMO_MAX);
+}
+
+function autoGrowMemo() {
+  const el = document.getElementById('seqMemo');
+  if (!el) return;
+  el.style.height = 'auto';
+  const cs = getComputedStyle(el);
+  const lh = parseFloat(cs.lineHeight) || 21;
+  const pad = (parseFloat(cs.paddingTop) || 10) + (parseFloat(cs.paddingBottom) || 10);
+  const border = (parseFloat(cs.borderTopWidth) || 1) + (parseFloat(cs.borderBottomWidth) || 1);
+  // 입력칸은 세 줄까지 늘어나고(60자를 다 보여 줄 수 있게), 그보다 길면 칸 안에서 스크롤한다
+  const maxH = Math.ceil(lh * 3 + pad + border);
+  const needH = el.scrollHeight + border;
+  el.style.height = Math.min(needH, maxH) + 'px';
+  el.style.overflowY = needH > maxH + 1 ? 'auto' : 'hidden';
+}
+
+function updateMemoUI(syncInput = true) {
+  const input = document.getElementById('seqMemo');
+  const cnt = document.getElementById('seqMemoCount');
+  const prev = document.getElementById('icMemo');
+  if (input && syncInput && input.value !== stateMemo) input.value = stateMemo;
+  if (cnt) {
+    cnt.textContent = `${stateMemo.length}/${MEMO_MAX}`;
+    cnt.classList.toggle('full', stateMemo.length >= MEMO_MAX);
+  }
+  if (prev) {
+    const t = memoText();
+    prev.textContent = t;
+    prev.hidden = !t;
+  }
+  autoGrowMemo();
 }
 
 function escapeHtml(s) {
@@ -5901,7 +5990,12 @@ function renderList() {
   const countEl = document.getElementById('seqCount');
   const titleEl = document.getElementById('icTitle');
   if (titleEl) titleEl.textContent = (document.getElementById('seqTitle')?.value || '').trim() || '모닝 빈야사 베이직';
-  if (countEl) countEl.textContent = `${stateItems.length}동작 · 끌어서 순서 변경 · 탭해서 편집`;
+  if (countEl) {
+    const pageCount = Math.max(1, Math.ceil(stateItems.length / PAGE_SIZE));
+    countEl.textContent = pageCount > 1
+      ? `총 ${stateItems.length}동작 · 4:5 이미지 ${pageCount}장으로 저장돼요`
+      : `${stateItems.length}동작 · 끌어서 순서 변경 · 탭해서 편집`;
+  }
   if (!grid) return;
   grid.innerHTML = '';
 
@@ -6294,10 +6388,71 @@ function drawEdgeWatermarks(ctx, W, areaTop, areaH) {
   ctx.restore();
 }
 
-function drawCard() {
+// 멘트를 캔버스 가로 폭에 맞춰 줄바꿈 (최대 maxLines줄, 넘치면 마지막 줄 끝을 …로 줄인다)
+function wrapCanvasText(ctx, text, maxWidth, maxLines) {
+  const chars = [...text];
+  const lines = [];
+  const trimEnd = str => str.replace(/\s+$/g, '');
+  let i = 0;
+  let truncated = false;
+  while (i < chars.length && lines.length < maxLines) {
+    let end = i, w = 0, lastSpace = -1;
+    while (end < chars.length) {
+      const ch = chars[end];
+      const cw = ctx.measureText(ch).width;
+      if (w + cw > maxWidth) break;
+      if (ch === ' ') lastSpace = end;
+      w += cw; end++;
+    }
+    if (end >= chars.length) {
+      lines.push(trimEnd(chars.slice(i).join('')));
+      i = chars.length;
+      break;
+    }
+    if (lines.length === maxLines - 1) {
+      let cut = end;
+      while (cut > i && ctx.measureText(trimEnd(chars.slice(i, cut).join('')) + '…').width > maxWidth) cut--;
+      lines.push(trimEnd(chars.slice(i, cut).join('')) + '…');
+      truncated = true;
+      i = chars.length;
+      break;
+    }
+    let brk = end;
+    if (lastSpace > i) brk = lastSpace; // 가능하면 단어(띄어쓰기) 경계에서 줄을 바꾼다
+    lines.push(trimEnd(chars.slice(i, brk).join('')));
+    i = brk;
+    while (i < chars.length && chars[i] === ' ') i++;
+  }
+  return { lines: lines.filter(l => l.length > 0), truncated };
+}
+
+// 하단 멘트 배치: 60자까지 최대 2줄 안에 들어오도록 글자 크기를 30→22px로 맞추고,
+// 마지막 장 하단(푸터 위)에 들어갈 높이만큼 그리드 영역을 줄여 겹치지 않게 한다.
+function layoutCardMemo(ctx, text, W, padX, bottomLimit) {
+  const maxW = W - padX * 2;
+  let chosen = null;
+  for (const fs of [30, 28, 26, 24, 22]) {
+    ctx.font = `600 ${fs}px Pretendard, "Helvetica Neue", Arial, sans-serif`;
+    const r = wrapCanvasText(ctx, text, maxW, 2);
+    chosen = { fs, lineH: Math.round(fs * 1.42), lines: r.lines.slice(0, 2), truncated: r.truncated };
+    if (!r.truncated) break;
+  }
+  const blockH = chosen.lines.length * chosen.lineH;
+  const top = bottomLimit - blockH;
+  return { ...chosen, blockH, top, dividerY: top - 16, gridBottom: top - 30 };
+}
+
+function drawCard(pageIndex = 0) {
   const canvas = document.getElementById('cardCanvas');
   const ctx = canvas.getContext('2d');
   const W = 1080, H = 1350;
+  const padX = 72;
+  const totalItems = stateItems.length;
+  const totalPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
+  const page = Math.max(0, Math.min(pageIndex | 0, totalPages - 1));
+  const pageStart = page * PAGE_SIZE;
+  const items = stateItems.slice(pageStart, pageStart + PAGE_SIZE);
+  const isLastPage = page === totalPages - 1;
 
   ctx.fillStyle = '#FAF7F2';
   ctx.fillRect(0, 0, W, H);
@@ -6309,13 +6464,43 @@ function drawCard() {
   ctx.font = '600 28px Pretendard, sans-serif';
   ctx.fillText('YELLI YOGA SEQUENCE', 72, 92);
 
+  // 쪽 표시 (2장 이상일 때만): 제목 오른쪽에 '1 / 5' 배지
+  let pageBadgeW = 0;
+  if (totalPages > 1) {
+    const badgeText = `${page + 1} / ${totalPages}`;
+    ctx.font = '700 28px Pretendard, sans-serif';
+    pageBadgeW = ctx.measureText(badgeText).width + 40;
+    const badgeH = 48;
+    const badgeX = W - padX - pageBadgeW;
+    const badgeY = 118;
+    ctx.fillStyle = '#EFEAF5';
+    drawRoundedRect(ctx, badgeX, badgeY, pageBadgeW, badgeH, 24);
+    ctx.fill();
+    ctx.fillStyle = '#6E548B';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(badgeText, badgeX + pageBadgeW / 2, badgeY + badgeH / 2 + 1);
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+  }
+
+  // 제목 (쪽 배지가 있으면 겹치지 않게 말줄임)
   ctx.fillStyle = '#2C2724';
   ctx.font = '700 54px Pretendard, sans-serif';
-  ctx.fillText(stateTitle || '요가 시퀀스', 72, 158);
+  let titleTxt = stateTitle || '요가 시퀀스';
+  if (pageBadgeW) {
+    const maxTitleW = W - padX * 2 - pageBadgeW - 24;
+    if (ctx.measureText(titleTxt).width > maxTitleW) {
+      let cut = titleTxt.length;
+      while (cut > 1 && ctx.measureText(titleTxt.slice(0, cut) + '…').width > maxTitleW) cut--;
+      titleTxt = titleTxt.slice(0, cut) + '…';
+    }
+  }
+  ctx.fillText(titleTxt, 72, 158);
 
   ctx.fillStyle = '#766D65';
   ctx.font = '500 28px Pretendard, sans-serif';
-  ctx.fillText(`총 ${stateItems.length}동작`, 72, 204);
+  ctx.fillText(`총 ${totalItems}동작`, 72, 204);
 
   ctx.strokeStyle = '#E6DFD5';
   ctx.lineWidth = 2;
@@ -6324,8 +6509,7 @@ function drawCard() {
   ctx.lineTo(W - 72, 234);
   ctx.stroke();
 
-  const items = stateItems.slice(0, 12);
-  if (items.length === 0) {
+  if (totalItems === 0) {
     ctx.fillStyle = '#9C9289';
     ctx.font = '500 32px Pretendard, sans-serif';
     ctx.textAlign = 'center';
@@ -6334,13 +6518,17 @@ function drawCard() {
     return;
   }
 
+  // 하단 멘트는 마지막 장에만 — 자리를 먼저 확보해 그리드와 겹치지 않게 한다
+  const bottomLimit = H - 96;
+  const memoStr = isLastPage ? memoText() : '';
+  const memoLayout = memoStr ? layoutCardMemo(ctx, memoStr, W, padX, bottomLimit) : null;
+
   const cols = items.length <= 4 ? 2 : 3;
   const rows = Math.ceil(items.length / cols);
-  const padX = 72;
   const gap = rows >= 4 ? 18 : 24;
   const areaW = W - padX * 2;
   const areaTop = 268;
-  const areaBottom = H - 96;
+  const areaBottom = memoLayout ? memoLayout.gridBottom : bottomLimit;
   const areaH = areaBottom - areaTop;
   const cellW = (areaW - gap * (cols - 1)) / cols;
   const cellH = Math.min(rows === 1 ? areaH : (rows >= 4 ? 340 : (rows === 3 ? 330 : 470)), (areaH - gap * (rows - 1)) / rows);
@@ -6365,7 +6553,8 @@ function drawCard() {
     ctx.fillStyle = '#6E548B';
     ctx.font = '700 22px Pretendard, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(String(i + 1), x + 36, y + 44);
+    // 번호는 페이지가 나뉘어도 전체 순서 그대로 (13, 14, …)
+    ctx.fillText(String(pageStart + i + 1), x + 36, y + 44);
     ctx.textAlign = 'left';
 
     const durLabel = (item.dur || '').trim();
@@ -6411,21 +6600,37 @@ function drawCard() {
   drawEdgeWatermarks(ctx, W, areaTop, areaH);
   drawCenterWatermark(ctx, W / 2, areaTop + areaH / 2, W);
 
+  // 하단 멘트 (마지막 장 · 멘트가 있을 때만): 은은한 짧은 구분선 아래 2줄 이내
+  if (memoLayout) {
+    ctx.strokeStyle = 'rgba(141, 115, 168, 0.45)';
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(W / 2 - 36, memoLayout.dividerY);
+    ctx.lineTo(W / 2 + 36, memoLayout.dividerY);
+    ctx.stroke();
+    ctx.lineCap = 'butt';
+
+    ctx.fillStyle = '#5E5750';
+    ctx.font = `600 ${memoLayout.fs}px Pretendard, "Helvetica Neue", Arial, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    memoLayout.lines.forEach((line, li) => {
+      ctx.fillText(line, W / 2, memoLayout.top + memoLayout.lineH * (li + 0.5));
+    });
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+  }
+
   // 하단 푸터: 브랜드 + © YELLI · RATNA (도용 방지용 — 크고 또렷하게)
   ctx.fillStyle = '#8A8078';
   ctx.font = '500 22px Pretendard, sans-serif';
   ctx.fillText('YELLI · Yoga + Wellness + Little Friend', 72, H - 40);
 
   ctx.font = '800 32px Pretendard, sans-serif';
-  const wmFootW = ctx.measureText(WATERMARK_TEXT).width;
   ctx.fillStyle = 'rgba(52, 66, 50, 0.90)';
   ctx.textAlign = 'right';
   ctx.fillText(WATERMARK_TEXT, W - 72, H - 34);
-  if (stateItems.length > 12) {
-    ctx.fillStyle = '#8A8078';
-    ctx.font = '500 22px Pretendard, sans-serif';
-    ctx.fillText(`+ ${stateItems.length - 12}동작`, W - 72 - wmFootW - 24, H - 34);
-  }
   ctx.textAlign = 'left';
 }
 
@@ -6436,6 +6641,20 @@ document.getElementById('seqTitle').addEventListener('input', e => {
   localStorage.setItem(K_TITLE, stateTitle);
   drawCard();
 });
+
+/* 카드 하단 멘트 입력 (v78): 60자 제한 · 한 줄 유지 · 미리보기/PNG 바로 반영 */
+const seqMemoEl = document.getElementById('seqMemo');
+seqMemoEl.value = stateMemo;
+seqMemoEl.addEventListener('input', e => {
+  if (/[\r\n]/.test(e.target.value)) e.target.value = e.target.value.replace(/[\r\n]+/g, ' ');
+  stateMemo = e.target.value.slice(0, MEMO_MAX);
+  if (stateMemo !== e.target.value) e.target.value = stateMemo;
+  localStorage.setItem(K_MEMO, stateMemo);
+  updateMemoUI(false);
+  drawCard();
+  if (typeof syncActiveSeq === 'function') syncActiveSeq();
+});
+updateMemoUI(true);
 
 const searchInput = document.getElementById('searchInput');
 const searchClear = document.getElementById('searchClear');
@@ -6456,29 +6675,62 @@ searchClear.addEventListener('click', () => {
 
 document.getElementById('resetBtn').addEventListener('click', () => {
   stateTitle = DEFAULT_TITLE;
+  stateMemo = '';
   stateItems = structuredClone(DEFAULT_ITEMS);
   document.getElementById('seqTitle').value = stateTitle;
   localStorage.setItem(K_TITLE, stateTitle);
+  localStorage.setItem(K_MEMO, '');
+  updateMemoUI(true);
   saveItems();
   renderList();
   drawCard();
   showToast('기본 플로우로 되돌렸어요');
 });
 
-document.getElementById('saveImgBtn').addEventListener('click', () => {
+/* 4:5 이미지 저장 (v78): 12동작까지 1장, 13동작부터는 12개씩 나눠 여러 장으로 저장 */
+function triggerPngDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+let saveImgBusy = false;
+document.getElementById('saveImgBtn').addEventListener('click', async () => {
+  if (saveImgBusy) return;
+  const btn = document.getElementById('saveImgBtn');
   const canvas = document.getElementById('cardCanvas');
-  canvas.toBlob(blob => {
-    if (!blob) return;
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'yelli-sequence-4x5.png';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast('4:5 시퀀스 이미지를 저장했어요');
-  }, 'image/png');
+  const totalPages = Math.max(1, Math.ceil(stateItems.length / PAGE_SIZE));
+  if (totalPages <= 1) {
+    canvas.toBlob(blob => {
+      if (!blob) return;
+      triggerPngDownload(blob, 'yelli-sequence-4x5.png');
+      showToast('4:5 시퀀스 이미지를 저장했어요');
+    }, 'image/png');
+    return;
+  }
+  saveImgBusy = true;
+  const label = btn.textContent;
+  btn.disabled = true;
+  try {
+    for (let p = 0; p < totalPages; p++) {
+      btn.textContent = `저장 중… ${p + 1}/${totalPages}`;
+      drawCard(p);
+      const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+      if (blob) triggerPngDownload(blob, `yelli-sequence-4x5-${p + 1}of${totalPages}.png`);
+      if (p < totalPages - 1) await new Promise(res => setTimeout(res, 220));
+    }
+    showToast(`4:5 시퀀스 이미지 ${totalPages}장을 나눠 저장했어요 · 여러 파일이 한 번에 안 받아지면 브라우저의 '여러 파일 다운로드 허용'을 켜 주세요`, 5600);
+  } finally {
+    drawCard(0);
+    btn.textContent = label;
+    btn.disabled = false;
+    saveImgBusy = false;
+  }
 });
 
 spriteStyle(document.getElementById('brandThumb'), POSE_BY_ID['sukhasana'] || POSES[0]);
@@ -6592,6 +6844,7 @@ function initSavedSeqs() {
     savedSeqs = [{
       id: firstId,
       title: stateTitle || DEFAULT_TITLE,
+      memo: stateMemo || '',
       items: JSON.parse(JSON.stringify(stateItems))
     }];
     activeSeqId = firstId;
@@ -6621,10 +6874,14 @@ function initSavedSeqs() {
   const cur = savedSeqs.find(s => s.id === activeSeqId);
   if (cur) {
     stateTitle = cur.title;
+    // v78: 하단 멘트 — 예전에 저장된 시퀀스에는 memo가 없으므로 빈 값으로 호환
+    stateMemo = typeof cur.memo === 'string' ? cur.memo.slice(0, MEMO_MAX) : '';
     stateItems = JSON.parse(JSON.stringify(cur.items || []));
     const tEl = document.getElementById('seqTitle');
     if (tEl) tEl.value = stateTitle;
+    try { localStorage.setItem(K_MEMO, stateMemo); } catch (e) {}
   }
+  updateMemoUI(true);
   // v77: 카드 제목 아래 부제(협회·강사명) 표기를 없앴다 — 저장된 옛 부제 값·키도 정리한다
   try {
     let cleaned = false;
@@ -6643,6 +6900,7 @@ function syncActiveSeq() {
   const cur = savedSeqs.find(s => s.id === activeSeqId);
   if (!cur) return;
   cur.title = (document.getElementById('seqTitle')?.value ?? stateTitle).trim() || '제목 없는 시퀀스';
+  cur.memo = stateMemo;
   cur.items = JSON.parse(JSON.stringify(stateItems));
   persistSavedSeqs();
   renderSeqBar();
@@ -6654,12 +6912,15 @@ function switchSeq(id) {
   if (!target) return;
   activeSeqId = target.id;
   stateTitle = target.title;
+  stateMemo = typeof target.memo === 'string' ? target.memo.slice(0, MEMO_MAX) : '';
   stateItems = JSON.parse(JSON.stringify(target.items || []));
   localStorage.setItem(K_TITLE, stateTitle);
+  localStorage.setItem(K_MEMO, stateMemo);
   localStorage.setItem(K_ITEMS, JSON.stringify(stateItems));
   localStorage.setItem(K_ACTIVE, activeSeqId);
   const tEl = document.getElementById('seqTitle');
   if (tEl) tEl.value = stateTitle;
+  updateMemoUI(true);
   renderList();
   drawCard();
   renderSeqBar();
@@ -6676,6 +6937,7 @@ function createNewSeq(copyFrom = null) {
   const newSeq = {
     id: newId,
     title: copyFrom ? `${copyFrom.title} (복사)` : `새 시퀀스 ${n}`,
+    memo: copyFrom ? (copyFrom.memo || '') : '',
     items: copyFrom ? JSON.parse(JSON.stringify(copyFrom.items || [])) : []
   };
   savedSeqs.push(newSeq);
@@ -7144,6 +7406,8 @@ setTimeout(recheckLicense, 600);
     if (name === 'settle') stRender();
     if (name === 'jobs') jobRender();
     if (name === 'programs') pgRender();
+    // 시퀀스 탭이 보이기 시작하면 멘트 입력칸 높이를 다시 맞춘다 (숨겨진 동안에는 높이를 잴 수 없어서)
+    if (name === 'seq' && typeof updateMemoUI === 'function') updateMemoUI(false);
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('.nav-btn'), function (b) {
