@@ -75,11 +75,11 @@
 - **법적 고지 '사업자 정보' 탭**: `통신판매업 신고번호 / 신고 진행 중 (발급 후 반영 예정)` 줄을 뺐습니다. 상호(`웰니스요가협회`) · 대표자(`윤수정`) · 사업자등록번호(`407-82-83682`) · 사업장 주소 · 고객문의 · `© 웰니스요가협회 · 옐리노트 (YELLI NOTE)` 와 약관·환불·개인정보 탭은 그대로입니다.
 - **미니앱 동기화**: `mini-apps/yelli-sequence-builder/index.html`도 같은 내용으로 동기화했습니다.
 - **서비스 워커(`sw.js` v79)**: `/links` · `/links/*` 요청은 옐리노트 캐시에서 제외했습니다(앱의 `/index.html` 캐시를 덮어쓰지 않도록). 페이지 캐시 저장도 앱 본체(`/`, `/index.html`)에서만 합니다.
-- **전용 링크 페이지(`/links/index.html`)**: 라트나 · 웰니스요가협회 링크 모음. 크림 배경(`#FAF7F0`)에 딥 그린(`#2E4F3E`)·라벤더(`#6D528C`) 포인트, 옐리 아이콘(`../icon-192.png`), 1열 링크 카드 4개.
+- **전용 링크 페이지(`/links/index.html`)**: 라트나 · 웰니스요가협회 링크 모음. 크림 배경(`#FAF7F0`)에 딥 그린(`#2E4F3E`)·라벤더(`#6D528C`) 포인트, 옐리 아이콘(`../icon-192.png`), 1열 링크 카드 3개.
   1. 🧘‍♀️ 옐리노트 (YELLI NOTE) → `https://wellness-yoga-association.github.io/` (강조 카드 · `아사나 500종+ · 전국 공고 · 수업정산 (코드 YELLI-FREE3 3일 무료체험)`)
-  2. 🌿 웰니스요가협회 홈페이지 → **주소 확정 전**: `#linkHomepage` 의 `data-url=""` 만 바꾸면 연결됩니다(비어 있으면 클릭 시 안내 토스트).
+  2. 🌿 웰니스요가협회 홈페이지 → `https://ratna-wellness-links.marinefeast4.chatgpt.site/` (`#linkHomepage` · 새 탭 · `rel="noopener noreferrer"`)
   3. 📸 인스타그램 @yoga_ratna_ → `https://www.instagram.com/yoga_ratna_/`
-  4. ✉️ 수업 · 행사 · 출강 문의 → `mailto:wellness_ratna@naver.com`
+  - 안내 토스트·미연결 스크립트와 `수업 · 행사 · 출강 문의`(`mailto`) 카드는 제거했습니다.
 
 ## 시퀀스 카드 하단 멘트 · 12동작 넘으면 여러 장 저장 (v78)
 

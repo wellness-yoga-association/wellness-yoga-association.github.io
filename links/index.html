@@ -231,32 +231,6 @@
     opacity: 0.85;
   }
 
-  /* ---- 안내 토스트 ---- */
-  .toast {
-    position: fixed;
-    left: 50%;
-    bottom: calc(24px + env(safe-area-inset-bottom));
-    transform: translate(-50%, 8px);
-    max-width: calc(100% - 40px);
-    padding: 12px 18px;
-    border-radius: 14px;
-    background: var(--green-deep);
-    color: #FAF7F0;
-    font-size: 13.5px;
-    line-height: 1.45;
-    text-align: center;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease, transform 0.2s ease;
-    z-index: 10;
-  }
-
-  .toast.show {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
-
   /* ---- 데스크톱 ---- */
   @media (min-width: 640px) {
     .wrap {
@@ -273,7 +247,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .link-card, .link-arrow, .toast { transition: none; }
+    .link-card, .link-arrow { transition: none; }
   }
 </style>
 </head>
@@ -295,8 +269,7 @@
       <span class="link-arrow" aria-hidden="true">→</span>
     </a>
 
-    <!-- 협회 홈페이지: 주소가 정해지면 아래 data-url 에 URL을 넣어 주세요. 비어 있으면 클릭 시 안내가 뜹니다. -->
-    <a class="link-card" id="linkHomepage" href="#" data-url="">
+    <a class="link-card" id="linkHomepage" href="https://ratna-wellness-links.marinefeast4.chatgpt.site/" target="_blank" rel="noopener noreferrer">
       <span class="link-emoji" aria-hidden="true">🌿</span>
       <span class="link-body">
         <span class="link-title">웰니스요가협회 홈페이지</span>
@@ -314,51 +287,10 @@
       <span class="link-arrow" aria-hidden="true">→</span>
     </a>
 
-    <a class="link-card" href="mailto:wellness_ratna@naver.com">
-      <span class="link-emoji" aria-hidden="true">✉️</span>
-      <span class="link-body">
-        <span class="link-title">수업 · 행사 · 출강 문의</span>
-        <span class="link-sub">wellness_ratna@naver.com</span>
-      </span>
-      <span class="link-arrow" aria-hidden="true">→</span>
-    </a>
   </nav>
 
   <p class="footer">© 웰니스요가협회 · 라트나</p>
 </main>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script>
-(function () {
-  var home = document.getElementById('linkHomepage');
-  var toast = document.getElementById('toast');
-  var timer = null;
-
-  function showToast(msg) {
-    if (!toast) return;
-    toast.textContent = msg;
-    toast.classList.add('show');
-    clearTimeout(timer);
-    timer = setTimeout(function () { toast.classList.remove('show'); }, 3400);
-  }
-
-  if (home) {
-    var url = (home.getAttribute('data-url') || '').trim();
-    if (url && url !== '#') {
-      home.href = url;
-      home.target = '_blank';
-      home.rel = 'noopener noreferrer';
-    }
-    home.addEventListener('click', function (e) {
-      var u = (home.getAttribute('data-url') || '').trim();
-      if (!u || u === '#') {
-        e.preventDefault();
-        showToast('협회 홈페이지 주소는 아직 연결되지 않았어요. 수업·행사 문의는 메일이나 인스타그램 DM으로 보내 주세요.');
-      }
-    });
-  }
-})();
-</script>
 </body>
 </html>
