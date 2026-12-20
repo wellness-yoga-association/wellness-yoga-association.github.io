@@ -2283,7 +2283,8 @@
   .nb-fav-chip > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
   .nb-fav-chip:active { transform: scale(0.96); }
   .nb-fav-chip.on { background: var(--sage); border-color: var(--sage); color: var(--bg); }
-  .nb-fav-chip .amt { font-style: normal; font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 700; opacity: 0.7; flex: 0 0 auto; }
+  .nb-fav-chip .amt { font-style: normal; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; font-weight: 700; opacity: 0.75; flex: 0 0 auto; }
+  .nb-fav-chip .amt::before { content: '· '; opacity: 0.7; }
   .nb-fav-chip.plus { border-style: dashed; color: var(--ink-muted); }
   .nb-fav-none { font-size: 0.68rem; color: var(--ink-muted); margin: 2px 0 0; }
   .nb-fav-editor { margin-top: 8px; padding: 8px 8px 7px; border: 1px dashed var(--border); border-radius: 12px; background: var(--surface-soft); }
@@ -8805,6 +8806,13 @@ setTimeout(recheckLicense, 600);
       n.center = id === 'nbCenter' ? el.value : n.center;
       n.target = id === 'nbTarget' ? el.value : n.target;
       n.memo = id === 'nbMemo' ? el.value : n.memo;
+      if (id === 'nbCenter' && n.centerId) {
+        /* 직접 쓴 이름이면 즐겨찾기 선택 표시(centerId)를 끈다 */
+        var typed = String(el.value || '').trim();
+        var curFav = null;
+        nbFavList().forEach(function (x) { if (String(x.id) === String(n.centerId)) curFav = x; });
+        if (!curFav || String(curFav.label == null ? '' : curFav.label).trim() !== typed) n.centerId = '';
+      }
       nbPersist();
       nbPaintDots();
       nbRenderWeeks();
@@ -8839,12 +8847,24 @@ setTimeout(recheckLicense, 600);
     var box = $('nbFavs'); if (!box) return;
     var list = nbFavList();
     var cur = nbFavCurrent();
+    /* 같은 센터 이름이 여러 개일 수 있어(v86): 마지막으로 고른 즐겨찾기 id로 하나만 표시한다 */
+    var curId = String(nbNote(nbSel).centerId || '');
+    var nameCount = {};
+    list.forEach(function (f) {
+      var l = String(f.label == null ? '' : f.label).trim();
+      nameCount[l] = (nameCount[l] || 0) + 1;
+    });
+    var curIdOK = !!curId && list.some(function (f) {
+      return String(f.id) === curId && String(f.label == null ? '' : f.label).trim() === cur;
+    });
     box.innerHTML = list.map(function (f) {
       var label = String(f.label == null ? '' : f.label);
-      var on = !!cur && label.trim() === cur;
+      var name = label.trim();
+      var on = !!cur && name === cur;
+      if (on && curIdOK && nameCount[name] > 1) on = String(f.id) === curId;
       return '<button type="button" class="nb-fav-chip' + (on ? ' on' : '') + '" data-nb-fav="' + yEsc(f.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">'
         + '<span>' + yEsc(label) + '</span>'
-        + (Number(f.amount) ? '<span class="amt">' + yNum(f.amount) + '</span>' : '')
+        + (Number(f.amount) ? '<span class="amt">' + yNum(f.amount) + '원</span>' : '')
         + '</button>';
     }).join('') || '<p class="nb-fav-none">저장한 센터가 없어요. ‘편집’에서 추가해 주세요.</p>';
   }
@@ -8877,11 +8897,12 @@ setTimeout(recheckLicense, 600);
       if (nbDayLocked(nbSel)) { nbBlockNote(); return; }
       var id = b.getAttribute('data-nb-fav');
       var f = null;
-      nbFavList().forEach(function (x) { if (x.id === id) f = x; });
+      nbFavList().forEach(function (x) { if (String(x.id) === String(id)) f = x; });
       if (!f) return;
       $('nbCenter').value = f.label;
       var n = nbEnsure(nbSel);
       n.center = f.label;
+      n.centerId = String(f.id);
       nbPersist();
       nbPaintDots();
       nbRenderWeeks();
@@ -8907,7 +8928,7 @@ setTimeout(recheckLicense, 600);
       var id = t.getAttribute('data-nb-flabel') || t.getAttribute('data-nb-famount');
       if (!id) return;
       nbFavList().forEach(function (f) {
-        if (f.id !== id) return;
+        if (String(f.id) !== String(id)) return;
         if (t.hasAttribute('data-nb-flabel')) { f.label = String(t.value || '').trim() || f.label; t.value = f.label; }
         if (t.hasAttribute('data-nb-famount')) { f.amount = Number(String(t.value || '').replace(/[^0-9]/g, '')) || 0; t.value = f.amount ? yNum(f.amount) : ''; }
       });
@@ -8919,7 +8940,7 @@ setTimeout(recheckLicense, 600);
       if (!b) return;
       var id = b.getAttribute('data-nb-fdel');
       var list = nbFavList();
-      for (var i = list.length - 1; i >= 0; i--) { if (list[i].id === id) list.splice(i, 1); }
+      for (var i = list.length - 1; i >= 0; i--) { if (String(list[i].id) === String(id)) list.splice(i, 1); }
       nbFavSave();
       nbRenderFavRows();
       toast('센터를 지웠어요');
@@ -8937,9 +8958,10 @@ setTimeout(recheckLicense, 600);
       var amount = Number(String(($('nbFavAmount') && $('nbFavAmount').value) || '').replace(/[^0-9]/g, '')) || 0;
       if (!label) { toast('센터 이름을 적어 주세요'); return; }
       var list = nbFavList();
-      var dup = list.some(function (f) { return String(f.label == null ? '' : f.label).trim() === label; });
-      if (dup) { toast('이미 있는 센터예요'); return; }
-      list.push({ id: 'f' + Date.now(), label: label, amount: amount });
+      /* 같은 센터 이름도 단가가 다르면 별도 즐겨찾기로 여러 개 둘 수 있다 (v86) — 고유 id로 구분 */
+      var id;
+      do { id = 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); } while (list.some(function (x) { return String(x.id) === id; }));
+      list.push({ id: id, label: label, amount: amount });
       nbFavSave();
       if ($('nbFavName')) $('nbFavName').value = '';
       if ($('nbFavAmount')) $('nbFavAmount').value = '';
@@ -9014,12 +9036,37 @@ setTimeout(recheckLicense, 600);
   }
   var stFavs;
   try { stFavs = JSON.parse(localStorage.getItem(K_SETTLE_FAV)); } catch (e) { stFavs = null; }
+  /* v86 마이그레이션: 즐겨찾기는 고유 id로만 구분한다(같은 센터 이름 여러 개 허용).
+     예전 데이터에 id가 없거나 겹치면 새 고유 id를 붙이고, 이름 양끝 공백·금액을 정리한다. */
+  function stNormalizeFavs(list) {
+    var out = [], used = {}, allIds = {};
+    list.forEach(function (f) { if (f && typeof f === 'object' && f.id != null) allIds[String(f.id)] = true; });
+    list.forEach(function (f) {
+      if (!f || typeof f !== 'object' || Array.isArray(f)) return;
+      var label = String(f.label == null ? '' : f.label).trim();
+      var amount = Number(f.amount) || 0;
+      var id = f.id == null ? '' : String(f.id);
+      if (!id || used[id]) {
+        do { id = 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); } while (used[id] || allIds[id]);
+      }
+      used[id] = true; allIds[id] = true;
+      var item = {};
+      Object.keys(f).forEach(function (k) { if (k !== 'id' && k !== 'label' && k !== 'amount') item[k] = f[k]; });
+      item.id = id; item.label = label; item.amount = amount;
+      out.push(item);
+    });
+    return out;
+  }
   if (!Array.isArray(stFavs)) {
     stFavs = stDefaultFavs();
     writeJSON(K_SETTLE_FAV, stFavs);
   } else if (stIsLegacyDefaults(stFavs)) {
     stFavs = stDefaultFavs();
     writeJSON(K_SETTLE_FAV, stFavs);
+  } else {
+    var stFavsFixed = stNormalizeFavs(stFavs);
+    if (JSON.stringify(stFavsFixed) !== JSON.stringify(stFavs)) writeJSON(K_SETTLE_FAV, stFavsFixed);
+    stFavs = stFavsFixed;
   }
 
   var stViewDate = (function () { var d = yToday(); return new Date(d.getFullYear(), d.getMonth(), 1); })();
@@ -9319,7 +9366,7 @@ setTimeout(recheckLicense, 600);
       if (b) {
         var id = b.getAttribute('data-fav-use');
         var f = null;
-        stFavs.forEach(function (x) { if (x.id === id) f = x; });
+        stFavs.forEach(function (x) { if (String(x.id) === String(id)) f = x; });
         if (f) stAddEntry(f.label, f.amount);
         return;
       }
@@ -9367,7 +9414,7 @@ setTimeout(recheckLicense, 600);
       var id = t.getAttribute('data-fav-label') || t.getAttribute('data-fav-amount');
       if (!id) return;
       stFavs.forEach(function (f) {
-        if (f.id !== id) return;
+        if (String(f.id) !== String(id)) return;
         if (t.hasAttribute('data-fav-label')) {
           f.label = t.value.trim() || f.label;
           t.value = f.label;
@@ -9387,7 +9434,7 @@ setTimeout(recheckLicense, 600);
       var b = e.target.closest('[data-fav-del]');
       if (!b) return;
       var id = b.getAttribute('data-fav-del');
-      stFavs = stFavs.filter(function (f) { return f.id !== id; });
+      stFavs = stFavs.filter(function (f) { return String(f.id) !== String(id); });
       writeJSON(K_SETTLE_FAV, stFavs);
       stRenderFavRows();
       stRenderDay();
@@ -9421,7 +9468,10 @@ setTimeout(recheckLicense, 600);
       var amount = Number(String($('stFavAmount').value || '').replace(/[^0-9]/g, '')) || 0;
       if (!label) { toast('센터 이름을 적어 주세요'); return; }
       if (!amount) { toast('단가를 숫자로 적어 주세요'); return; }
-      stFavs.push({ id: 'f' + Date.now(), label: label, amount: amount });
+      /* 같은 센터 이름도 단가가 다르면 별도 즐겨찾기로 여러 개 둘 수 있다 (v86) — 고유 id로 구분 */
+      var favId;
+      do { favId = 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); } while (stFavs.some(function (x) { return String(x.id) === favId; }));
+      stFavs.push({ id: favId, label: label, amount: amount });
       writeJSON(K_SETTLE_FAV, stFavs);
       $('stFavName').value = '';
       $('stFavAmount').value = '';
