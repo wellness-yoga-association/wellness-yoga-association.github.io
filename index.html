@@ -4225,7 +4225,7 @@
       <p style="margin:8px 0 0;font-size:11.5px;color:var(--ink-muted);line-height:1.5">기간권은 구매한 기간(1개월·3개월·6개월·1년·평생)만큼 쓸 수 있어요. 기간은 코드를 <b>처음 입력한 날</b>부터 시작해요.<br>이용 기간은 키 등록 당일을 1일차로 계산해 마지막 날 23:59(자정)까지 적용돼요.</p>
     </div>
 
-    <p class="up-note">이용권 구매 · 인스타그램 <b>@yoga_ratna_</b> DM<br><span>계좌이체로 신청하면 입금 확인 후 입력하신 연락처로 이용권 코드를 보내드려요</span></p>
+    <p class="up-note">이용권 구매 · 인스타그램 <b>@yoga_ratna_</b> DM<br><span>계좌이체로 신청하면 입금 확인 후 입력하신 이메일로 이용권 코드를 보내드려요</span></p>
     <button class="up-inquiry-link" id="upInquiryLink" type="button">기기 변경(초기화) · 이용 문의</button>
 
     <div class="up-legal">
@@ -4240,7 +4240,7 @@
       </div>
       <div class="up-kicker">YELLI PASS · 계좌이체</div>
       <h2 class="up-title" id="upBankTitle">계좌이체 입금 안내</h2>
-      <p class="up-sub">아래 계좌로 입금한 뒤 입금 확인 요청을 보내 주세요. 통장 확인 후 연락처로 이용권 코드를 보내드려요.</p>
+      <p class="up-sub">아래 계좌로 입금한 뒤 입금 확인 요청을 보내 주세요. 통장 확인 후 입력하신 이메일로 이용권 코드를 보내드려요.</p>
 
       <div class="up-order" id="upOrderBox">
         <div class="up-order-k">선택한 이용권 · 오픈 특가</div>
@@ -4264,8 +4264,8 @@
           <input id="upDepName" type="text" autocomplete="name" maxlength="40" placeholder="통장에 표시되는 입금자명">
         </div>
         <div class="up-field">
-          <label for="upDepContact">코드 받으실 연락처 <em>필수</em></label>
-          <input id="upDepContact" type="text" inputmode="email" autocomplete="email" maxlength="80" placeholder="휴대폰 번호 또는 이메일">
+          <label for="upDepContact">코드 받을 이메일 주소 <em>필수</em></label>
+          <input id="upDepContact" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="예: yelli@naver.com">
         </div>
         <div class="up-field">
           <label for="upDepMemo">메모 <span class="up-opt">선택</span></label>
@@ -4279,7 +4279,7 @@
       <div class="up-dep-done hidden" id="upDepDone">
         <span class="up-dep-done-ico" aria-hidden="true">🌿</span>
         <b>접수 완료</b>
-        <p id="upDepDoneText">입금 확인 요청이 접수되었어요. 통장 확인 후 입력하신 연락처로 이용권 코드를 보내드릴게요.</p>
+        <p id="upDepDoneText">입금 확인 요청이 접수되었어요. 통장 확인 후 입력하신 이메일로 이용권 코드를 보내드릴게요.</p>
         <p class="up-dep-done-order" id="upDepDoneOrder"></p>
         <button type="button" class="up-dep-close" id="upDepDoneClose">확인</button>
         <button type="button" class="up-dep-link" id="upDepDoneCode">이용권 코드를 받았어요 · 코드 입력하기</button>
@@ -4287,7 +4287,7 @@
 
       <div class="up-dep-offline hidden" id="upDepOffline">
         <b>지금은 요청을 바로 보낼 수 없어요.</b>
-        <p id="upDepOfflineText">아래 메일로 이용권·입금자명·연락처를 보내 주시면 확인해서 코드를 보내드릴게요.</p>
+        <p id="upDepOfflineText">아래 메일로 이용권·입금자명·코드 받을 이메일을 보내 주시면 확인해서 코드를 보내드릴게요.</p>
         <span class="up-dep-mail" id="upDepMailText">wellness_ratna@naver.com</span>
         <div class="up-dep-offline-acts">
           <button type="button" class="up-dep-mail-copy" id="upDepMailCopy">메일 주소 복사</button>
@@ -11902,7 +11902,7 @@ setTimeout(recheckLicense, 600);
 /* =========================================================
    🏦 계좌이체 결제 (v75) — 이용권 선택 → 입금 안내 → 입금 확인 요청
    접수: POST https://yelli-license-api.vercel.app/api/inquiry
-     { category:'other', contact, message:'[계좌이체 입금확인] 상품 (금액) | 입금자: … | 연락처: …' }
+     { category:'other', contact: '코드 받을 이메일', message:'[계좌이체 입금확인] 상품 (금액) | 입금자: … | 코드 받을 이메일: …' }
    (Pickle 미니앱은 바깥 통신이 막혀 있어 보내지 못하면
     wellness_ratna@naver.com 안내로 자연스럽게 넘긴다)
    ========================================================= */
@@ -11946,7 +11946,6 @@ setTimeout(recheckLicense, 600);
 
   if (!backdrop || !mainView || !bankView || !plansBox || !depForm || !nameInput || !depSend) return;
 
-  var PHONE_RE = /^01[016789]\d{7,8}$/;
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var HINT_DEFAULT = '계좌번호를 탭하면 복사돼요';
 
@@ -11958,12 +11957,10 @@ setTimeout(recheckLicense, 600);
     try { return typeof licenseCode === 'string' ? licenseCode : ''; } catch (e) { return ''; }
   }
 
-  function looksLikeContact(value) {
+  function looksLikeEmail(value) {
     var v = String(value || '').trim();
     if (!v) return false;
-    if (EMAIL_RE.test(v)) return true;
-    var digits = v.replace(/[\s()\-.]/g, '').replace(/^\+?82/, '0');
-    return PHONE_RE.test(digits);
+    return EMAIL_RE.test(v);
   }
 
   function showView(name) {
@@ -12046,7 +12043,7 @@ setTimeout(recheckLicense, 600);
     memoInput.value = '';
     var saved = '';
     try { saved = localStorage.getItem('yelli_contact_v1') || ''; } catch (e) {}
-    contactInput.value = looksLikeContact(saved) ? saved : '';
+    contactInput.value = looksLikeEmail(saved) ? saved : '';
     busy = false;
     depSend.disabled = false;
     depSend.textContent = '입금 확인 요청 보내기';
@@ -12105,15 +12102,15 @@ setTimeout(recheckLicense, 600);
   function showOffline(reason) {
     if (depOfflineText) {
       depOfflineText.textContent = reason
-        ? reason + ' 아래 메일로 이용권·입금자명·연락처를 보내 주시면 확인해서 코드를 보내드릴게요.'
-        : '지금은 요청을 바로 보낼 수 없어요. 아래 메일로 이용권·입금자명·연락처를 보내 주시면 확인해서 코드를 보내드릴게요.';
+        ? reason + ' 아래 메일로 이용권·입금자명·코드 받을 이메일을 보내 주시면 확인해서 코드를 보내드릴게요.'
+        : '지금은 요청을 바로 보낼 수 없어요. 아래 메일로 이용권·입금자명·코드 받을 이메일을 보내 주시면 확인해서 코드를 보내드릴게요.';
     }
     setDepView('offline');
   }
 
   function buildMessage(name, contact, memo) {
     var line = '[계좌이체 입금확인] ' + selected.name + ' (' + selected.amount + ')' +
-      ' | 입금자: ' + name + ' | 연락처: ' + contact;
+      ' | 입금자: ' + name + ' | 코드 받을 이메일: ' + contact;
     if (memo) line += '\n메모: ' + memo;
     return line;
   }
@@ -12136,12 +12133,12 @@ setTimeout(recheckLicense, 600);
       return;
     }
     if (!contact) {
-      depError.textContent = '코드 받으실 연락처를 적어 주세요. (휴대폰 번호 또는 이메일)';
+      depError.textContent = '코드 받을 이메일 주소를 적어 주세요.';
       try { contactInput.focus(); } catch (e) {}
       return;
     }
-    if (!looksLikeContact(contact)) {
-      depError.textContent = '연락처는 휴대폰 번호 또는 이메일로 적어 주세요.';
+    if (!looksLikeEmail(contact)) {
+      depError.textContent = '이메일 주소 형식이 올바르지 않아요. 예: yelli@naver.com';
       try { contactInput.focus(); } catch (e) {}
       return;
     }
