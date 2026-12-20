@@ -2445,6 +2445,8 @@
   .job-lock-txt { font-size: 0.73rem; font-weight: 800; color: var(--ink); text-align: center; line-height: 1.45; word-break: keep-all; }
   .job-lock-btn { border: 0; border-radius: 999px; background: var(--lavender); color: var(--btn-primary-text); font-family: inherit; font-size: 0.7rem; font-weight: 800; padding: 6px 13px; cursor: pointer; }
   .job-lock-btn:active { transform: scale(0.97); }
+  /* v80: 체험·특강 무료 체험 3건 제한 잠금 안내 카드 — 공고 잠금 카드와 같은 톤 */
+  .pg-locked .job-lock-blur { gap: 4px; }
   .up-price { border: 1px solid var(--lavender); background: var(--lavender-soft); border-radius: 14px; padding: 11px 11px 10px; margin-bottom: 14px; }
   .up-price-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 7px; margin-bottom: 8px; }
   .up-crown { font-size: 0.78rem; font-weight: 800; color: var(--lavender-deep); white-space: nowrap; }
@@ -7156,6 +7158,10 @@ function openUpgrade(reason = 'cta', pose = null) {
     titleEl.textContent = '강사 공고 전체 보기';
     subEl.textContent = '무료 체험에서는 맨 위 1건만 볼 수 있어요. 올인원 이용권으로 전체 공고가 열려요.';
     focusPlan = 'all';
+  } else if (reason === 'programs') {
+    titleEl.textContent = '체험·특강 전체 보기';
+    subEl.textContent = '무료 체험에서는 맨 위 3건만 볼 수 있어요. 올인원 이용권으로 전체 체험·특강이 열려요.';
+    focusPlan = 'all';
   } else if (reason === 'settle') {
     titleEl.textContent = '정산은 이번 달 5건까지 무료예요';
     subEl.textContent = '올인원 이용권으로 수업정산 기록을 무제한으로 늘릴 수 있어요. 지금까지 적은 기록은 그대로 남아 있어요.';
@@ -9563,6 +9569,7 @@ setTimeout(recheckLicense, 600);
   var K_PG_SAVES = 'yelli_program_saves_v1';
   var PG_CATS = ['무료체험', '특강·워크숍', '원데이클래스', '지도자과정 설명회'];
   var PG_PAGE = 40;
+  var PG_FREE_LIMIT = 3;
   var PROGRAMS = [];
   var pgShown = PG_PAGE;
   var pgFilterSig = '';
@@ -9727,6 +9734,24 @@ setTimeout(recheckLicense, 600);
       + '</div></article>';
   }
 
+  /* v80: 무료 체험 잠금 안내 카드 — 공고 탭 잠금 카드(jobLockedHtml)와 같은 구조·톤 */
+  function pgLockedHtml(rest, sample) {
+    var org = '<span class="pg-badge">' + yEsc((sample && sample.category) || '특강') + '</span> 주최 · '
+      + yEsc((sample && (sample.host || sample.source)) || '미상');
+    var title = (sample && sample.title) || '다음 체험·특강';
+    var when = sample ? pgDateText(sample) : '';
+    return '<article class="job-card job-locked pg-locked" aria-label="잠긴 체험·특강">'
+      + '<div class="job-lock-blur" aria-hidden="true">'
+      + '<div class="job-org">' + org + '</div>'
+      + '<h3 class="job-title">' + yEsc(title) + '</h3>'
+      + (when ? '<div class="job-meta"><span>🗓 ' + yEsc(when) + '</span></div>' : '')
+      + '</div>'
+      + '<div class="job-lock-cover">'
+      + '<div class="job-lock-txt">🔒 나머지 ' + Number(rest).toLocaleString('ko-KR') + '건은 이용권으로 열려요</div>'
+      + '<button class="job-lock-btn" type="button" data-open-pass="1">이용권 입력하기</button>'
+      + '</div></article>';
+  }
+
   function pgCounts() {
     var sido = {}, unit = {};
     pgAll().forEach(function (p) {
@@ -9811,8 +9836,20 @@ setTimeout(recheckLicense, 600);
         + '</div>';
       return;
     }
-    var shown = rows.slice(0, Math.min(rows.length, pgShown));
     var html = '';
+    /* v80: 무료 체험(올인원·강사공고 이용권 없음)에서는 목록 상단 3건만 열고 나머지는 잠금 안내 카드로 처리 */
+    if (!isPass('jobs')) {
+      var freeRows = rows.slice(0, PG_FREE_LIMIT);
+      if (rows.length > PG_FREE_LIMIT) {
+        html += '<div class="job-free-note"><span>무료 체험 · 맨 위 ' + PG_FREE_LIMIT + '건만 열람할 수 있어요</span><b>'
+          + rows.length.toLocaleString('ko-KR') + '건 중 ' + freeRows.length + '건</b></div>';
+      }
+      freeRows.forEach(function (p) { html += pgCardHtml(p); });
+      if (rows.length > PG_FREE_LIMIT) html += pgLockedHtml(rows.length - PG_FREE_LIMIT, rows[PG_FREE_LIMIT]);
+      list.innerHTML = html;
+      return;
+    }
+    var shown = rows.slice(0, Math.min(rows.length, pgShown));
     shown.forEach(function (p) { html += pgCardHtml(p); });
     if (shown.length < rows.length) {
       html += '<button class="job-more" type="button" id="pgMoreBtn">더 보기 · ' + (rows.length - shown.length) + '건 남음</button>';
@@ -9921,6 +9958,8 @@ setTimeout(recheckLicense, 600);
 
   if ($('pgList')) {
     $('pgList').addEventListener('click', function (e) {
+      var passBtn = e.target.closest('[data-open-pass]');
+      if (passBtn) { openPass('programs'); return; }
       var rep = e.target.closest('[data-pg-report]');
       if (rep) {
         var rid = rep.getAttribute('data-pg-report');
@@ -10049,6 +10088,7 @@ setTimeout(recheckLicense, 600);
         var r = _refreshLicenseUI.apply(this, arguments);
         try { arRender(); } catch (e) {}
         try { jobRender(); } catch (e) {}
+        try { pgRender(); } catch (e) {}
         try { stRender(); } catch (e) {}
         try { homeRender(); } catch (e) {}
         return r;
