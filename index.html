@@ -3005,6 +3005,61 @@
   .hc-intro { margin: 0 2px 10px; font-size: 0.72rem; color: var(--ink-muted); line-height: 1.55; word-break: keep-all; }
   .hc-intro b { color: var(--sage); font-weight: 800; }
 
+  /* v88: 힐링케어 상위 세그먼트 (🌿 아로마·명상 케어 | 🎵 요가 음악 추천) */
+  .hc-seg {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 4px; margin: 0 0 10px;
+    box-shadow: 0 4px 12px rgba(31, 27, 24, 0.05);
+  }
+  .hc-seg-btn {
+    appearance: none; border: 0; background: transparent; color: var(--ink-muted);
+    font-family: inherit; font-size: 0.76rem; font-weight: 800; letter-spacing: -0.04em;
+    padding: 11px 4px; border-radius: 10px; cursor: pointer; white-space: nowrap;
+    min-width: 0; min-height: 44px; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;
+  }
+  .hc-seg-btn.active { background: var(--sage); color: var(--bg); }
+  .hc-seg-btn:active { transform: scale(0.97); }
+  @media (max-width: 400px) { .hc-seg-btn { font-size: 0.71rem; letter-spacing: -0.05em; padding: 11px 2px; } }
+
+  /* v88: 🎵 요가 수업 음악 추천 */
+  .ms-intro { margin: 0 2px 10px; font-size: 0.72rem; color: var(--ink-muted); line-height: 1.55; word-break: keep-all; }
+  .ms-intro b { color: var(--sage); font-weight: 800; }
+  .ms-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .ms-chip { border: 1px solid var(--border); background: var(--surface); color: var(--ink-muted); font-family: inherit; font-size: 0.74rem; font-weight: 700; letter-spacing: -0.02em; padding: 8px 12px; min-height: 44px; border-radius: 999px; cursor: pointer; }
+  .ms-chip.active { background: var(--sage); border-color: var(--sage); color: var(--bg); }
+  .ms-chip.favchip.active { background: var(--lavender); border-color: var(--lavender); color: var(--bg); }
+  .ms-chip:active { transform: scale(0.97); }
+  .ms-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .ms-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 13px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .ms-card.fav { border-color: var(--lavender); }
+  .ms-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .ms-top > div { min-width: 0; }
+  .ms-cat { display: inline-block; font-size: 0.64rem; font-weight: 800; color: var(--sage); background: var(--sage-soft); padding: 2px 8px; border-radius: 999px; }
+  .ms-title { margin: 5px 0 0; font-size: 0.94rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
+  .ms-artist { margin: 2px 0 0; font-size: 0.72rem; font-weight: 700; color: var(--ink-strong); line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+  .ms-mood { margin: 2px 0 0; font-size: 0.7rem; color: var(--ink-muted); line-height: 1.45; word-break: keep-all; }
+  .ms-fav { border: 1px solid var(--border); background: var(--bg); color: var(--ink-muted); width: 44px; height: 44px; border-radius: 12px; font-size: 1.1rem; cursor: pointer; flex: 0 0 auto; display: grid; place-items: center; font-family: inherit; }
+  .ms-fav.on { background: var(--lavender-soft); border-color: var(--lavender); color: var(--lavender); }
+  .ms-fav:active { transform: scale(0.94); }
+  .ms-meta { display: flex; flex-wrap: wrap; gap: 5px; }
+  .ms-pill { display: inline-flex; align-items: center; font-size: 0.66rem; font-weight: 800; padding: 3px 8px; border-radius: 8px; background: var(--surface-soft); color: var(--ink-strong); border: 1px solid var(--border); }
+  .ms-pill.tempo { background: var(--lavender-soft); border-color: transparent; color: var(--lavender-deep); }
+  .ms-where { margin: 0; font-size: 0.72rem; color: var(--ink); line-height: 1.5; word-break: keep-all; }
+  .ms-where b { color: var(--sage); font-weight: 800; }
+  .ms-tip { margin: 0; font-size: 0.72rem; color: var(--ink-muted); line-height: 1.55; word-break: keep-all; }
+  .ms-tip b { color: var(--sage); font-weight: 800; }
+  .ms-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ms-link { flex: 1 1 84px; min-width: 0; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-size: 0.68rem; font-weight: 800; letter-spacing: -0.03em; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); padding: 8px 3px; white-space: nowrap; }
+  .ms-link.yt, .ms-link.ytm { border-color: #E7B9B3; background: #FDF1EF; color: #9E2B22; }
+  .ms-link.sp { border-color: #B9DDBE; background: #EEF8EF; color: #1E6B32; }
+  .ms-link:active { transform: scale(0.97); }
+  .ms-empty { text-align: center; color: var(--ink-muted); font-size: 0.78rem; background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); padding: 22px 12px; line-height: 1.6; word-break: keep-all; }
+  @media (prefers-color-scheme: dark) {
+    .ms-link.yt, .ms-link.ytm { border-color: #5B2E2A; background: #2C1B19; color: #F0A69C; }
+    .ms-link.sp { border-color: #2C4B33; background: #17281B; color: #93D3A1; }
+  }
+
   .br-timer { display: flex; flex-direction: column; gap: 10px; }
   .br-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .br-mute { border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-family: inherit; font-size: 0.68rem; font-weight: 800; padding: 5px 10px; border-radius: 999px; cursor: pointer; flex: 0 0 auto; white-space: nowrap; }
@@ -3430,7 +3485,7 @@
     <button class="hg-card" type="button" data-go="healing">
       <span class="hg-ico"><img src="assets/icons/v3/nav-healing.png" alt="" aria-hidden="true"></span>
       <span class="hg-t">힐링케어</span>
-      <span class="hg-d">호흡법 · 반다 · 아로마 · 명상 멘트</span>
+      <span class="hg-d">호흡법 · 반다 · 아로마 · 명상 · 음악</span>
     </button>
     <button class="hg-card" type="button" data-go="notes">
       <span class="hg-ico"><img src="assets/icons/v3/nav-notes.png" alt="" aria-hidden="true"></span>
@@ -3667,7 +3722,7 @@
       <div class="brand-thumb tb-emoji" role="img" aria-label="힐링케어"><img src="assets/icons/v3/nav-healing.png" alt="" aria-hidden="true"></div>
       <div>
         <h1>힐링케어</h1>
-        <p>호흡법 · 반다 · 아로마 · 명상 멘트</p>
+        <p>호흡법 · 반다 · 아로마 · 명상 · 요가 음악</p>
       </div>
     </div>
     <div class="header-actions">
@@ -3675,7 +3730,13 @@
     </div>
   </header>
 
-  <div class="hc-tabs" role="tablist" aria-label="힐링케어 분류">
+  <!-- v88: 힐링케어 상위 세그먼트 — 🌿 아로마·명상 케어 | 🎵 요가 음악 추천 -->
+  <div class="hc-seg" role="tablist" aria-label="힐링케어 상위 분류">
+    <button class="hc-seg-btn active" type="button" role="tab" id="hcSegCare" data-hseg="care" aria-selected="true" aria-controls="hcTabsCare">🌿 아로마·명상 케어</button>
+    <button class="hc-seg-btn" type="button" role="tab" id="hcSegMusic" data-hseg="music" aria-selected="false" aria-controls="hcPanelMusic">🎵 요가 음악 추천</button>
+  </div>
+
+  <div class="hc-tabs" id="hcTabsCare" role="tablist" aria-label="힐링케어 분류">
     <button class="hc-tab active" type="button" role="tab" id="hcTabBreath" data-htab="breath" aria-selected="true" aria-controls="hcPanelBreath">🌬️ 호흡법</button>
     <button class="hc-tab" type="button" role="tab" id="hcTabBandha" data-htab="bandha" aria-selected="false" aria-controls="hcPanelBandha">🔒 반다</button>
     <button class="hc-tab" type="button" role="tab" id="hcTabAroma" data-htab="aroma" aria-selected="false" aria-controls="hcPanelAroma">🌿 아로마</button>
@@ -3977,6 +4038,17 @@
     </div>
     <p class="mn-hint">수업에서 바로 읽어 줄 수 있는 멘트예요. 길게 눌러 복사해도 돼요.</p>
     <div class="mn-list" id="mnList"></div>
+  </div>
+
+  <!-- 🎵 요가 음악 추천 (v88) -->
+  <div class="hc-panel" id="hcPanelMusic" data-hpanel="music" role="tabpanel" aria-labelledby="hcSegMusic" hidden>
+    <div class="section-head">
+      <h2 class="section-title">🎵 요가 수업 음악 추천</h2>
+      <span class="section-meta" id="msCount">26곡</span>
+    </div>
+    <p class="ms-intro">요가 강사들이 수업에서 자주 쓰는 곡을 <b>명상 · 사바사나 · 빈야사 · 힐링 · 인요가·이완</b>으로 골랐어요. 버튼을 누르면 유튜브·유튜브 뮤직·스포티파이에서 바로 검색해 재생돼요(새 탭). ☆를 누르면 자주 트는 곡으로 모아 둘 수 있어요.</p>
+    <div class="ms-chips" id="msChips" role="group" aria-label="음악 카테고리"></div>
+    <div class="ms-grid" id="msGrid"></div>
   </div>
 </div>
 
@@ -7983,9 +8055,10 @@ setTimeout(recheckLicense, 600);
   var ALL_VIEWS = ['home', 'seq', 'notes', 'settle', 'jobs', 'programs', 'healing'];
   var TAB_KEY = 'yelli_tab_v1';
   var HC_SUB_KEY = 'yelli_healing_sub_v1';
-  var HTABS = ['breath', 'bandha', 'aroma', 'meditation'];
+  var HTABS = ['breath', 'bandha', 'aroma', 'meditation', 'music'];
   var hcSub = 'breath';
   try { var hs0 = sessionStorage.getItem(HC_SUB_KEY); if (hs0 && HTABS.indexOf(hs0) !== -1) hcSub = hs0; } catch (e) {}
+  var hcCareSub = (hcSub === 'music') ? 'breath' : hcSub;
 
   function paintNav(active) {
     TABS.forEach(function (n) {
@@ -7994,8 +8067,16 @@ setTimeout(recheckLicense, 600);
     });
   }
 
-  /* 힐링케어 서브 탭 (🌬️ 호흡법 · 🔒 반다 · 🌿 아로마 · 🧘‍♀️ 명상 멘트) */
+  /* 힐링케어 서브 탭 (🌬️ 호흡법 · 🔒 반다 · 🌿 아로마 · 🧘‍♀️ 명상 멘트) + v88 상위 세그먼트 (🌿 아로마·명상 케어 | 🎵 요가 음악 추천) */
   function hcSync() {
+    var isMusic = hcSub === 'music';
+    Array.prototype.forEach.call(document.querySelectorAll('.hc-seg-btn'), function (b) {
+      var on = b.getAttribute('data-hseg') === (isMusic ? 'music' : 'care');
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var tabs = $('hcTabsCare');
+    if (tabs) tabs.style.display = isMusic ? 'none' : '';
     Array.prototype.forEach.call(document.querySelectorAll('.hc-tab'), function (b) {
       var on = b.getAttribute('data-htab') === hcSub;
       b.classList.toggle('active', on);
@@ -8011,12 +8092,14 @@ setTimeout(recheckLicense, 600);
 
   function hcSetTab(name, keepScroll) {
     if (HTABS.indexOf(name) === -1) name = 'breath';
+    if (name !== 'music') hcCareSub = name;
     if (name !== 'breath') brStop(true);
     hcSub = name;
     try { sessionStorage.setItem(HC_SUB_KEY, hcSub); } catch (e) {}
     hcSync();
     if (name === 'aroma') { try { arRender(); } catch (e) {} }
     if (name === 'meditation') { try { mnRender(); } catch (e) {} }
+    if (name === 'music') { if (msCat === '즐겨찾기' && !msFavs.length) msCat = '전체'; try { msRender(); } catch (e) {} }
     if (!keepScroll) { try { window.scrollTo(0, 0); } catch (e) {} }
   }
 
@@ -8050,6 +8133,12 @@ setTimeout(recheckLicense, 600);
   });
   Array.prototype.forEach.call(document.querySelectorAll('.hc-tab'), function (b) {
     b.addEventListener('click', function () { hcSetTab(b.getAttribute('data-htab')); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.hc-seg-btn'), function (b) {
+    b.addEventListener('click', function () {
+      var seg = b.getAttribute('data-hseg');
+      hcSetTab(seg === 'music' ? 'music' : (hcCareSub || 'breath'));
+    });
   });
 
   /* =========================================================
@@ -8619,6 +8708,130 @@ setTimeout(recheckLicense, 600);
         var ok = copyNode(body);
         toast(ok ? '멘트를 복사했어요' : '멘트를 길게 눌러 복사해 주세요', ok ? 1800 : 3200);
       }
+    });
+  }
+
+  /* =========================================================
+     🎵 요가 수업 음악 추천 (v88)
+     - 힐링케어 상위 세그먼트: 🌿 아로마·명상 케어 | 🎵 요가 음악 추천
+     - 즐겨찾기는 yelli_music_favs_v1 (곡 id 배열)에 저장한다.
+     - 바로 듣기는 곡/아티스트 검색 주소라 죽은 영상 링크(404·비공개)가 없다.
+     ========================================================= */
+  var MS_CATS = ['명상', '사바사나', '빈야사', '힐링', '인요가·이완'];
+  var K_MS_FAV = 'yelli_music_favs_v1';
+  var msFavs = readJSON(K_MS_FAV, []);
+  if (!Array.isArray(msFavs)) msFavs = [];
+  var msCat = '전체';
+  var MS_TRACKS = [
+    /* 명상 */
+    { id: 'ms01', cat: '명상', title: 'Gayatri Mantra', artist: 'Deva Premal · The Essence', mood: '부드러운 여성 보컬 만트라 · 잔잔한 기타', time: '9분대', bpm: '~65 BPM 느낌', where: '수업 전 호흡 정렬 · 명상 도입', tip: '첫 2~3분은 볼륨을 낮게 깔고, 만트라가 반복되는 구간에 들숨 4·날숨 6 호흡을 이끌어 주세요.', q: 'Deva Premal Gayatri Mantra' },
+    { id: 'ms02', cat: '명상', title: 'Ong Namo', artist: 'Snatam Kaur · Grace (2004)', mood: '잔잔한 키르탄 · 플루트와 인도 바이올린', time: '10:02', bpm: '~60 BPM 느낌', where: '수업 도입 · 요가 니드라 배경', tip: '“Ong Namo Guru Dev Namo”가 반복되는 곡이라, 합장하고 눈을 감는 도입 시간에 잘 어울려요.', q: 'Snatam Kaur Ong Namo' },
+    { id: 'ms03', cat: '명상', title: 'Long Time Sun', artist: 'Snatam Kaur · Grace (2004)', mood: '따뜻한 클로징 노래 · 부드러운 기타', time: '3:58', bpm: '~70 BPM 느낌', where: '수업 마무리 · 나마스떼', tip: '마지막 합장·나마스떼 1~2분에 트는 클로징 곡. “May the long time sun shine upon you” 구절을 함께 안내해도 좋아요.', q: 'Snatam Kaur Long Time Sun' },
+    { id: 'ms04', cat: '명상', title: 'Om Namah Shivaya', artist: 'Krishna Das · 만트라 키르탄', mood: '낮은 남성 보컬 콜&리스폰스 · 하모늄', time: '7분+', bpm: '~70 BPM 느낌', where: '명상 · 만트라 합창', tip: '“오—” 발성을 얹기 좋은 리듬이에요. 끝나고 브라마리(벌소리) 호흡으로 이어 가도 좋아요.', q: 'Krishna Das Om Namah Shivaya' },
+    { id: 'ms05', cat: '명상', title: '432Hz 싱잉볼 사운드 배스', artist: '티벳 싱잉볼 · 배음 사운드', mood: '보컬 없는 울림 · 432Hz 배음', time: '10분+', bpm: '템포 없음', where: '호흡 정렬 · 명상 전후', tip: '시작 전 30초 울림으로 주의를 모으고, 소리가 잦아드는 여백에 첫 큐잉을 시작하세요.', q: '432Hz Tibetan Singing Bowl Sound Bath' },
+    /* 사바사나 */
+    { id: 'ms06', cat: '사바사나', title: 'On the Nature of Daylight', artist: 'Max Richter · The Blue Notebooks (2004)', mood: '현악 사중주 · 애잔하고 깊은 이완', time: '6:14', bpm: '~60 BPM 느낌', where: '사바사나 6분 코스', tip: '첫 2분은 침묵으로 호흡만 따라가다 후반부에 트는 방법도 좋아요.', q: 'Max Richter On the Nature of Daylight' },
+    { id: 'ms07', cat: '사바사나', title: 'Dream 3 (in the midst of my life)', artist: 'Max Richter · From Sleep (2015)', mood: '잠으로 이끄는 현악·피아노', time: '10:04', bpm: '~50 BPM 느낌', where: '긴 사바사나 · 명상 10분', tip: '8시간짜리 Sleep의 한 곡. 긴 사바사나나 10분 명상 배경에 딱 맞아요.', q: 'Max Richter Dream 3 in the midst of my life' },
+    { id: 'ms08', cat: '사바사나', title: 'Nuvole Bianche', artist: 'Ludovico Einaudi · Una Mattina (2004)', mood: '잔잔한 피아노 선율', time: '약 6분', bpm: '~70 BPM 느낌', where: '초보 수업 사바사나', tip: '자극이 적은 피아노 곡이라 초보·시니어 수업 사바사나에서 가장 실패가 적어요.', q: 'Ludovico Einaudi Nuvole Bianche' },
+    { id: 'ms09', cat: '사바사나', title: 'An Ending (Ascent)', artist: 'Brian Eno · Apollo (1983)', mood: '공간감 있는 앰비언트 · 하늘 같은 소리', time: '4:25', bpm: '~55 BPM 느낌', where: '긴 들숨·날숨 · 여백', tip: '말을 멈추고 여백을 만들고 싶은 구간에. 볼륨은 말소리보다 한참 낮게 깔아 주세요.', q: 'Brian Eno An Ending Ascent' },
+    { id: 'ms10', cat: '사바사나', title: '528Hz 딥 릴렉스 (Solfeggio)', artist: '528Hz 솔페지오 주파수 사운드', mood: '보컬 없는 드론 · 낮은 진동', time: '10분+', bpm: '템포 없음', where: '사바사나 · 바디스캔', tip: '가사가 없어 바디스캔 큐잉을 얹어도 방해하지 않아요.', q: '528Hz deep relaxation solfeggio' },
+    /* 빈야사 */
+    { id: 'ms11', cat: '빈야사', title: 'Innerbloom', artist: 'Rüfüs Du Sol · Bloom (2016)', mood: '드림팝 하우스 · 9분 빌드업', time: '9:38', bpm: '121 BPM', where: '태양경배 A→B 풀 시퀀스', tip: '9분이 넘는 빌드업이 태양경배 한 바퀴에 딱 맞아요. 빌드업 구간에서 흐름을 올려 보세요.', q: 'Rufus Du Sol Innerbloom' },
+    { id: 'ms12', cat: '빈야사', title: 'Jungle', artist: 'Tash Sultana · Jungle (2016)', mood: '사이키델릭 기타 루프 · 트럼펫', time: '5:16', bpm: '146 BPM (하프타임 73)', where: '코어 · 밸런스 시퀀스', tip: '리듬이 타들어 가는 후반부에 코어·밸런스 자세를 몰아 주기 좋아요.', q: 'Tash Sultana Jungle' },
+    { id: 'ms13', cat: '빈야사', title: 'After Earth', artist: 'Ben Böhmer · Morning Falls EP (2018)', mood: '멜로딕 하우스 · Anjunadeep', time: '7:37', bpm: '123 BPM', where: '플로우 6~8분 구간', tip: '보컬이 적어 큐잉이 잘 들려요. 7분대 흐름 구간에 깔끔하게 씁니다.', q: 'Ben Bohmer After Earth' },
+    { id: 'ms14', cat: '빈야사', title: 'A Moment Apart', artist: 'ODESZA · A Moment Apart (2017)', mood: '멜랑콜릭 일렉트로닉 · 웅장한 신스', time: '3:54', bpm: '120 BPM', where: '중급 플로우 · 자세 전환', tip: '자세를 바꾸는 4분 구간에 리듬감을 주기 좋아요.', q: 'ODESZA A Moment Apart' },
+    { id: 'ms15', cat: '빈야사', title: 'First Snow', artist: 'Emancipator · Soon It Will Be Cold Enough (2006)', mood: '다운템포 트립합 · 피아노 샘플', time: '약 5분', bpm: '~90 BPM 느낌', where: '초반 바닥 시퀀스 · 웜업', tip: '다운독·캣카우처럼 바닥에서 시작하는 웜업에 차분하게 깔기 좋아요.', q: 'Emancipator First Snow' },
+    { id: 'ms16', cat: '빈야사', title: 'Kerala', artist: 'Bonobo · Migration (2017)', mood: '어쿠스틱 샘플 + 전자 비트', time: '약 4분', bpm: '~95 BPM 느낌', where: '웜업 → 플로우 전환', tip: '발이 리듬을 타기 시작하는 전환 구간에 딱 맞아요.', q: 'Bonobo Kerala' },
+    /* 힐링 */
+    { id: 'ms17', cat: '힐링', title: 'Says', artist: 'Nils Frahm · Spaces (2013)', mood: '하모늄·피아노 미니멀 반복', time: '8:18', bpm: '~90 BPM 느낌', where: '긴 호흡 · 이완 수업 배경', tip: '반복되는 화성이 지루하지 않게 받쳐 줘요. 긴 수업 배경 음악으로 안전한 선택이에요.', q: 'Nils Frahm Says' },
+    { id: 'ms18', cat: '힐링', title: 'Near Light', artist: 'Ólafur Arnalds · Living Room Songs (2011)', mood: '현악 + 피아노 · 따뜻한 희망', time: '3:28', bpm: '~75 BPM 느낌', where: '수업이 한 번 잦아드는 구간', tip: '‘호흡에 미소 짓기’ 큐잉과 함께 쓰면 좋아요.', q: 'Olafur Arnalds Near Light' },
+    { id: 'ms19', cat: '힐링', title: '빗소리 (Cozy Rain)', artist: '자연음 · 창밖 빗소리 + 옅은 천둥', mood: '창밖 빗소리 · 옅은 천둥', time: '1시간+', bpm: '템포 없음', where: '사바사나 · 인요가 배경', tip: '음악 대신 아주 낮게 깔면, 비 오는 날 창가 같은 공기감이 생겨요.', q: 'cozy rain sounds for sleep 1 hour' },
+    { id: 'ms20', cat: '힐링', title: '숲소리 (Forest Stream)', artist: '자연음 · 시냇물 · 새소리', mood: '숲 · 시냇물 · 새소리', time: '1시간+', bpm: '템포 없음', where: '아침 웜업 · 오전 수업', tip: '음악보다 한참 낮은 볼륨으로. 오전 수업의 웜업 배경에 어울려요.', q: 'forest stream birds ambience' },
+    { id: 'ms21', cat: '힐링', title: '크리스탈 싱잉볼 432Hz', artist: '크리스탈 싱잉볼 · 맑은 배음', mood: '수정 싱잉볼 · 맑고 높은 배음', time: '10분+', bpm: '템포 없음', where: '세션 시작·종료 경계', tip: '종소리 ‘틱’ 대신 맑은 울림으로 수업의 시작과 끝을 알려 주세요.', q: 'crystal singing bowls 432Hz' },
+    { id: 'ms22', cat: '힐링', title: 'Weightless', artist: 'Marconi Union · Weightless (2012)', mood: '이완 연구에 자주 인용된 앰비언트', time: '약 8분', bpm: '~60 BPM 느낌', where: '명상 · 사바사나', tip: '가장 무난하게 ‘가라앉는’ 이완곡이에요. 처음 쓰는 수업에 안전해요.', q: 'Marconi Union Weightless' },
+    /* 인요가·이완 */
+    { id: 'ms23', cat: '인요가·이완', title: 'Gymnopédie No.1', artist: 'Erik Satie (1888) · 피아노', mood: '느린 3박자 피아노 · 고전', time: '약 3분', bpm: '~60 BPM 느낌', where: '인요가 한 자세 3~5분', tip: '3박자 리듬이 일정해서 한 자세를 길게 유지하는 인요가에 흔들림이 없어요.', q: 'Satie Gymnopedie No 1' },
+    { id: 'ms24', cat: '인요가·이완', title: 'Clair de Lune', artist: 'Claude Debussy · Suite bergamasque', mood: '달빛 같은 피아노 · 9박자', time: '약 5분', bpm: '~65 BPM 느낌', where: '이완 · 리스토러티브', tip: '긴 날숨을 이끄는 잔잔한 피아노. 저녁 수업에 잘 어울려요.', q: 'Debussy Clair de Lune' },
+    { id: 'ms25', cat: '인요가·이완', title: 'Experience', artist: 'Ludovico Einaudi · In a Time Lapse (2013)', mood: '피아노 + 현악 · 점점 고조', time: '5:14', bpm: '~80 BPM 느낌', where: '인요가 마무리 고조', tip: '마지막 2~3분에 고조되는 구간을 맞춰 마무리 호흡으로 이어 가요.', q: 'Ludovico Einaudi Experience' },
+    { id: 'ms26', cat: '인요가·이완', title: 'River Flows in You', artist: 'Yiruma · First Love (2001)', mood: '잔잔한 피아노 · 친숙한 멜로디', time: '약 3분', bpm: '~65 BPM 느낌', where: '초보 · 시니어 인요가', tip: '수강생이 아는 멜로디라, 처음 오신 분도 편하게 긴장을 풀어요.', q: 'Yiruma River Flows in You' }
+  ];
+
+  function msUrl(kind, q) {
+    var enc = encodeURIComponent(q);
+    if (kind === 'sp') return 'https://open.spotify.com/search/' + enc;
+    if (kind === 'ytm') return 'https://music.youtube.com/search?q=' + enc;
+    return 'https://www.youtube.com/results?search_query=' + enc;
+  }
+
+  function msRenderChips() {
+    var box = $('msChips'); if (!box) return;
+    var html = '<button type="button" class="ms-chip' + (msCat === '전체' ? ' active' : '') + '" data-mscat="전체" aria-pressed="' + (msCat === '전체' ? 'true' : 'false') + '">전체</button>';
+    html += '<button type="button" class="ms-chip favchip' + (msCat === '즐겨찾기' ? ' active' : '') + '" data-mscat="즐겨찾기" aria-pressed="' + (msCat === '즐겨찾기' ? 'true' : 'false') + '">★ 즐겨찾기' + (msFavs.length ? ' ' + msFavs.length : '') + '</button>';
+    MS_CATS.forEach(function (c) {
+      html += '<button type="button" class="ms-chip' + (msCat === c ? ' active' : '') + '" data-mscat="' + yEsc(c) + '" aria-pressed="' + (msCat === c ? 'true' : 'false') + '">' + yEsc(c) + '</button>';
+    });
+    box.innerHTML = html;
+  }
+
+  function msRender() {
+    var grid = $('msGrid'); if (!grid) return;
+    msRenderChips();
+    var list = MS_TRACKS.filter(function (t) {
+      if (msCat === '전체') return true;
+      if (msCat === '즐겨찾기') return msFavs.indexOf(t.id) !== -1;
+      return t.cat === msCat;
+    });
+    if ($('msCount')) $('msCount').textContent = list.length + '곡';
+    if (!list.length) {
+      grid.innerHTML = '<div class="ms-empty">' + (msCat === '즐겨찾기'
+        ? '아직 즐겨찾기한 곡이 없어요.<br>카드 오른쪽 ☆를 눌러 자주 트는 곡을 모아 보세요.'
+        : '이 카테고리의 곡이 아직 없어요.') + '</div>';
+      return;
+    }
+    var html = '';
+    list.forEach(function (t) {
+      var isFav = msFavs.indexOf(t.id) !== -1;
+      html += '<article class="ms-card' + (isFav ? ' fav' : '') + '" data-msid="' + yEsc(t.id) + '">';
+      html += '<div class="ms-top"><div>';
+      html += '<span class="ms-cat">' + yEsc(t.cat) + '</span>';
+      html += '<h3 class="ms-title">' + yEsc(t.title) + '</h3>';
+      html += '<p class="ms-artist">' + yEsc(t.artist) + '</p>';
+      html += '<p class="ms-mood">' + yEsc(t.mood) + '</p>';
+      html += '</div>';
+      html += '<button class="ms-fav' + (isFav ? ' on' : '') + '" type="button" data-msfav="' + yEsc(t.id) + '" aria-label="' + yEsc(t.title) + ' 즐겨찾기" aria-pressed="' + (isFav ? 'true' : 'false') + '">' + (isFav ? '★' : '☆') + '</button>';
+      html += '</div>';
+      html += '<div class="ms-meta"><span class="ms-pill tempo">🎵 ' + yEsc(t.bpm) + '</span><span class="ms-pill">⏱ ' + yEsc(t.time) + '</span></div>';
+      html += '<p class="ms-where"><b>추천 구간</b> · ' + yEsc(t.where) + '</p>';
+      html += '<p class="ms-tip"><b>활용 팁</b> · ' + yEsc(t.tip) + '</p>';
+      html += '<div class="ms-links">';
+      html += '<a class="ms-link yt" href="' + msUrl('yt', t.q) + '" target="_blank" rel="noopener noreferrer">▶ 유튜브</a>';
+      html += '<a class="ms-link ytm" href="' + msUrl('ytm', t.q) + '" target="_blank" rel="noopener noreferrer">🎧 유튜브 뮤직</a>';
+      html += '<a class="ms-link sp" href="' + msUrl('sp', t.q) + '" target="_blank" rel="noopener noreferrer">🟢 스포티파이</a>';
+      html += '</div>';
+      html += '</article>';
+    });
+    grid.innerHTML = html;
+  }
+
+  if ($('msChips')) {
+    $('msChips').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-mscat]');
+      if (!b) return;
+      msCat = b.getAttribute('data-mscat');
+      msRender();
+    });
+  }
+  if ($('msGrid')) {
+    $('msGrid').addEventListener('click', function (e) {
+      var favBtn = e.target.closest('[data-msfav]');
+      if (!favBtn) return;
+      var id = favBtn.getAttribute('data-msfav');
+      var i = msFavs.indexOf(id);
+      var added = (i === -1);
+      if (added) msFavs.push(id); else msFavs.splice(i, 1);
+      writeJSON(K_MS_FAV, msFavs);
+      msRender();
+      toast(added ? '★ 즐겨찾기에 담았어요' : '즐겨찾기에서 뺐어요', 1600);
     });
   }
 
