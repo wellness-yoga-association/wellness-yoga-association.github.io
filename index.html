@@ -1352,10 +1352,19 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 6px;
     margin: 0 0 10px;
     min-width: 0;
   }
+  .license-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .license-left .license-badge { flex: 0 1 auto; min-width: 0; }
+  .license-exp { white-space: nowrap; }
   .license-badge {
     display: inline-flex;
     align-items: center;
@@ -1382,7 +1391,7 @@
     font-family: inherit;
     font-size: 0.73rem;
     font-weight: 700;
-    padding: 6px 11px;
+    padding: 6px 10px;
     border-radius: 999px;
     cursor: pointer;
     white-space: nowrap;
@@ -1390,6 +1399,16 @@
   }
   .license-action:active { transform: scale(0.97); }
   .license-action.primary { background: var(--lavender); border-color: var(--lavender); color: var(--btn-primary-text); }
+  .license-action.license-request {
+    margin-left: auto;
+    border-color: var(--lavender);
+    background: var(--lavender-soft);
+    color: var(--lavender-deep);
+    font-weight: 800;
+  }
+  @media (max-width: 430px) {
+    .license-exp { display: none; }
+  }
 
   .pose-chip.locked { cursor: pointer; }
   .pose-chip.locked .pose-img { opacity: 0.7; filter: saturate(0.7); }
@@ -1797,6 +1816,84 @@
     cursor: pointer;
   }
   .inq-box-acts .strong { border-color: var(--sage); background: var(--sage-soft); color: var(--sage); }
+
+  /* ---- 동작 요청하기 모달 (v70) ---- */
+  .pr-photo-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+    padding: 9px 10px;
+    min-width: 0;
+  }
+  .pr-photo-pick {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex-shrink: 0;
+    border: 1px solid var(--lavender);
+    border-radius: 10px;
+    background: var(--lavender-soft);
+    color: var(--lavender-deep);
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 9px 11px;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .pr-photo-pick input[type="file"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    font-size: 0;
+  }
+  .pr-photo-hint {
+    min-width: 0;
+    font-size: 0.68rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--ink-muted);
+    word-break: keep-all;
+  }
+  .pr-photo-preview { display: flex; align-items: center; gap: 10px; margin-top: 8px; min-width: 0; }
+  .pr-photo-preview.hidden { display: none; }
+  .pr-photo-thumb {
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    object-fit: cover;
+  }
+  .pr-photo-meta {
+    min-width: 0;
+    font-size: 0.68rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--ink-muted);
+    overflow-wrap: anywhere;
+  }
+  .pr-photo-meta b { display: block; margin-bottom: 2px; font-size: 0.74rem; font-weight: 800; color: var(--ink); }
+  .pr-photo-remove {
+    margin-top: 5px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink-muted);
+    font: inherit;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 4px 8px;
+    cursor: pointer;
+  }
 
   /* ---- 홈 하단 문의 카드 ---- */
   .home-inquiry {
@@ -3157,12 +3254,16 @@
     </div>
   </header>
 
-  <div class="license-bar">
-    <div class="license-badge" id="licenseBadge">
-      <span class="license-dot" aria-hidden="true"></span>
-      <span class="license-text" id="licenseText">무료 체험 중 (25종 열림)</span>
+  <div class="license-bar" id="seqLicenseBar">
+    <div class="license-left">
+      <div class="license-badge" id="licenseBadge">
+        <span class="license-dot" aria-hidden="true"></span>
+        <span class="license-text" id="licenseText">무료 체험 중 (25종 열림)</span>
+        <span class="license-exp" id="licenseExp"></span>
+      </div>
+      <button class="license-action primary" id="licenseActionBtn" type="button">이용권 입력</button>
     </div>
-    <button class="license-action primary" id="licenseActionBtn" type="button">이용권 입력</button>
+    <button class="license-action license-request" id="poseRequestBtn" type="button" aria-label="동작 요청하기 — 없는 아사나를 사진과 함께 요청">동작 요청하기</button>
   </div>
 
   <div class="seq-bar" id="seqBar"></div>
@@ -3978,6 +4079,78 @@
   </div>
 </div>
 
+<!-- ===================== 동작 요청하기 모달 (v70 · 사진 첨부) ===================== -->
+<div class="inq-backdrop" id="prBackdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="prTitle">
+  <div class="inq-modal pr-modal">
+    <button class="up-close" id="prClose" type="button" aria-label="닫기">×</button>
+    <div class="inq-kicker">YELLI NOTE · POSE REQUEST</div>
+    <h2 class="inq-title" id="prTitle">동작 요청하기</h2>
+    <p class="inq-sub">없는 아사나나 다른 느낌의 동작이 있으면 사진과 함께 알려 주세요. 검토 후 업데이트에 반영할게요.</p>
+
+    <div id="prForm">
+      <div class="inq-block">
+        <label class="inq-label" for="prNameInput">동작 이름 <span class="inq-opt">필수</span></label>
+        <input id="prNameInput" type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="예: 에카 파다 라자카포타아사나 2">
+      </div>
+
+      <div class="inq-block">
+        <span class="inq-label">동작 사진 첨부 <span class="inq-opt">선택</span></span>
+        <div class="pr-photo-box">
+          <label class="pr-photo-pick" for="prPhotoInput">📷 사진 고르기
+            <input id="prPhotoInput" type="file" accept="image/*">
+          </label>
+          <span class="pr-photo-hint">가로 800px · JPEG로 자동으로 줄여서 올려요 (최대 500KB)</span>
+        </div>
+        <div class="pr-photo-preview hidden" id="prPhotoPreview">
+          <img class="pr-photo-thumb" id="prPhotoThumb" alt="첨부한 동작 사진 미리보기">
+          <div class="pr-photo-meta">
+            <b id="prPhotoName">사진 첨부됨</b>
+            <span id="prPhotoInfo"></span>
+            <button class="pr-photo-remove" id="prPhotoRemove" type="button">사진 빼기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="inq-block">
+        <label class="inq-label" for="prContactInput">연락처 <span class="inq-opt">필수</span></label>
+        <input id="prContactInput" type="text" inputmode="email" autocomplete="email" spellcheck="false" placeholder="이메일 또는 카톡 ID · 전화번호">
+        <p class="inq-hint">반영 여부를 알려 드릴 곳이에요. 무료 체험 중이어도 적어 주시면 돼요.</p>
+      </div>
+
+      <div class="inq-block">
+        <label class="inq-label" for="prMemoInput">추가 메모 <span class="inq-opt">선택</span></label>
+        <textarea id="prMemoInput" rows="3" maxlength="500" placeholder="소도구나 느낌 설명 (예: 블록을 쓰는 자세예요 · 다리 방향이 다르게 느껴져요)"></textarea>
+      </div>
+
+      <p class="inq-error" id="prError"></p>
+      <button class="inq-send" id="prSendBtn" type="button">동작 요청 보내기</button>
+    </div>
+
+    <div class="inq-box hidden" id="prSentBox">
+      <span class="ib-ico" aria-hidden="true">🌿</span>
+      <b>동작 요청이 접수되었어요!</b>
+      <p>검토 후 업데이트에 반영할게요.</p>
+      <div class="inq-box-acts">
+        <button class="strong" type="button" id="prSentClose">닫기</button>
+      </div>
+    </div>
+
+    <div class="inq-box hidden" id="prOfflineBox">
+      <span class="ib-ico" aria-hidden="true">✉️</span>
+      <b>앱에서는 바로 보내지 못했어요</b>
+      <p id="prOfflineText">지금은 요청을 앱에서 바로 보낼 수 없어요. 아래 메일로 같은 내용을 보내 주시면 확인해서 도와드릴게요.</p>
+      <b class="ib-mail" id="prMailText" role="text">wellness_ratna@naver.com</b>
+      <span class="ib-mail-hint">주소를 길게 눌러 복사하거나 아래 버튼을 눌러 주세요</span>
+      <div class="inq-box-acts">
+        <button class="strong" type="button" id="prCopyMail">메일 주소 복사</button>
+        <button type="button" id="prRetry">다시 보내기</button>
+      </div>
+    </div>
+
+    <p class="inq-foot">이메일 요청 <b>wellness_ratna@naver.com</b><button class="inq-foot-copy" type="button" id="prFootCopy">복사</button></p>
+  </div>
+</div>
+
 <!-- ===================== 강사 후기 작성 모달 (v67) ===================== -->
 <div class="rv-backdrop" id="rvBackdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="rvTitle">
   <div class="rv-modal">
@@ -4652,16 +4825,13 @@ const POSES = [
   { id: "matsyasana", name: "마츠야아사나", sanskrit: "Matsyasana", cat: "hips", dur: "1분", cue: "정수리 가볍게, 가슴 열기", props: [] },
   { id: "reclined-twist-eagle", name: "가루다 레그 자타라 파리바르타나아사나", sanskrit: "Garuda Jathara Parivartanasana", cat: "hips", dur: "좌우 1분", cue: "누워서 두 다리 독수리 다리로 꼬아 깊게 비틀기", props: [] },
   { id: "one-leg-bridge", name: "에카 파다 세투 반다 사르방가아사나", sanskrit: "Eka Pada Setu Bandha Sarvangasana", cat: "backbend", dur: "좌우 5호흡", cue: "브릿지에서 한 다리 천장으로 곧게 뻗기", props: [] },
-  { id: "supta-kurmasana", name: "숩타 쿠르마아사나", sanskrit: "Supta Kurmasana", cat: "fold", dur: "5 호흡", cue: "발목 교차해 머리 뒤로, 이마 바닥", props: [] },
   { id: "karnapidasana", name: "카르나피다아사나", sanskrit: "Karnapidasana", cat: "fold", dur: "5 호흡", cue: "무릎 내려 귀 막고 쉬기", props: [] },
   { id: "supta-konasana", name: "숩타 코나아사나", sanskrit: "Supta Konasana", cat: "fold", dur: "5 호흡", cue: "다리 넓혀 발끝 바닥, 어깨서기", props: [] },
   { id: "supta-paschimottanasana", name: "숩타 파스치모타나아사나", sanskrit: "Supta Paschimottanasana", cat: "fold", dur: "5 호흡", cue: "누워 두 발 잡고 전굴", props: [] },
   { id: "dwi-pada-viparita-dandasana", name: "드위 파다 비파리타 단다아사나", sanskrit: "Dwi Pada Viparita Dandasana", cat: "backbend", dur: "5 호흡", cue: "팔꿈치 받치고 깊게 젖혀 두 발로 서기", props: [] },
   { id: "eka-pada-viparita-dandasana", name: "에카 파다 비파리타 단다아사나", sanskrit: "Eka Pada Viparita Dandasana", cat: "backbend", dur: "좌우 5호흡", cue: "거꾸로 지팡이에서 한 다리 하늘로", props: [] },
   { id: "bananasana", name: "바나나아사나", sanskrit: "Bananasana", cat: "hips", dur: "좌우 2분", cue: "몸통 활처럼 휘어 옆구리 길게", props: [] },
-  { id: "upavistha-halasana", name: "우파비스타 할라아사나", sanskrit: "Upavistha Halasana", cat: "seated", dur: "", cue: "누워 두 다리 머리 위로 넘기고 팔 길게 · 앉은 쟁기 자세", props: [] },
   { id: "urdhva-padmasana", name: "우르드바 파드마아사나", sanskrit: "Urdhva Padmasana", cat: "core", dur: "5 호흡", cue: "어깨서기에서 다리 연꽃으로 접어 올리기", props: [] },
-  { id: "urdhva-dandasana", name: "우르드바 단다아사나", sanskrit: "Urdhva Dandasana", cat: "core", dur: "5 호흡", cue: "어깨서기에서 두 다리 모아 45°로 길게 뻗기", props: [] },
   { id: "niralamba-sarvangasana", name: "니랄람바 사르방가아사나", sanskrit: "Niralamba Sarvangasana", cat: "core", dur: "5 호흡", cue: "손으로 등 받치지 않고 두 팔 바닥에 두고 어깨서기", props: [] },
   { id: "eka-pada-sarvangasana", name: "에카 파다 사르방가아사나", sanskrit: "Eka Pada Sarvangasana", cat: "core", dur: "좌우 5호흡", cue: "어깨서기에서 한 다리만 수직, 다른 다리 앞으로 45°", props: [] },
   { id: "parsva-halasana", name: "파르스바 할라아사나", sanskrit: "Parsva Halasana", cat: "core", dur: "좌우 5호흡", cue: "쟁기 자세에서 두 다리 나란히 한쪽 옆으로 내려 비틀기", props: [] },
@@ -4676,12 +4846,15 @@ const POSES = [
   { id: "halasana-knees-bent-variation", name: "할라사나 변형 (무릎 굽히기)", sanskrit: "Halasana Variation (Knees Bent)", cat: "core", dur: "5 호흡", cue: "쟁기 자세에서 두 무릎 굽혀 발 내리기", props: [] },
   { id: "supta-ardha-gomukhasana", name: "숩타 아르다 고무카아사나", sanskrit: "Supta Ardha Gomukhasana", cat: "hips", dur: "좌우 1분", cue: "누워 한 무릎 세우고 다른 다리 고무카 자세로", props: [] },
   { id: "supta-padangusthasana-b", name: "숩타 파당구스타아사나 B", sanskrit: "Supta Padangusthasana B", cat: "fold", dur: "좌우 1분", cue: "누워 한 다리 들어 옆으로 벌려 엄지발가락 잡기", props: [] },
+  { id: "supta-padangusthasana-1", name: "숩타 파당구쉬타아사나 1 (위로 들기)", sanskrit: "Supta Padangusthasana 1", cat: "fold", dur: "좌우 1분", cue: "누워 한 다리 수직으로 올려 엄지발가락 잡기", props: [] },
+  { id: "supta-padangusthasana-2", name: "숩타 파당구쉬타아사나 2 (옆으로 열기)", sanskrit: "Supta Padangusthasana 2", cat: "fold", dur: "좌우 1분", cue: "누워 든 다리 옆으로 내려 엄지발가락 잡기", props: [] },
+  { id: "supta-padangusthasana-3", name: "숩타 파당구쉬타아사나 3 (반대쪽 트위스트)", sanskrit: "Supta Padangusthasana 3", cat: "fold", dur: "좌우 1분", cue: "누워 든 다리 반대쪽으로 넘겨 비틀기", props: [] },
   { id: "supta-vrksasana", name: "숩타 브르크샤아사나 (누운 나무 자세)", sanskrit: "Supta Vrksasana", cat: "hips", dur: "좌우 1분", cue: "누워 한 발바닥 반대 허벅지에, 두 팔 옆으로", props: [] },
   { id: "ardha-ananda-balasana", name: "아르다 아난다 발라아사나 (반 행복한 아기 자세)", sanskrit: "Ardha Ananda Balasana", cat: "hips", dur: "좌우 1분", cue: "누워 한 발만 잡아 무릎을 겨드랑이 옆으로", props: [] },
   { id: "eka-pada-uttana-padasana", name: "에카 파다 우타나 파다아사나", sanskrit: "Eka Pada Uttana Padasana", cat: "core", dur: "좌우 5호흡", cue: "누워 한 다리만 90° 곧게 올리고 골반 고정", props: [] },
   { id: "urdhva-prasarita-padasana", name: "우르드바 프라사리타 파다아사나", sanskrit: "Urdhva Prasarita Padasana", cat: "core", dur: "5호흡", cue: "누워 두 다리 90°로 뻗고 허리 바닥에 붙이기", props: [] },
   { id: "yastikasana", name: "야스티카아사나 (막대 자세)", sanskrit: "Yastikasana", cat: "hips", dur: "1분", cue: "누워 두 팔 머리 위로 길게, 발끝까지 뻗기", props: [] },
-  { id: "uttana-padasana", name: "우타나 파다아사나", sanskrit: "Uttana Padasana", cat: "core", dur: "5호흡", cue: "누워 두 다리 45°로 들고 두 팔 뻗어 발끝 향하기", props: [] },
+  { id: "uttana-padasana", name: "우타나 파다아사나", sanskrit: "Uttana Padasana", cat: "core", dur: "5호흡", cue: "정수리 바닥·턱 천장, 두 팔·다리 45°로 들기", props: [] },
   { id: "supta-garudasana", name: "숩타 가루다아사나 (누운 독수리 자세)", sanskrit: "Supta Garudasana", cat: "hips", dur: "좌우 1분", cue: "누워 두 다리·두 팔을 독수리처럼 꼬기", props: [] },
   { id: "supta-sukhasana", name: "숩타 수카아사나 (누운 편안한 자세)", sanskrit: "Supta Sukhasana", cat: "hips", dur: "1분", cue: "누워 정강이를 포개어 앉은 자세로 기대기", props: [] },
   { id: "supta-ardha-padmasana", name: "숩타 아르다 파드마아사나 (누운 반연꽃 자세)", sanskrit: "Supta Ardha Padmasana", cat: "hips", dur: "좌우 1분", cue: "누워 한 발을 반대 허벅지 위에 올리고 두 팔 옆으로", props: [] },
@@ -4709,7 +4882,6 @@ const POSES = [
   { id: "kashyapasana", name: "카샤파아사나", sanskrit: "Kashyapasana", cat: "hips", dur: "1분", cue: "누워 두 손 가슴 위로 모으고 다리 길게 뻗기", props: [] },
   { id: "eka-pada-uttana-padasana-variation", name: "에카 파다 우타나 파다아사나 (무릎 굽힘 변형)", sanskrit: "Eka Pada Uttana Padasana Variation", cat: "core", dur: "좌우 5호흡", cue: "한 다리 수직, 다른 다리는 무릎 굽혀 들기", props: [] },
   { id: "supta-upavistha-konasana-curl-up", name: "숩타 우파비스타 코나아사나 (컬 업)", sanskrit: "Supta Upavistha Konasana Curl Up", cat: "core", dur: "5호흡", cue: "누워 다리 넓게 벌리고 상체 일으키기", props: [] },
-  { id: "uttana-padasana-hasta-janu", name: "우타나 파다아사나 (손 무릎)", sanskrit: "Uttana Padasana Hasta Janu", cat: "core", dur: "5호흡", cue: "다리 든 채 두 손을 무릎 위에 얹기", props: [] },
   { id: "parivrtta-salamba-sarvangasana", name: "파리브르타 살람바 사르방가아사나", sanskrit: "Parivrtta Salamba Sarvangasana", cat: "core", dur: "좌우 5호흡", cue: "어깨서기에서 두 다리 모은 채 몸통 비틀기", props: [] },
   { id: "salamba-sarvangasana-ardha-padma", name: "살람바 사르방가아사나 아르다 파드마", sanskrit: "Salamba Sarvangasana Ardha Padma", cat: "core", dur: "좌우 5호흡", cue: "어깨서기에서 한 다리만 반연꽃으로 접기", props: [] },
   { id: "ardha-supta-baddha-konasana", name: "아르다 숩타 받다 코나아사나", sanskrit: "Ardha Supta Baddha Konasana", cat: "hips", dur: "좌우 1분", cue: "한 다리만 나비로 접고 두 팔 양옆으로", props: [] },
@@ -4815,6 +4987,7 @@ const POSES = [
   { id: "salamba-sirsasana-pada-garudasana", name: "살람바 시르사아사나 파다 가루다사나", sanskrit: "Salamba Sirsasana Pada Garudasana", cat: "core", dur: "5 호흡", cue: "물구나무서기에서 두 다리 독수리처럼 꼬기", props: [] },
   { id: "handstand", name: "아도 무카 브륵샤아사나", sanskrit: "Adho Mukha Vrksasana", cat: "core", dur: "5 호흡", cue: "손으로 바닥 밀고 몸 수직, 어깨에 힘 싣기", props: [] },
   { id: "urdhva-kukkutasana", name: "우르드바 쿡쿠타아사나", sanskrit: "Urdhva Kukkutasana", cat: "core", dur: "5 호흡", cue: "거꾸로 선 채 연꽃 다리 들어 올리기", props: [] },
+  { id: "urdhva-dandasana", name: "우르드바 단다아사나", sanskrit: "Urdhva Dandasana", cat: "core", dur: "5 호흡", cue: "양손 깍지 뒤통수에 대고 두 다리 수평으로", props: [] },
 ];
 
 const POS_MAP = {
@@ -4959,14 +5132,14 @@ const POS_MAP = {
   "supported-heart-opener": "lying", "supta-baddha-konasana": "lying", "happy-baby": "lying", "apanasana": "lying",
   "supine-twist": "lying", "figure-four": "lying", "matsyasana": "lying", "block-bridge": "lying",
   "reclined-twist-eagle": "lying", "bolster-supta-baddha-konasana": "lying", "strap-supta-padangusthasana": "lying", "one-leg-bridge": "lying",
-  "wall-viparita-karani": "lying", "bolster-setu-bandha": "lying", "supta-kurmasana": "lying", "karnapidasana": "lying",
+  "wall-viparita-karani": "lying", "bolster-setu-bandha": "lying", "karnapidasana": "lying",
   "supta-konasana": "lying", "supta-paschimottanasana": "lying", "dwi-pada-viparita-dandasana": "lying", "eka-pada-viparita-dandasana": "lying",
   "bananasana": "lying", "constructive-rest": "lying", "supported-savasana": "lying", "supported-reclined-butterfly": "lying",
-  "supported-bridge": "lying", "upavistha-halasana": "lying", "urdhva-padmasana": "lying", "urdhva-dandasana": "lying",
+  "supported-bridge": "lying", "urdhva-padmasana": "lying",
   "niralamba-sarvangasana": "lying", "eka-pada-sarvangasana": "lying", "parsva-halasana": "lying", "parsvaika-pada-sarvangasana": "lying",
   "salamba-sarvangasana-baddha-konasana": "lying", "salamba-sarvangasana-konasana": "lying", "salamba-sarvangasana-pada-garudasana": "lying", "ardha-padma-halasana": "lying",
   "parsva-pindasana": "lying", "parsva-urdhva-padmasana": "lying", "parsva-karnapidasana": "lying", "halasana-knees-bent-variation": "lying",
-  "supta-ardha-gomukhasana": "lying", "supta-padangusthasana-b": "lying", "supta-vrksasana": "lying", "ardha-ananda-balasana": "lying",
+  "supta-ardha-gomukhasana": "lying", "supta-padangusthasana-b": "lying", "supta-padangusthasana-1": "lying", "supta-padangusthasana-2": "lying", "supta-padangusthasana-3": "lying", "supta-vrksasana": "lying", "ardha-ananda-balasana": "lying",
   "eka-pada-uttana-padasana": "lying", "urdhva-prasarita-padasana": "lying", "yastikasana": "lying", "uttana-padasana": "lying",
   "supta-garudasana": "lying", "supta-sukhasana": "lying", "supta-ardha-padmasana": "lying", "matsyasana-baddha-konasana": "lying",
   "supta-baddha-padmasana": "lying", "supta-trivikramasana": "lying", "dwi-pada-kandharasana": "lying", "supta-hindolasana": "lying",
@@ -4974,7 +5147,7 @@ const POS_MAP = {
   "ardha-halasana": "lying", "shukti-asana": "lying", "uttana-padasana-bent-knees": "lying", "supine-twist-knee-to-armpit": "lying",
   "supine-twist-crossed-ankles": "lying", "supta-matsyendrasana-2-cactus-arms": "lying", "supta-eka-bhuja-swastikasana-a": "lying", "makara-bakrasana": "lying",
   "parsva-urdhva-sarvangasana": "lying", "supta-sukhasana-baddha-kehuni": "lying", "supta-ardha-gomukhasana-eka-pada": "lying", "ardha-halasana-pada-stacked": "lying",
-  "kashyapasana": "lying", "eka-pada-uttana-padasana-variation": "lying", "supta-upavistha-konasana-curl-up": "lying", "uttana-padasana-hasta-janu": "lying",
+  "kashyapasana": "lying", "eka-pada-uttana-padasana-variation": "lying", "supta-upavistha-konasana-curl-up": "lying",
   "parivrtta-salamba-sarvangasana": "lying", "salamba-sarvangasana-ardha-padma": "lying", "ardha-supta-baddha-konasana": "lying", "eka-pada-uttana-padasana-arms-overhead": "lying",
   "ardha-padma-supta-virasana-variation": "lying", "dwi-pada-kandharasana-variation": "lying", "sarvangasana-ardha-supta-virasana": "lying", "stambhanasana": "lying",
   "matsyasana-on-toes": "lying", "supta-matsyendrasana-1-star": "lying",
@@ -5002,6 +5175,7 @@ const POS_MAP = {
   "parsva-sirsasana": "inversion", "eka-pada-sirsasana-headstand": "inversion", "parivrtta-eka-pada-sirsasana": "inversion", "sirsasana-pada-padmasana": "inversion",
   "sirsasana-2-padmasana": "inversion", "sirsasana-2-konasana": "inversion", "sirsasana-pada-vrksasana": "inversion", "parivrtta-sirsasana-pada-padma": "inversion",
   "salamba-sirsasana-baddha-konasana": "inversion", "salamba-sirsasana-pada-garudasana": "inversion", "handstand": "inversion", "urdhva-kukkutasana": "inversion",
+  "urdhva-dandasana": "inversion",
 };
 POSES.forEach(p => {
   p.pos = POS_MAP[p.id] || "sitting";
@@ -6524,6 +6698,16 @@ function licenseBadgeText(compact) {
   return meta.badge + (exp ? ' · ~' + exp : '');
 }
 
+/* 시퀀스 상단 배지: 핵심 문구(👑 올인원 이용 중)와 만료일을 나눠 좁은 화면에선 만료일을 접는다 */
+function licenseBadgeParts(compact) {
+  if (licenseState === 'pro' && !previewFree) {
+    const meta = PLAN_META[normalizePlan(licensePlan)];
+    const exp = fmtExpiry(licenseExpires);
+    return { main: meta.badge, exp: exp ? ' · ~' + exp : '' };
+  }
+  return { main: licenseBadgeText(compact), exp: '' };
+}
+
 function licenseBtnText() {
   if (licenseState !== 'pro') return '이용권 입력';
   return previewFree ? '내 이용권으로 보기' : '체험 화면 보기';
@@ -6547,7 +6731,15 @@ function renderLicenseBar() {
     btn.classList.remove('primary');
     if (licenseState === 'pro' && !previewFree) badge.classList.add('pro');
     else if (licenseState === 'pro') badge.classList.add('preview');
-    text.textContent = licenseBadgeText(row[3]);
+    if (row[0] === 'licenseBadge') {
+      const parts = licenseBadgeParts(row[3]);
+      text.textContent = parts.main;
+      const expEl = document.getElementById('licenseExp');
+      if (expEl) expEl.textContent = parts.exp;
+      badge.title = parts.main + parts.exp;
+    } else {
+      text.textContent = licenseBadgeText(row[3]);
+    }
     btn.textContent = licenseBtnText();
     if (licenseBtnPrimary()) btn.classList.add('primary');
     btn.setAttribute('aria-label', licenseState !== 'pro'
@@ -9597,6 +9789,7 @@ setTimeout(recheckLicense, 600);
     codeInput.value = String(code || '').toUpperCase();
     setCategory(opts.category || (opts.code ? 'reset' : 'reset'));
     if (opts.contact) contactInput.value = opts.contact;
+    else if (!contactInput.value) { try { contactInput.value = localStorage.getItem('yelli_contact_v1') || ''; } catch (e) {} }
     if (opts.message) messageInput.value = opts.message;
     else if (opts.resetForm !== false) messageInput.value = '';
     errorEl.textContent = '';
@@ -9690,7 +9883,7 @@ setTimeout(recheckLicense, 600);
         busy = false;
         sendBtn.disabled = false;
         sendBtn.textContent = '문의 보내기';
-        if (result.ok) { showSent(); return; }
+        if (result.ok) { try { if (contact) localStorage.setItem('yelli_contact_v1', contact); } catch (e) {} showSent(); return; }
         if (result.offline) { showOffline(''); return; }
         if (result.error && /너무 많이|잠시 뒤|연결/.test(result.error)) { showOffline(result.error); return; }
         errorEl.textContent = result.error || '보내지 못했어요. 잠시 뒤 다시 시도해 주세요.';
@@ -9765,6 +9958,305 @@ setTimeout(recheckLicense, 600);
 
   /* 다른 스크립트(이용권 창)에서 쓸 수 있게 */
   window.yelliInquiry = { open: open, close: close, resetAsk: resetAsk };
+})();
+</script>
+<script>
+/* =========================================================
+   🙋 동작 요청하기 (v70) — 없는 아사나를 사진과 함께 요청
+   접수: POST https://yelli-license-api.vercel.app/api/inquiry
+     { category:'suggest', license_code, contact, message, pose_image }
+   사진은 Canvas로 가로 최대 800px · JPEG 0.78 품질로 줄여
+   data:image/jpeg;base64,... (500KB 이하 보장)로 보낸다.
+   (Pickle 미니앱은 바깥 통신이 막혀 있어 보내지 못하면
+    wellness_ratna@naver.com 안내로 자연스럽게 넘긴다)
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var EMAIL = 'wellness_ratna@naver.com';
+  var API = (typeof LICENSE_API === 'string' ? LICENSE_API : 'https://yelli-license-api.vercel.app') + '/api/inquiry';
+  var CONTACT_KEY = 'yelli_contact_v1';
+  var MAX_EDGE = 800;
+  var JPEG_QUALITY = 0.78;
+  var MAX_BYTES = 500 * 1024;
+
+  var backdrop = document.getElementById('prBackdrop');
+  if (!backdrop) return;
+  var formBox = document.getElementById('prForm');
+  var sentBox = document.getElementById('prSentBox');
+  var offlineBox = document.getElementById('prOfflineBox');
+  var offlineText = document.getElementById('prOfflineText');
+  var nameInput = document.getElementById('prNameInput');
+  var photoInput = document.getElementById('prPhotoInput');
+  var photoPreview = document.getElementById('prPhotoPreview');
+  var photoThumb = document.getElementById('prPhotoThumb');
+  var photoName = document.getElementById('prPhotoName');
+  var photoInfo = document.getElementById('prPhotoInfo');
+  var photoRemove = document.getElementById('prPhotoRemove');
+  var contactInput = document.getElementById('prContactInput');
+  var memoInput = document.getElementById('prMemoInput');
+  var errorEl = document.getElementById('prError');
+  var sendBtn = document.getElementById('prSendBtn');
+
+  var photo = null; // { dataUrl, width, height, bytes, name }
+  var photoBusy = false;
+  var busy = false;
+
+  function dataUrlBytes(url) {
+    var i = url.indexOf(',');
+    var b64 = i === -1 ? '' : url.slice(i + 1);
+    var pad = /==$/.test(b64) ? 2 : (/=$/.test(b64) ? 1 : 0);
+    return Math.floor(b64.length * 3 / 4) - pad;
+  }
+  function fmtKB(bytes) { return Math.max(1, Math.round(bytes / 1024)) + 'KB'; }
+
+  function savedCode() {
+    try { return typeof licenseCode === 'string' ? licenseCode : ''; } catch (e) { return ''; }
+  }
+  function savedContact() {
+    try { return localStorage.getItem(CONTACT_KEY) || ''; } catch (e) { return ''; }
+  }
+  function rememberContact(value) {
+    try { if (value) localStorage.setItem(CONTACT_KEY, value); } catch (e) {}
+  }
+
+  function resetPhoto() {
+    photo = null;
+    photoBusy = false;
+    photoPreview.classList.add('hidden');
+    photoThumb.removeAttribute('src');
+    photoName.textContent = '사진 첨부됨';
+    photoInfo.textContent = '';
+    try { photoInput.value = ''; } catch (e) {}
+  }
+
+  function showView(name) {
+    formBox.classList.toggle('hidden', name !== 'form');
+    sentBox.classList.toggle('hidden', name !== 'sent');
+    offlineBox.classList.toggle('hidden', name !== 'offline');
+  }
+
+  function open() {
+    if (typeof closeUpgrade === 'function') closeUpgrade();
+    var inqBox = document.getElementById('inqBackdrop');
+    if (inqBox && inqBox.classList.contains('open')) {
+      inqBox.classList.remove('open');
+      inqBox.setAttribute('aria-hidden', 'true');
+    }
+    nameInput.value = '';
+    memoInput.value = '';
+    if (!contactInput.value) contactInput.value = savedContact();
+    errorEl.textContent = '';
+    resetPhoto();
+    sendBtn.disabled = false;
+    sendBtn.textContent = '동작 요청 보내기';
+    showView('form');
+    backdrop.classList.add('open');
+    backdrop.setAttribute('aria-hidden', 'false');
+    setTimeout(function () { try { nameInput.focus({ preventScroll: true }); } catch (e) {} }, 90);
+  }
+
+  function close() {
+    backdrop.classList.remove('open');
+    backdrop.setAttribute('aria-hidden', 'true');
+    busy = false;
+  }
+
+  /* 사진을 Canvas로 가로 최대 800px · JPEG 0.78로 줄인다.
+     500KB를 넘으면 품질을 낮추고, 그래도 넘으면 크기를 줄여 반드시 500KB 이하로 맞춘다. */
+  function processPhoto(file) {
+    return new Promise(function (resolve, reject) {
+      if (!file) return reject(new Error('사진 파일을 찾지 못했어요.'));
+      if (file.type && file.type.indexOf('image/') !== 0) {
+        return reject(new Error('이미지 파일만 첨부할 수 있어요. (JPG · PNG)'));
+      }
+      var reader = new FileReader();
+      reader.onerror = function () { reject(new Error('사진을 읽지 못했어요. 다시 선택해 주세요.')); };
+      reader.onload = function () {
+        var img = new Image();
+        img.onerror = function () { reject(new Error('이 사진은 열 수 없어요. JPG · PNG 사진으로 다시 선택해 주세요.')); };
+        img.onload = function () {
+          var w = img.naturalWidth || img.width;
+          var h = img.naturalHeight || img.height;
+          if (!w || !h) return reject(new Error('사진 크기를 읽지 못했어요. 다시 선택해 주세요.'));
+          var scale = Math.min(1, MAX_EDGE / w);
+          var tw = Math.max(1, Math.round(w * scale));
+          var th = Math.max(1, Math.round(h * scale));
+          var quality = JPEG_QUALITY;
+          var dataUrl = '';
+          var bytes = 0;
+          var guard = 0;
+          while (guard++ < 14) {
+            var canvas = document.createElement('canvas');
+            canvas.width = tw;
+            canvas.height = th;
+            var ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, tw, th);
+            ctx.drawImage(img, 0, 0, tw, th);
+            dataUrl = canvas.toDataURL('image/jpeg', quality);
+            bytes = dataUrlBytes(dataUrl);
+            if (bytes <= MAX_BYTES && dataUrl.indexOf('data:image/jpeg') === 0) break;
+            if (quality > 0.5) { quality = Math.max(0.5, quality - 0.12); }
+            else { tw = Math.max(1, Math.round(tw * 0.82)); th = Math.max(1, Math.round(th * 0.82)); quality = 0.68; }
+          }
+          if (bytes > MAX_BYTES) return reject(new Error('사진을 500KB 이하로 줄이지 못했어요. 더 작은 사진으로 올려 주세요.'));
+          resolve({ dataUrl: dataUrl, width: tw, height: th, bytes: bytes, origWidth: w, origHeight: h, name: file.name || '' });
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  photoInput.addEventListener('change', function () {
+    var file = photoInput.files && photoInput.files[0];
+    if (!file) return;
+    errorEl.textContent = '';
+    photoName.textContent = '사진 줄이는 중…';
+    photoInfo.textContent = '';
+    photoPreview.classList.remove('hidden');
+    photoThumb.removeAttribute('src');
+    photoBusy = true;
+    processPhoto(file).then(function (result) {
+      photo = result;
+      photoBusy = false;
+      photoThumb.src = result.dataUrl;
+      photoName.textContent = result.name || '동작 사진';
+      photoInfo.textContent = result.width + '×' + result.height + ' · JPEG · ' + fmtKB(result.bytes);
+    }).catch(function (err) {
+      photoBusy = false;
+      resetPhoto();
+      errorEl.textContent = err && err.message ? err.message : '사진을 처리하지 못했어요.';
+    });
+  });
+
+  photoRemove.addEventListener('click', function () { errorEl.textContent = ''; resetPhoto(); });
+
+  function showSent() {
+    showView('sent');
+    try { showToast('동작 요청을 접수했어요'); } catch (e) {}
+  }
+  function showOffline(reason) {
+    if (reason) offlineText.textContent = reason + ' 아래 메일로 같은 내용을 보내 주시면 확인해서 도와드릴게요.';
+    else offlineText.textContent = '지금은 요청을 앱에서 바로 보낼 수 없어요. 아래 메일로 같은 내용을 보내 주시면 확인해서 도와드릴게요.';
+    showView('offline');
+  }
+
+  function copyText(text) {
+    var ok = function () { try { showToast('메일 주소를 복사했어요'); } catch (e) {} };
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var copied = false;
+    try { copied = document.execCommand('copy'); } catch (e) { copied = false; }
+    document.body.removeChild(ta);
+    if (copied) { ok(); return; }
+    var mail = document.getElementById('prMailText');
+    if (mail && window.getSelection) {
+      try {
+        var range = document.createRange();
+        range.selectNodeContents(mail);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      } catch (e) {}
+    }
+    try { showToast('주소를 길게 눌러 복사해 주세요'); } catch (e) {}
+  }
+
+  function send() {
+    if (busy) return;
+    if (photoBusy) { errorEl.textContent = '사진을 줄이는 중이에요. 잠시 뒤 다시 눌러 주세요.'; return; }
+    var name = String(nameInput.value || '').trim();
+    var contact = String(contactInput.value || '').trim();
+    var memo = String(memoInput.value || '').trim();
+
+    if (!name) {
+      errorEl.textContent = '동작 이름을 적어 주세요. (예: 에카 파다 라자카포타아사나 2)';
+      try { nameInput.focus(); } catch (e) {}
+      return;
+    }
+    if (name.length > 80) { errorEl.textContent = '동작 이름은 80자까지 적을 수 있어요.'; return; }
+    if (!contact) {
+      errorEl.textContent = '회신받을 연락처를 적어 주세요. (이메일·카톡 ID·전화번호)';
+      try { contactInput.focus(); } catch (e) {}
+      return;
+    }
+    var message = '[동작 요청] ' + name + (memo ? '\n메모: ' + memo : '');
+    if (message.length > 2000) { errorEl.textContent = '요청 내용은 2000자까지 적을 수 있어요.'; return; }
+
+    errorEl.textContent = '';
+    busy = true;
+    sendBtn.disabled = true;
+    sendBtn.textContent = '보내는 중…';
+
+    var payload = { category: 'suggest', license_code: savedCode(), contact: contact, message: message };
+    if (photo && photo.dataUrl) payload.pose_image = photo.dataUrl;
+
+    var timer = null;
+    var controller = null;
+    try { controller = new AbortController(); } catch (e) { controller = null; }
+
+    var request = fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller ? controller.signal : undefined
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; });
+    }).then(function (data) {
+      return { ok: !!(data && data.ok), error: (data && data.error) || '', offline: false };
+    });
+
+    var timeout = new Promise(function (resolve) {
+      timer = setTimeout(function () {
+        if (controller) { try { controller.abort(); } catch (e) {} }
+        resolve({ ok: false, error: '', offline: true });
+      }, 15000);
+    });
+
+    Promise.race([request, timeout])
+      .catch(function () { return { ok: false, error: '', offline: true }; })
+      .then(function (result) {
+        if (timer) clearTimeout(timer);
+        busy = false;
+        sendBtn.disabled = false;
+        sendBtn.textContent = '동작 요청 보내기';
+        if (result.ok) { rememberContact(contact); showSent(); return; }
+        if (result.offline) { showOffline(''); return; }
+        if (result.error && /너무 많이|잠시 뒤|연결/.test(result.error)) { showOffline(result.error); return; }
+        errorEl.textContent = result.error || '보내지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+      });
+  }
+
+  document.getElementById('poseRequestBtn').addEventListener('click', open);
+  document.getElementById('prClose').addEventListener('click', close);
+  document.getElementById('prSentClose').addEventListener('click', close);
+  document.getElementById('prRetry').addEventListener('click', function () {
+    showView('form');
+    sendBtn.disabled = false;
+    sendBtn.textContent = '동작 요청 보내기';
+  });
+  document.getElementById('prCopyMail').addEventListener('click', function () { copyText(EMAIL); });
+  document.getElementById('prFootCopy').addEventListener('click', function () { copyText(EMAIL); });
+  sendBtn.addEventListener('click', send);
+  [nameInput, contactInput, memoInput].forEach(function (el) {
+    el.addEventListener('input', function () { if (errorEl.textContent) errorEl.textContent = ''; });
+  });
+  backdrop.addEventListener('click', function (e) { if (e.target === backdrop) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && backdrop.classList.contains('open')) close();
+  });
+
+  /* 다른 스크립트에서 쓸 수 있게 */
+  window.yelliPoseRequest = { open: open, close: close };
 })();
 </script>
 <script>
