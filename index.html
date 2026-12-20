@@ -1012,7 +1012,6 @@
   body.ic-drag-active .interactive-frame { scroll-behavior: auto; }
   .ic-head { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(111, 79, 145, 0.16); }
   .ic-title { font-size: 1rem; font-weight: 800; color: #261D30; line-height: 1.25; }
-  .ic-sub { font-size: 0.75rem; color: #6E5D7E; margin-top: 2px; }
   .ic-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3379,13 +3378,11 @@
       </div>
       <div class="meta-inputs">
         <input class="input" id="seqTitle" type="text" placeholder="수업 이름 (예: 모닝 빈야사 베이직)">
-        <input id="seqSub" type="hidden" value="">
       </div>
       <div class="preview-wrap">
         <div class="preview-frame interactive-frame" id="interactiveCard">
           <div class="ic-head">
             <div class="ic-title" id="icTitle">모닝 빈야사 베이직</div>
-            <div class="ic-sub" id="icSub">김해요가크루 · 라트나</div>
           </div>
           <div class="ic-grid" id="icGrid"></div>
           <canvas id="cardCanvas" width="1080" height="1350" style="display:none;"></canvas>
@@ -5531,7 +5528,6 @@ function isPro() { return hasFeature('seq'); }
 function isLockedPose(p) { return !hasFeature('seq') && !FREE_SET.has(p.id); }
 
 const DEFAULT_TITLE = '모닝 빈야사 베이직';
-const DEFAULT_SUB = '웰니스요가협회 · 라트나';
 const DEFAULT_ITEMS = [
   { uid: 'd1', poseId: 'sukhasana', dur: '', cue: '' },
   { uid: 'd2', poseId: 'downward-dog', dur: '', cue: '' },
@@ -5542,11 +5538,9 @@ const DEFAULT_ITEMS = [
 ];
 
 const K_TITLE = 'yelli_seq_title';
-const K_SUB = 'yelli_seq_sub';
 const K_ITEMS = 'yelli_seq_items';
 
 let stateTitle = localStorage.getItem(K_TITLE) ?? DEFAULT_TITLE;
-let stateSub = localStorage.getItem(K_SUB) ?? DEFAULT_SUB;
 let stateItems = [];
 try {
   const raw = localStorage.getItem(K_ITEMS);
@@ -5906,9 +5900,7 @@ function renderList() {
   const grid = document.getElementById('icGrid');
   const countEl = document.getElementById('seqCount');
   const titleEl = document.getElementById('icTitle');
-  const subEl = document.getElementById('icSub');
   if (titleEl) titleEl.textContent = (document.getElementById('seqTitle')?.value || '').trim() || '모닝 빈야사 베이직';
-  if (subEl) subEl.textContent = (document.getElementById('seqSub')?.value || '').trim() || '김해요가크루 · 라트나';
   if (countEl) countEl.textContent = `${stateItems.length}동작 · 끌어서 순서 변경 · 탭해서 편집`;
   if (!grid) return;
   grid.innerHTML = '';
@@ -6323,7 +6315,7 @@ function drawCard() {
 
   ctx.fillStyle = '#766D65';
   ctx.font = '500 28px Pretendard, sans-serif';
-  ctx.fillText(`${stateSub || '웰니스요가협회'}  ·  총 ${stateItems.length}동작`, 72, 204);
+  ctx.fillText(`총 ${stateItems.length}동작`, 72, 204);
 
   ctx.strokeStyle = '#E6DFD5';
   ctx.lineWidth = 2;
@@ -6438,17 +6430,10 @@ function drawCard() {
 }
 
 document.getElementById('seqTitle').value = stateTitle;
-document.getElementById('seqSub').value = stateSub;
 
 document.getElementById('seqTitle').addEventListener('input', e => {
   stateTitle = e.target.value;
   localStorage.setItem(K_TITLE, stateTitle);
-  drawCard();
-});
-
-document.getElementById('seqSub').addEventListener('input', e => {
-  stateSub = e.target.value;
-  localStorage.setItem(K_SUB, stateSub);
   drawCard();
 });
 
@@ -6471,12 +6456,9 @@ searchClear.addEventListener('click', () => {
 
 document.getElementById('resetBtn').addEventListener('click', () => {
   stateTitle = DEFAULT_TITLE;
-  stateSub = DEFAULT_SUB;
   stateItems = structuredClone(DEFAULT_ITEMS);
   document.getElementById('seqTitle').value = stateTitle;
-  document.getElementById('seqSub').value = stateSub;
   localStorage.setItem(K_TITLE, stateTitle);
-  localStorage.setItem(K_SUB, stateSub);
   saveItems();
   renderList();
   drawCard();
@@ -6585,7 +6567,6 @@ document.getElementById('pmDelBtn').addEventListener('click', () => {
   }
 });
 document.getElementById('seqTitle')?.addEventListener('input', () => { renderList(); if (typeof syncActiveSeq === 'function') syncActiveSeq(); });
-document.getElementById('seqSub')?.addEventListener('input', () => { renderList(); if (typeof syncActiveSeq === 'function') syncActiveSeq(); });
 
 const K_SAVED = 'yelli_seq_saved_v1';
 const K_ACTIVE = 'yelli_seq_active_v1';
@@ -6611,7 +6592,6 @@ function initSavedSeqs() {
     savedSeqs = [{
       id: firstId,
       title: stateTitle || DEFAULT_TITLE,
-      sub: stateSub || DEFAULT_SUB,
       items: JSON.parse(JSON.stringify(stateItems))
     }];
     activeSeqId = firstId;
@@ -6641,13 +6621,17 @@ function initSavedSeqs() {
   const cur = savedSeqs.find(s => s.id === activeSeqId);
   if (cur) {
     stateTitle = cur.title;
-    stateSub = cur.sub;
     stateItems = JSON.parse(JSON.stringify(cur.items || []));
     const tEl = document.getElementById('seqTitle');
-    const sEl = document.getElementById('seqSub');
     if (tEl) tEl.value = stateTitle;
-    if (sEl) sEl.value = stateSub;
   }
+  // v77: 카드 제목 아래 부제(협회·강사명) 표기를 없앴다 — 저장된 옛 부제 값·키도 정리한다
+  try {
+    let cleaned = false;
+    savedSeqs.forEach(sq => { if ('sub' in sq) { delete sq.sub; cleaned = true; } });
+    if (cleaned) persistSavedSeqs();
+    localStorage.removeItem('yelli_seq_sub');
+  } catch (e) {}
 }
 
 function persistSavedSeqs() {
@@ -6659,7 +6643,6 @@ function syncActiveSeq() {
   const cur = savedSeqs.find(s => s.id === activeSeqId);
   if (!cur) return;
   cur.title = (document.getElementById('seqTitle')?.value ?? stateTitle).trim() || '제목 없는 시퀀스';
-  cur.sub = (document.getElementById('seqSub')?.value ?? stateSub).trim();
   cur.items = JSON.parse(JSON.stringify(stateItems));
   persistSavedSeqs();
   renderSeqBar();
@@ -6671,16 +6654,12 @@ function switchSeq(id) {
   if (!target) return;
   activeSeqId = target.id;
   stateTitle = target.title;
-  stateSub = target.sub;
   stateItems = JSON.parse(JSON.stringify(target.items || []));
   localStorage.setItem(K_TITLE, stateTitle);
-  localStorage.setItem(K_SUB, stateSub);
   localStorage.setItem(K_ITEMS, JSON.stringify(stateItems));
   localStorage.setItem(K_ACTIVE, activeSeqId);
   const tEl = document.getElementById('seqTitle');
-  const sEl = document.getElementById('seqSub');
   if (tEl) tEl.value = stateTitle;
-  if (sEl) sEl.value = stateSub;
   renderList();
   drawCard();
   renderSeqBar();
@@ -6697,7 +6676,6 @@ function createNewSeq(copyFrom = null) {
   const newSeq = {
     id: newId,
     title: copyFrom ? `${copyFrom.title} (복사)` : `새 시퀀스 ${n}`,
-    sub: copyFrom ? copyFrom.sub : (stateSub || DEFAULT_SUB),
     items: copyFrom ? JSON.parse(JSON.stringify(copyFrom.items || [])) : []
   };
   savedSeqs.push(newSeq);
@@ -6755,7 +6733,7 @@ function renderSavedList() {
       <div class="saved-card-top">
         <div>
           <div class="saved-title">${i + 1}. ${escapeHtml(s.title || '제목 없음')}</div>
-          <div class="saved-sub">${escapeHtml(s.sub || '')} · ${items.length}동작</div>
+          <div class="saved-sub">${items.length}동작</div>
         </div>
         <span class="saved-badge">${isAct ? '편집 중' : `${i + 1}번`}</span>
       </div>
