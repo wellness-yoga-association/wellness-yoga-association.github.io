@@ -2371,10 +2371,16 @@
   .job-filters select { width: 100%; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 0.78rem; padding: 8px 6px; border-radius: 10px; min-width: 0; }
   /* 공고 종류(전체·공공기관·스튜디오) 한 줄 칩 */
   .job-scope { display: flex; gap: 6px; margin-top: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  /* v69: 체험·특강 종류(무료체험·지도자과정)와 키워드(온라인…) 칩을 한 흐름에 모아 줄 수를 줄인다 — 지도자과정 바로 옆에 온라인부터 이어짐 */
-  .pg-filter-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 9px; padding: 1px 0 2px; }
-  #pgCat, #pgKw { display: contents; }
-  .pg-filter-flow .job-scope-chip { padding: 4px 8px; font-size: 0.72rem; line-height: 1.15; }
+  /* v82: 체험·특강 필터를 두 층으로 분리 — 윗줄은 종류(전체·무료체험·원데이·지도자과정), 아랫줄은 주제 키워드 */
+  .pg-filter-flow { display: flex; flex-direction: column; align-items: stretch; gap: 0; margin-top: 9px; padding: 1px 0 2px; min-width: 0; }
+  #pgCat, #pgKw { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; min-width: 0; margin-top: 0; overflow: visible; }
+  .pg-filter-flow .job-scope-chip { padding: 5px 10px; font-size: 0.74rem; line-height: 1.15; }
+  /* 종류 칩: 연한 세이지 틴트 바탕 + 세이지 글씨, 선택하면 진한 세이지로 채운다 */
+  #pgCat .job-scope-chip { background: var(--sage-soft); border-color: color-mix(in srgb, var(--sage) 28%, transparent); color: var(--sage); }
+  #pgCat .job-scope-chip.active { background: var(--sage); border-color: var(--sage); color: var(--bg); box-shadow: 0 1px 3px color-mix(in srgb, var(--sage) 38%, transparent); }
+  /* 아랫줄 주제 키워드: 얇은 구분선과 여백으로 종류 줄과 층을 나눈다 */
+  #pgKw { margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--border); }
+  #pgKw .job-scope-chip { background: var(--surface); color: var(--ink-muted); }
   #pgKw .job-scope-chip.active { background: var(--pay); border-color: var(--pay); color: #1F1305; }
   .job-scope::-webkit-scrollbar { display: none; }
   .job-scope-chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--border); background: var(--surface); color: var(--ink-muted); font-family: inherit; font-size: 0.79rem; font-weight: 800; padding: 6px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; line-height: 1.2; }
@@ -4009,6 +4015,7 @@
       <div class="job-scope" id="pgCat" role="group" aria-label="특강 종류">
         <button type="button" class="job-scope-chip active" data-cat="" aria-pressed="true">전체</button>
         <button type="button" class="job-scope-chip" data-cat="무료체험" aria-pressed="false">무료체험</button>
+        <button type="button" class="job-scope-chip" data-cat="원데이" aria-pressed="false">원데이</button>
         <button type="button" class="job-scope-chip" data-cat="지도자과정 설명회" aria-pressed="false">지도자과정</button>
       </div>
       <div class="job-scope" id="pgKw" role="group" aria-label="종목·키워드별로 보기">
@@ -9836,6 +9843,16 @@ setTimeout(recheckLicense, 600);
   var PG_ONLINE_RE = /온라인|zoom|비대면|유튜브|youtube|줌(?!바)|(?:^|[^가-힣])라이브(?!러리)/i;
   /* '웰니스' 키워드 — 한글 웰니스와 영문 wellness 를 함께 찾는다 (제목·카테고리·태그·설명·주최 등) */
   var PG_WELLNESS_RE = /웰니스|wellness/i;
+  /* v82: '원데이' 종류 — 카테고리가 원데이클래스이거나, 제목·태그에 원데이·1day·one day 가 들어간 특강 */
+  var PG_ONEDAY_RE = /원데이|1\s*-?\s*day|one[\s-]?day/i;
+  function pgCatMatch(p, cat) {
+    if (!cat) return true;
+    if (cat === '원데이') {
+      if (p.category === '원데이클래스') return true;
+      return PG_ONEDAY_RE.test([p.title || ''].concat(p.tags || []).join(' '));
+    }
+    return p.category === cat;
+  }
 
   function pgRows() {
     var q = String(pgState.q || '').trim().toLowerCase();
@@ -9844,7 +9861,7 @@ setTimeout(recheckLicense, 600);
       if (!p || !p.title) return false;
       if (pgState.savedOnly && !pgIsSaved(p)) return false;
       if (pgIsPast(p)) return false;
-      if (pgState.cat && p.category !== pgState.cat) return false;
+      if (pgState.cat && !pgCatMatch(p, pgState.cat)) return false;
       if (pgState.sido) {
         if (pgSidoCode(p) !== pgState.sido) return false;
         if (pgState.sigungu && pgSigunguOf(pgState.sido, p) !== pgState.sigungu) return false;
@@ -9938,7 +9955,7 @@ setTimeout(recheckLicense, 600);
     var sido = {}, unit = {};
     pgAll().forEach(function (p) {
       if (!p || !p.title || pgIsPast(p)) return;
-      if (pgState.cat && p.category !== pgState.cat) return;
+      if (pgState.cat && !pgCatMatch(p, pgState.cat)) return;
       var s = pgSidoCode(p);
       if (!s) return;
       sido[s] = (sido[s] || 0) + 1;
