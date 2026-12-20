@@ -1441,6 +1441,25 @@
   }
   .license-action:active { transform: scale(0.97); }
   .license-action.primary { background: var(--lavender); border-color: var(--lavender); color: var(--btn-primary-text); }
+  .license-badge { cursor: pointer; }
+  /* 홈 상단 내 이용권 코드 줄 (v85) */
+  .home-pass {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 4px 7px;
+    margin: -5px 0 10px; padding: 7px 10px;
+    border: 1px solid var(--border); border-radius: 12px; background: var(--surface); min-width: 0;
+  }
+  .home-pass[hidden] { display: none !important; }
+  .home-pass-k { font-size: 0.66rem; font-weight: 800; color: var(--ink-muted); white-space: nowrap; }
+  .home-pass-code {
+    font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.74rem; font-weight: 800;
+    letter-spacing: -0.02em; color: var(--ink); overflow-wrap: anywhere; cursor: pointer; min-width: 0;
+  }
+  .home-pass-copy {
+    flex-shrink: 0; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--ink);
+    font: inherit; font-size: 0.66rem; font-weight: 800; padding: 4px 8px; cursor: pointer;
+  }
+  .home-pass-copy:active { transform: scale(0.96); }
+  .home-pass-left { margin-left: auto; font-size: 0.66rem; font-weight: 800; color: var(--sage); white-space: nowrap; }
   .license-action.license-request {
     margin-left: auto;
     border-color: var(--lavender);
@@ -1582,6 +1601,35 @@
   .up-col li::before { content: '·'; position: absolute; left: 1px; top: -1px; font-weight: 800; }
   .up-col.pro li { color: var(--ink); }
   .up-code { border-top: 1px solid var(--border); padding-top: 12px; }
+  /* ---- 이용권 창 맨 위: 내 이용권 정보 (v85) ---- */
+  .up-mine {
+    border: 1px solid var(--sage); border-radius: 14px; background: var(--sage-soft);
+    padding: 11px 12px 10px; margin: 0 0 14px;
+  }
+  .up-mine.hidden { display: none !important; }
+  .up-mine-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin-bottom: 7px; }
+  .up-mine-k { font-size: 0.74rem; font-weight: 800; color: var(--sage); }
+  .up-mine-plan { font-size: 0.68rem; font-weight: 800; color: var(--ink); }
+  .up-mine-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .up-mine-code {
+    flex: 1 1 auto; min-width: 0; font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.84rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink);
+    overflow-wrap: anywhere; cursor: pointer;
+  }
+  .up-mine-copy {
+    flex-shrink: 0; border: 1px solid var(--sage); border-radius: 9px; background: var(--surface); color: var(--sage);
+    font: inherit; font-size: 0.72rem; font-weight: 800; padding: 6px 10px; cursor: pointer;
+  }
+  .up-mine-copy:active { transform: scale(0.97); }
+  .up-mine-info { margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+  .up-mine-item { display: flex; align-items: baseline; gap: 8px; margin: 0; }
+  .up-mine-item dt { flex: 0 0 auto; min-width: 3.4em; font-size: 0.68rem; font-weight: 700; color: var(--ink-muted); }
+  .up-mine-item dd { margin: 0; font-size: 0.74rem; font-weight: 800; color: var(--ink); overflow-wrap: anywhere; }
+  .up-mine-switch {
+    display: inline-block; margin-top: 9px; padding: 5px 9px; border: 1px dashed var(--sage); border-radius: 9px;
+    background: transparent; color: var(--sage); font: inherit; font-size: 0.68rem; font-weight: 800; cursor: pointer;
+  }
+  .up-mine-switch:active { transform: scale(0.97); }
   .up-code label { display: block; margin-bottom: 6px; font-size: 0.72rem; font-weight: 800; color: var(--ink-muted); }
   .up-code-row { display: flex; gap: 6px; }
   .up-code-row input {
@@ -3069,11 +3117,11 @@
   .rv-block { margin-bottom: 12px; }
   .rv-label { display: block; margin-bottom: 6px; font-size: 0.72rem; font-weight: 800; color: var(--ink-muted); }
   .rv-opt { font-weight: 700; color: var(--ink-muted); opacity: 0.8; }
-  .rv-modal input[type="text"], .rv-modal textarea {
+  .rv-modal input[type="text"], .rv-modal input[type="email"], .rv-modal textarea {
     width: 100%; box-sizing: border-box; font: inherit; font-size: 0.84rem; color: var(--ink);
     background: var(--bg); border: 1px solid var(--border); border-radius: 11px; padding: 11px 12px; outline: none;
   }
-  .rv-modal input[type="text"]:focus, .rv-modal textarea:focus { border-color: var(--rv-gold); }
+  .rv-modal input[type="text"]:focus, .rv-modal input[type="email"]:focus, .rv-modal textarea:focus { border-color: var(--rv-gold); }
   .rv-modal textarea { min-height: 88px; resize: vertical; line-height: 1.55; }
   .rv-hint { margin: 5px 0 0; font-size: 0.68rem; font-weight: 600; color: var(--ink-muted); line-height: 1.45; }
   .rv-stars { display: flex; align-items: center; gap: 4px; }
@@ -3294,11 +3342,17 @@
   </div>
 
   <div class="license-bar">
-    <div class="license-badge" id="homeLicenseBadge">
+    <div class="license-badge" id="homeLicenseBadge" role="button" tabindex="0" aria-label="내 이용권 정보 보기">
       <span class="license-dot" aria-hidden="true"></span>
       <span class="license-text" id="homeLicenseText">무료 체험 중</span>
     </div>
     <button class="license-action primary" id="homeLicenseBtn" type="button">이용권 입력</button>
+  </div>
+  <div class="home-pass" id="homePassBar" hidden>
+    <span class="home-pass-k">내 이용권 코드</span>
+    <code class="home-pass-code" id="homePassCode" role="text" title="탭하면 복사">—</code>
+    <button class="home-pass-copy" id="homePassCopy" type="button">복사</button>
+    <span class="home-pass-left" id="homePassLeft"></span>
   </div>
 
   <div class="home-date">
@@ -3469,7 +3523,7 @@
 
   <div class="license-bar" id="seqLicenseBar">
     <div class="license-left">
-      <div class="license-badge" id="licenseBadge">
+      <div class="license-badge" id="licenseBadge" role="button" tabindex="0" aria-label="내 이용권 정보 보기">
         <span class="license-dot" aria-hidden="true"></span>
         <span class="license-text" id="licenseText">무료 체험 중 (25종 열림)</span>
         <span class="license-exp" id="licenseExp"></span>
@@ -4185,6 +4239,23 @@
     <h2 class="up-title" id="upTitle">전체 아사나 열기</h2>
     <p class="up-sub" id="upSub">코드 하나로 전체 아사나 라이브러리와 시퀀스 무제한이 열려요.</p>
 
+    <div class="up-mine hidden" id="upMineBox" hidden>
+      <div class="up-mine-head">
+        <span class="up-mine-k">🔑 내 이용권 정보</span>
+        <span class="up-mine-plan" id="upMinePlan"></span>
+      </div>
+      <div class="up-mine-row">
+        <span class="up-mine-code" id="upMineCode" role="text" title="탭하면 복사"></span>
+        <button type="button" class="up-mine-copy" id="upMineCopy">복사</button>
+      </div>
+      <dl class="up-mine-info">
+        <div class="up-mine-item"><dt>남은 기간</dt><dd id="upMineLeft">—</dd></div>
+        <div class="up-mine-item"><dt>시작일</dt><dd id="upMineStart">—</dd></div>
+        <div class="up-mine-item"><dt>만료일</dt><dd id="upMineEnd">—</dd></div>
+      </dl>
+      <button type="button" class="up-mine-switch" id="upMineSwitch">체험 화면 보기</button>
+    </div>
+
     <div class="up-price" id="upPriceTable">
       <div class="up-price-head">
         <span class="up-crown">🏷️ 오픈 특가</span>
@@ -4505,9 +4576,9 @@
         <p class="rv-hint">남겨 주시면 확인이 빨라요. 홈에는 표시되지 않아요.</p>
       </div>
       <div class="rv-block">
-        <label class="rv-label" for="rvContact">연락처 <span class="rv-opt">선택</span></label>
-        <input id="rvContact" type="text" autocomplete="off" spellcheck="false" placeholder="이메일 또는 카톡 ID · 전화번호">
-        <p class="rv-hint">관리자가 확인할 일이 있을 때만 사용해요. 홈에는 표시되지 않아요.</p>
+        <label class="rv-label" for="rvEmail">이메일 주소 <span class="rv-opt">선택 · 2주 이용권 발송용</span></label>
+        <input id="rvEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="예: yelli@naver.com">
+        <p class="rv-hint">후기가 승인되면 입력하신 이메일로 2주 무료 이용권을 보내드려요. 홈에는 표시되지 않아요.</p>
       </div>
       <p class="rv-error" id="rvError"></p>
       <button class="rv-send" id="rvSendBtn" type="button">후기 보내기</button>
@@ -5766,6 +5837,8 @@ const K_PREVIEW_FREE = 'yelli_preview_free_v1';
 const K_LICENSE_CODE = 'yelli_license_code_v1';
 const K_LICENSE_EXPIRES = 'yelli_license_expires_v1';
 const K_LICENSE_PLAN = 'yelli_license_plan_v1';
+const K_LICENSE_START = 'yelli_license_start_v1';
+const K_LICENSE_VALID_DAYS = 'yelli_license_valid_days_v1';
 const K_DEVICE_ID = 'yelli_device_id_v1';
 /* 이용권 확인 서버 (비공개 API · Supabase + Vercel) */
 const LICENSE_API = 'https://yelli-license-api.vercel.app';
@@ -5792,6 +5865,9 @@ let licenseCode = localStorage.getItem(K_LICENSE_CODE) || '';
 /* 기간권 만료일(ISO). 평생권·기간 미설정이면 빈 값 */
 let licenseExpires = localStorage.getItem(K_LICENSE_EXPIRES) || '';
 let licensePlan = normalizePlan(localStorage.getItem(K_LICENSE_PLAN) || 'all');
+/* 내 이용권 정보(v85): 시작일(YYYY-MM-DD, KST)과 이용 기간(일) */
+let licenseStarted = localStorage.getItem(K_LICENSE_START) || '';
+let licenseValidDays = localStorage.getItem(K_LICENSE_VALID_DAYS) || '';
 
 /* 만료일 표시(~YYYY.MM.DD) — 만료 기준이 KST 자정이라 어느 기기에서 보든 한국 시간 날짜로 표시한다 */
 function fmtExpiry(iso) {
@@ -5801,6 +5877,46 @@ function fmtExpiry(iso) {
   const d = new Date(t + 9 * 60 * 60 * 1000);
   const p = n => (n < 10 ? '0' + n : '' + n);
   return d.getUTCFullYear() + '.' + p(d.getUTCMonth() + 1) + '.' + p(d.getUTCDate());
+}
+
+/* KST 기준 YYYY-MM-DD — 'YYYY-MM-DD' 문자열이나 ISO 시각을 받는다 */
+function kstDateStr(value) {
+  if (!value) return '';
+  if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value.trim())) return value.trim();
+  const t = value instanceof Date ? value.getTime() : (typeof value === 'number' ? value : new Date(value).getTime());
+  if (isNaN(t)) return '';
+  const d = new Date(t + 9 * 60 * 60 * 1000);
+  const p = n => (n < 10 ? '0' + n : '' + n);
+  return d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate());
+}
+function todayKstStr() { return kstDateStr(Date.now()); }
+function kstDayNum(ms) {
+  const d = new Date(ms + 9 * 60 * 60 * 1000);
+  return Math.floor(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) / 86400000);
+}
+/* 남은 일수: 만료일(KST 자정)과 오늘(KST)의 날짜 차이 */
+function daysLeftText(expiresAt) {
+  if (!expiresAt) return '무제한';
+  const t = new Date(expiresAt).getTime();
+  if (isNaN(t)) return '';
+  const left = kstDayNum(t) - kstDayNum(Date.now());
+  if (left < 0) return '기간 만료';
+  if (left === 0) return 'D-DAY · 오늘까지';
+  return 'D-' + left + ' · ' + left + '일 남음';
+}
+function expiryText(expiresAt) {
+  const d = kstDateStr(expiresAt);
+  return d ? d + ' 23:59까지 (KST)' : '무제한 (평생 이용권)';
+}
+/* 저장된 시작일이 없으면 만료일과 이용 기간(일)으로 역산한다 (서버 activatedAt 과 같은 기준) */
+function derivedStartDate() {
+  if (!licenseExpires) return '';
+  const days = Number(licenseValidDays);
+  const t = new Date(licenseExpires).getTime();
+  if (!Number.isFinite(days) || days < 1 || isNaN(t)) return '';
+  const kst = new Date(t + 9 * 60 * 60 * 1000);
+  const start = new Date(Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate() - (days - 1)));
+  return start.toISOString().slice(0, 10);
 }
 
 function getDeviceId() {
@@ -5818,17 +5934,31 @@ function isMasterCode(code) {
   return !!c && OFFLINE_ADMIN_CODES.indexOf(c) !== -1;
 }
 
-function savePro(code, expiresAt, plan) {
+function savePro(code, expiresAt, plan, info) {
+  const prevCode = licenseCode;
+  const opt = info && typeof info === 'object' ? info : {};
   licenseState = 'pro';
   if (code) licenseCode = code;
   if (expiresAt !== undefined) licenseExpires = expiresAt || '';
   if (plan !== undefined) licensePlan = isMasterCode(code) ? 'all' : normalizePlan(plan);
+  if (opt.validDays !== undefined) {
+    licenseValidDays = (opt.validDays === null || opt.validDays === undefined || opt.validDays === '') ? '' : String(opt.validDays);
+  } else if (prevCode !== code) {
+    licenseValidDays = '';
+  }
+  /* 시작일: 이 코드를 처음 저장하는 순간 확정하고, 기간 연장·재확인으로는 바꾸지 않는다 */
+  if (code && (prevCode !== code || !licenseStarted)) {
+    licenseStarted = kstDateStr(opt.activatedAt) || todayKstStr();
+  }
   try {
     localStorage.setItem(K_LICENSE, 'pro');
     localStorage.setItem(K_LICENSE_PLAN, licensePlan);
     if (licenseCode) localStorage.setItem(K_LICENSE_CODE, licenseCode);
     if (licenseExpires) localStorage.setItem(K_LICENSE_EXPIRES, licenseExpires);
     else localStorage.removeItem(K_LICENSE_EXPIRES);
+    if (licenseStarted) localStorage.setItem(K_LICENSE_START, licenseStarted);
+    if (licenseValidDays) localStorage.setItem(K_LICENSE_VALID_DAYS, licenseValidDays);
+    else localStorage.removeItem(K_LICENSE_VALID_DAYS);
   } catch (e) {}
 }
 
@@ -5886,9 +6016,14 @@ function recheckLicense() {
   if (licenseState !== 'pro' || !licenseCode) return;
   verifyLicense(licenseCode).then(result => {
     if (result.ok) {
-      const next = (result.data && result.data.expiresAt) || '';
-      const nextPlan = normalizePlan((result.data && result.data.plan) || licensePlan);
-      if (next !== licenseExpires || nextPlan !== licensePlan) { savePro(licenseCode, next, nextPlan); refreshLicenseUI(); }
+      const data = result.data || {};
+      const next = data.expiresAt || '';
+      const nextPlan = normalizePlan(data.plan || licensePlan);
+      const hasMeta = (data.validDays !== undefined) || !!data.activatedAt;
+      if (next !== licenseExpires || nextPlan !== licensePlan || hasMeta || !licenseStarted) {
+        savePro(licenseCode, next, nextPlan, { activatedAt: data.activatedAt, validDays: data.validDays });
+        refreshLicenseUI();
+      }
       return;
     }
     if (result.offline) return;
@@ -7449,6 +7584,47 @@ function renderLicenseBar() {
   });
   const newSeqBtn = document.getElementById('newSeqBtn');
   if (newSeqBtn) newSeqBtn.textContent = hasFeature('seq') ? '+ 새 시퀀스' : '+ 새 시퀀스 🔒';
+  renderMyCode();
+}
+
+/* 내 이용권 정보(v85) — 홈 상단 코드 줄과 이용권 창 맨 위 '내 이용권 정보' 박스.
+   이용권이 활성(pro)이고 코드가 있을 때만 보여준다. */
+function renderMyCode() {
+  const active = licenseState === 'pro' && !!licenseCode;
+  const meta = PLAN_META[normalizePlan(licensePlan)];
+  const exp = fmtExpiry(licenseExpires);
+  const start = active ? (licenseStarted || derivedStartDate()) : '';
+  const left = active ? daysLeftText(licenseExpires) : '';
+  const endText = active ? expiryText(licenseExpires) : '';
+
+  const bar = document.getElementById('homePassBar');
+  if (bar) {
+    bar.hidden = !active;
+    const codeEl = document.getElementById('homePassCode');
+    if (codeEl) codeEl.textContent = active ? licenseCode : '—';
+    const leftEl = document.getElementById('homePassLeft');
+    if (leftEl) leftEl.textContent = active ? left : '';
+  }
+
+  const box = document.getElementById('upMineBox');
+  if (box) {
+    box.classList.toggle('hidden', !active);
+    box.hidden = !active;
+    if (active) {
+      const planEl = document.getElementById('upMinePlan');
+      if (planEl) planEl.textContent = meta.badge;
+      const codeEl2 = document.getElementById('upMineCode');
+      if (codeEl2) codeEl2.textContent = licenseCode;
+      const leftEl2 = document.getElementById('upMineLeft');
+      if (leftEl2) leftEl2.textContent = left || '—';
+      const startEl = document.getElementById('upMineStart');
+      if (startEl) startEl.textContent = start || '확인 불가 (등록 기록 없음)';
+      const endEl = document.getElementById('upMineEnd');
+      if (endEl) endEl.textContent = endText || '—';
+      const sw = document.getElementById('upMineSwitch');
+      if (sw) sw.textContent = previewFree ? '내 이용권 화면으로 돌아가기' : '체험 화면 보기';
+    }
+  }
 }
 
 /* 체험 화면 보기 ↔ 내 이용권으로 보기 */
@@ -7501,6 +7677,9 @@ function openUpgrade(reason = 'cta', pose = null) {
   } else if (reason === 'aroma') {
     titleEl.textContent = '아로마·명상 전체 열기';
     subEl.textContent = '아로마 블렌딩북 전체와 명상 멘트 전체는 올인원 패키지에 함께 들어 있어요.';
+  } else if (reason === 'mine' && licenseState === 'pro') {
+    titleEl.textContent = '내 이용권';
+    subEl.textContent = '등록된 이용권 코드와 시작일·만료일·남은 기간을 확인할 수 있어요.';
   } else {
     titleEl.textContent = '전체 아사나 열기';
     subEl.textContent = `코드 하나로 전체 아사나 라이브러리와 시퀀스 무제한이 열려요.`;
@@ -7509,6 +7688,7 @@ function openUpgrade(reason = 'cta', pose = null) {
   upError.textContent = '';
   upCodeInput.value = '';
   if (window.yelliInquiry) window.yelliInquiry.resetAsk('');
+  renderMyCode();
   upBackdrop.classList.add('open');
   upBackdrop.setAttribute('aria-hidden', 'false');
   setTimeout(() => { try { upCodeInput.focus({ preventScroll: true }); } catch (e) {} }, 80);
@@ -7557,7 +7737,7 @@ function tryUnlock() {
 
   const open = (offline, data) => {
     const plan = isMasterCode(code) ? 'all' : normalizePlan(data ? data.plan : licensePlan);
-    savePro(code, data ? ((data.expiresAt) || '') : undefined, plan);
+    savePro(code, data ? ((data.expiresAt) || '') : undefined, plan, data ? { activatedAt: data.activatedAt, validDays: data.validDays } : undefined);
     previewFree = false;
     try { localStorage.setItem(K_PREVIEW_FREE, '0'); } catch (e) {}
     finish();
@@ -7603,8 +7783,57 @@ document.addEventListener('keydown', e => {
   closeUpgrade();
 });
 
+/* 이용권 코드 복사 — Pickle 미니앱 화면에서는 navigator.clipboard 가 막혀 있어 textarea + execCommand 로 복사한다 */
+function copyLicenseCode(text) {
+  if (!text) return;
+  let ok = false;
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    ok = !!(document.execCommand && document.execCommand('copy'));
+    document.body.removeChild(ta);
+  } catch (e) { ok = false; }
+  showToast(ok ? '이용권 코드를 복사했어요 · ' + text : '복사가 안 됐어요. 코드를 길게 눌러 복사해 주세요');
+}
+
+/* 이용권 배지 클릭 → 이용권 창(내 이용권 정보). 무료 체험·이용 중 모두 연다 */
+function bindBadgeOpen(el) {
+  if (!el) return;
+  el.addEventListener('click', () => openUpgrade('mine'));
+  el.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openUpgrade('mine'); }
+  });
+}
+bindBadgeOpen(document.getElementById('homeLicenseBadge'));
+bindBadgeOpen(document.getElementById('licenseBadge'));
+
+/* 시퀀스 탭 이용권 버튼은 기존처럼 체험 화면 ↔ 내 이용권 화면 토글 */
 document.getElementById('licenseActionBtn').addEventListener('click', toggleLicenseView);
-document.getElementById('homeLicenseBtn').addEventListener('click', toggleLicenseView);
+/* 홈 이용권 버튼: 무료 체험이면 이용권 입력 창, 이용 중(pro)이면 내 이용권 정보 창을 연다 */
+document.getElementById('homeLicenseBtn').addEventListener('click', () => {
+  if (licenseState === 'pro') { openUpgrade('mine'); return; }
+  toggleLicenseView();
+});
+
+/* 이용권 창 안: 코드 복사 · 체험 화면 토글 */
+const upMineCopyBtn = document.getElementById('upMineCopy');
+if (upMineCopyBtn) upMineCopyBtn.addEventListener('click', () => { if (licenseState === 'pro' && licenseCode) copyLicenseCode(licenseCode); });
+const upMineCodeEl = document.getElementById('upMineCode');
+if (upMineCodeEl) upMineCodeEl.addEventListener('click', () => { if (licenseState === 'pro' && licenseCode) copyLicenseCode(licenseCode); });
+const upMineSwitchBtn = document.getElementById('upMineSwitch');
+if (upMineSwitchBtn) upMineSwitchBtn.addEventListener('click', () => { toggleLicenseView(); closeUpgrade(); });
+const homePassCopyBtn = document.getElementById('homePassCopy');
+if (homePassCopyBtn) homePassCopyBtn.addEventListener('click', () => { if (licenseState === 'pro' && licenseCode) copyLicenseCode(licenseCode); });
+const homePassCodeEl = document.getElementById('homePassCode');
+if (homePassCodeEl) homePassCodeEl.addEventListener('click', () => { if (licenseState === 'pro' && licenseCode) copyLicenseCode(licenseCode); });
 
 renderLicenseBar();
 renderPalette();
@@ -11145,9 +11374,10 @@ setTimeout(recheckLicense, 600);
 </script>
 <script>
 /* =========================================================
-   ⭐ 강사 사용 후기 (v67) — 홈 하단 목록 · 후기 남기기 모달
+   ⭐ 강사 사용 후기 (v67 · 이메일 추가 v85) — 홈 하단 목록 · 후기 남기기 모달
    목록: GET  https://yelli-license-api.vercel.app/api/reviews  (승인된 후기만)
-   접수: POST https://yelli-license-api.vercel.app/api/reviews  { nickname, rating, content, license_code, contact }
+   접수: POST https://yelli-license-api.vercel.app/api/reviews  { nickname, rating, content, license_code, email }
+   (email = 선택 · 2주 이용권 발송용. 공개 목록에는 내려가지 않는다)
    (Pickle 미니앱은 바깥 통신이 막혀 있어 보내지 못하면
     wellness_ratna@naver.com 메일 안내로 넘어간다)
    ========================================================= */
@@ -11159,8 +11389,9 @@ setTimeout(recheckLicense, 600);
   var EMAIL = 'wellness_ratna@naver.com';
   var CACHE_KEY = 'yelli_reviews_cache_v1';
   var HOME_LIMIT = 6;
-  var MAX_NICK = 24, MAX_CONTENT = 300, MAX_CONTACT = 100;
+  var MAX_NICK = 24, MAX_CONTENT = 300, MAX_EMAIL = 100;
   var CODE_RE = /^[A-Z0-9-]{2,40}$/;
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   var listBox = document.getElementById('homeReviewList');
   var writeBtn = document.getElementById('homeReviewWriteBtn');
@@ -11174,7 +11405,7 @@ setTimeout(recheckLicense, 600);
   var starsBox = document.getElementById('rvStars');
   var contentInput = document.getElementById('rvContent');
   var codeInput = document.getElementById('rvCode');
-  var contactInput = document.getElementById('rvContact');
+  var emailInput = document.getElementById('rvEmail');
   var errorEl = document.getElementById('rvError');
   var sendBtn = document.getElementById('rvSendBtn');
 
@@ -11293,6 +11524,9 @@ setTimeout(recheckLicense, 600);
       if (ib && ib.classList.contains('open')) window.yelliInquiry.close();
     }
     if (!codeInput.value) codeInput.value = savedCode();
+    /* 기기에 저장된 이용권 코드가 있으면 항상 그 코드로 채워 준다(수정 가능) */
+    var saved = savedCode();
+    if (saved) codeInput.value = saved;
     errorEl.textContent = '';
     setRating(rating || 5);
     sendBtn.disabled = false;
@@ -11339,7 +11573,7 @@ setTimeout(recheckLicense, 600);
     var nickname = String(nickInput.value || '').trim();
     var content = String(contentInput.value || '').trim();
     var code = String(codeInput.value || '').trim().toUpperCase().replace(/\s+/g, '');
-    var contact = String(contactInput.value || '').trim();
+    var email = String(emailInput.value || '').trim();
 
     if (!nickname) {
       errorEl.textContent = '닉네임을 적어 주세요. (예: 김해 5년차 요가강사)';
@@ -11365,8 +11599,14 @@ setTimeout(recheckLicense, 600);
       try { codeInput.focus(); } catch (e) {}
       return;
     }
-    if (contact.length > MAX_CONTACT) {
-      errorEl.textContent = '연락처는 ' + MAX_CONTACT + '자까지 적을 수 있어요.';
+    if (email.length > MAX_EMAIL) {
+      errorEl.textContent = '이메일 주소는 ' + MAX_EMAIL + '자까지 적을 수 있어요.';
+      try { emailInput.focus(); } catch (e) {}
+      return;
+    }
+    if (email && !EMAIL_RE.test(email)) {
+      errorEl.textContent = '이메일 주소 형식이 올바르지 않아요. 예: yelli@naver.com';
+      try { emailInput.focus(); } catch (e) {}
       return;
     }
 
@@ -11381,7 +11621,7 @@ setTimeout(recheckLicense, 600);
     var request = fetch(API, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ nickname: nickname, rating: rating, content: content, license_code: code, contact: contact }),
+      body: JSON.stringify({ nickname: nickname, rating: rating, content: content, license_code: code, email: email }),
       signal: controller ? controller.signal : undefined
     }).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (data) {
@@ -11404,7 +11644,7 @@ setTimeout(recheckLicense, 600);
         sendBtn.textContent = '후기 보내기';
         if (result.ok) {
           contentInput.value = '';
-          contactInput.value = '';
+          emailInput.value = '';
           showView('sent');
           showToast('후기를 접수했어요 — 관리자 확인 후 홈에 올라가요');
           return;
@@ -11443,7 +11683,7 @@ setTimeout(recheckLicense, 600);
   });
   nickInput.addEventListener('input', function () { if (errorEl.textContent) errorEl.textContent = ''; });
   contentInput.addEventListener('input', function () { if (errorEl.textContent) errorEl.textContent = ''; });
-  contactInput.addEventListener('input', function () { if (errorEl.textContent) errorEl.textContent = ''; });
+  emailInput.addEventListener('input', function () { if (errorEl.textContent) errorEl.textContent = ''; });
   codeInput.addEventListener('input', function () {
     var upper = codeInput.value.toUpperCase();
     if (upper !== codeInput.value) {
@@ -11563,6 +11803,8 @@ setTimeout(recheckLicense, 600);
     'yelli_license_code_v1',
     'yelli_license_expires_v1',
     'yelli_license_plan_v1',
+    'yelli_license_start_v1',
+    'yelli_license_valid_days_v1',
     'yelli_device_id_v1'
   ];
 
