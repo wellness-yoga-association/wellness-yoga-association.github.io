@@ -2268,6 +2268,43 @@
   .nb-day-date { font-size: 0.95rem; font-weight: 800; letter-spacing: -0.01em; }
   .nb-day-sub { font-size: 0.68rem; color: var(--ink-muted); margin-top: 1px; }
   .nb-day-badge { font-size: 0.64rem; font-weight: 800; color: var(--sage); background: var(--sage-soft); padding: 3px 8px; border-radius: 999px; flex: 0 0 auto; }
+  /* v87: 하루 여러 수업 카드 · 저장 상태 배지 · 💾 저장 버튼 */
+  .nb-day-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: 0 0 auto; }
+  .nb-save-state { font-size: 0.62rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+  .nb-save-state.saved { color: var(--ink-muted); background: var(--surface-soft); }
+  .nb-save-state.saving { color: var(--lavender-deep); background: var(--lavender-soft); }
+  .nb-save-state.done { color: var(--sage); background: var(--sage-soft); }
+  .nb-classes-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .nb-classes-title { font-size: 0.66rem; font-weight: 800; color: var(--ink-muted); }
+  .nb-classes-title b { color: var(--sage); font-family: 'JetBrains Mono', monospace; }
+  .nb-add-class { border: 1px dashed var(--sage); background: var(--bg); color: var(--sage); font-family: inherit; font-size: 0.68rem; font-weight: 800; padding: 6px 11px; border-radius: 999px; cursor: pointer; min-height: 36px; flex: 0 0 auto; }
+  .nb-add-class:active { transform: scale(0.96); }
+  .nb-classes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .nb-class { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; min-width: 0; min-height: 44px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); font-family: inherit; font-size: 0.74rem; font-weight: 700; padding: 7px 11px; border-radius: 12px; cursor: pointer; text-align: left; }
+  .nb-class:active { transform: scale(0.97); }
+  .nb-class.on { border-color: var(--sage); background: var(--sage); color: var(--bg); }
+  .nb-class-num { font-family: 'JetBrains Mono', monospace; font-weight: 800; flex: 0 0 auto; }
+  .nb-class-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .nb-class-tag { font-style: normal; font-size: 0.56rem; font-weight: 800; padding: 1px 5px; border-radius: 999px; background: var(--sage-soft); color: var(--sage); flex: 0 0 auto; }
+  .nb-class-tag.note { background: var(--lavender-soft); color: var(--lavender-deep); }
+  .nb-class.on .nb-class-tag, .nb-class.on .nb-class-tag.note { background: rgba(255,255,255,0.22); color: var(--bg); }
+  .nb-class-ok { font-style: normal; font-size: 0.6rem; font-weight: 800; flex: 0 0 auto; }
+  .nb-fav-area[hidden] { display: none !important; }
+  .nb-fee-row { display: flex; align-items: flex-end; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  .nb-fee-input { flex: 1 1 110px; min-width: 0; }
+  .nb-fee-input > label { display: block; font-size: 0.66rem; font-weight: 800; color: var(--ink-muted); margin-bottom: 3px; }
+  .nb-fee-input input { width: 100%; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; padding: 8px 10px; border-radius: 10px; outline: none; min-width: 0; text-align: right; }
+  .nb-fee-input input:focus { border-color: var(--sage); }
+  .nb-fee-input input:disabled { background: var(--bg); color: var(--ink-muted); cursor: not-allowed; opacity: 0.85; }
+  .nb-sync-wrap { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; font-size: 0.72rem; font-weight: 800; color: var(--sage); background: var(--sage-soft); border: 1px solid var(--sage); border-radius: 999px; padding: 6px 11px; cursor: pointer; flex: 0 0 auto; }
+  .nb-sync-wrap input { width: 16px; height: 16px; accent-color: var(--sage); margin: 0; }
+  .nb-sync-wrap[hidden] { display: none !important; }
+  .nb-linked-info { margin: -2px 0 8px; font-size: 0.64rem; font-weight: 700; color: var(--sage); }
+  .nb-linked-info[hidden] { display: none !important; }
+  .nb-save-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .nb-save-hint { font-size: 0.62rem; font-weight: 700; color: var(--ink-muted); line-height: 1.35; min-width: 0; }
+  .nb-save-btn { border: 1px solid var(--sage); background: var(--sage); color: var(--bg); font-family: inherit; font-size: 0.8rem; font-weight: 800; padding: 10px 16px; border-radius: 12px; cursor: pointer; min-height: 44px; flex: 0 0 auto; }
+  .nb-save-btn:active { transform: scale(0.97); }
   .nb-field { margin-bottom: 8px; }
   .nb-field > label { display: block; font-size: 0.66rem; font-weight: 800; color: var(--ink-muted); margin-bottom: 3px; }
   .nb-field input, .nb-field textarea { width: 100%; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 0.8rem; padding: 8px 10px; border-radius: 10px; outline: none; resize: vertical; min-width: 0; line-height: 1.5; }
@@ -2391,6 +2428,10 @@
   .st-entry .ec { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
   .st-entry .ea { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--sage); flex: 0 0 auto; }
   .st-entry .ex { border: 0; background: transparent; color: var(--ink-muted); font-size: 0.9rem; cursor: pointer; padding: 0 2px; flex: 0 0 auto; font-family: inherit; }
+  .st-entry .st-entry-num { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 800; color: var(--ink-muted); flex: 0 0 auto; }
+  .st-entry .st-note-btn { border: 1px solid var(--sage); background: var(--sage-soft); color: var(--sage); font-family: inherit; font-size: 0.64rem; font-weight: 800; padding: 5px 8px; border-radius: 9px; cursor: pointer; min-height: 40px; flex: 0 0 auto; white-space: nowrap; }
+  .st-entry .st-note-btn:active { transform: scale(0.96); }
+  .st-entry .st-note-btn.has { background: var(--sage); color: var(--bg); }
   .st-none { font-size: 0.7rem; color: var(--ink-muted); margin-top: 10px; }
   .st-fav-edit { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 10px; }
   .st-fav-row { display: grid; grid-template-columns: minmax(0, 1fr) 78px 24px; gap: 5px; margin-bottom: 5px; }
@@ -3976,26 +4017,52 @@
           <div class="nb-day-date" id="nbSelDate">12월 17일 (목)</div>
           <div class="nb-day-sub" id="nbSelSub">오늘</div>
         </div>
-        <span class="nb-day-badge" id="nbSelBadge">시퀀스 미연결</span>
+        <div class="nb-day-right">
+          <span class="nb-save-state saved" id="nbSaveState" role="status" aria-live="polite">자동 저장됨 ✓</span>
+          <span class="nb-day-badge" id="nbSelBadge">시퀀스 미연결</span>
+        </div>
       </div>
-      <div class="nb-field">
+
+      <!-- v87: 하루 여러 수업 — 정산 기록과 수업노트를 한 날짜에서 수업별로 -->
+      <div class="nb-classes-head">
+        <span class="nb-classes-title">이 날 수업 <b id="nbClassCount">1</b>개</span>
+        <button type="button" class="nb-add-class" id="nbAddClass">+ 수업 추가</button>
+      </div>
+      <div class="nb-classes" id="nbClasses" role="tablist" aria-label="이 날 수업 선택"></div>
+
+      <div class="nb-field" id="nbCenterField">
         <label for="nbCenter">센터</label>
         <input id="nbCenter" type="text" placeholder="예: OO 요가 스튜디오">
-        <div class="nb-fav-head">
-          <span>내 센터 즐겨찾기</span>
-          <button class="nb-fav-edit-toggle" type="button" id="nbFavEditToggle" aria-pressed="false" aria-controls="nbFavEditor">편집</button>
-        </div>
-        <div class="nb-fav-chips" id="nbFavs" role="group" aria-label="내 센터 즐겨찾기"></div>
-        <div class="nb-fav-editor" id="nbFavEditor" hidden>
-          <div id="nbFavRows"></div>
-          <div class="nb-fav-add">
-            <input id="nbFavName" type="text" placeholder="예: 센터4" aria-label="센터 이름">
-            <input id="nbFavAmount" type="text" inputmode="numeric" placeholder="단가" aria-label="단가">
-            <button type="button" id="nbFavAddBtn">추가</button>
+        <div class="nb-fav-area" id="nbFavArea">
+          <div class="nb-fav-head">
+            <span>내 센터 즐겨찾기</span>
+            <button class="nb-fav-edit-toggle" type="button" id="nbFavEditToggle" aria-pressed="false" aria-controls="nbFavEditor">편집</button>
           </div>
-          <p class="nb-fav-hint">정산 탭 ‘내 센터’와 같은 목록이에요</p>
+          <div class="nb-fav-chips" id="nbFavs" role="group" aria-label="내 센터 즐겨찾기"></div>
+          <div class="nb-fav-editor" id="nbFavEditor" hidden>
+            <div id="nbFavRows"></div>
+            <div class="nb-fav-add">
+              <input id="nbFavName" type="text" placeholder="예: 센터4" aria-label="센터 이름">
+              <input id="nbFavAmount" type="text" inputmode="numeric" placeholder="단가" aria-label="단가">
+              <button type="button" id="nbFavAddBtn">추가</button>
+            </div>
+            <p class="nb-fav-hint">정산 탭 ‘내 센터’와 같은 목록이에요</p>
+          </div>
         </div>
       </div>
+
+      <div class="nb-fee-row" id="nbFeeRow">
+        <div class="nb-fee-input">
+          <label for="nbAmount">수업료</label>
+          <input id="nbAmount" type="text" inputmode="numeric" placeholder="예: 40,000">
+        </div>
+        <label class="nb-sync-wrap" id="nbSyncWrap" for="nbSyncSettle">
+          <input type="checkbox" id="nbSyncSettle" checked>
+          <span>정산에도 함께 기록</span>
+        </label>
+      </div>
+      <p class="nb-linked-info" id="nbLinkedInfo" hidden></p>
+
       <div class="nb-field"><label for="nbTarget">대상 · 인원</label><input id="nbTarget" type="text" placeholder="예: 성인 8명 · 초급"></div>
       <div class="nb-field"><label for="nbMemo">특이사항</label><textarea id="nbMemo" rows="2" placeholder="예: 어깨 결림 많음 · 블록 준비"></textarea></div>
       <div class="nb-pick">
@@ -4003,6 +4070,11 @@
         <div class="nb-chips" id="nbChips"></div>
         <p class="nb-empty" id="nbEmpty">아직 연결한 시퀀스가 없어요. 아래에서 골라 주세요.</p>
         <div class="nb-opt-list" id="nbOptions"></div>
+      </div>
+
+      <div class="nb-save-row">
+        <span class="nb-save-hint" id="nbSaveHint">💾 저장하면 정산에도 함께 기록돼요</span>
+        <button type="button" class="nb-save-btn" id="nbSaveBtn">💾 수업노트 저장</button>
       </div>
     </section>
 
@@ -8551,38 +8623,105 @@ setTimeout(recheckLicense, 600);
   }
 
   /* =========================================================
-     수업 노트
+     수업 노트 (v87)
+     - 정산 기록(yelli_settlement_v1)과 양방향 연계: 하루에 여러 수업(정산 건)마다
+       각각 독립된 수업노트(대상·인원, 특이사항, 연결한 시퀀스)를 적을 수 있다.
+     - 저장: yelli_class_notes_v1 = { 'YYYY-MM-DD': { v: 2, items: [ item, ... ] } }
+       item = { id, settleId, center, centerId, target, memo, seqIds, amount, syncSettle }
+     - v86까지의 단일 객체 { seqIds, center, centerId, target, memo } 는 읽을 때
+       항목 1개(items[0], id 'n0')로 손실 없이 변환해서 그대로 보여 준다.
      ========================================================= */
   var K_NOTES = 'yelli_class_notes_v1';
-  var nbNotes = readJSON(K_NOTES, {});
-  if (!nbNotes || typeof nbNotes !== 'object' || Array.isArray(nbNotes)) nbNotes = {};
   var nbViewDate = (function () { var d = yToday(); return new Date(d.getFullYear(), d.getMonth(), 1); })();
   var nbSel = yKey(yToday());
+  var nbActive = {};        /* 날짜별 선택한 수업 키: 's:<settleId>' | 'n:<itemId>' */
+  var nbSaveTimer = null;
+  var nbSaveStateVal = '';
 
-  function nbEnsure(k) {
-    var n = nbNotes[k];
-    if (!n || typeof n !== 'object' || Array.isArray(n)) { n = { seqIds: [], center: '', target: '', memo: '' }; nbNotes[k] = n; }
-    if (!Array.isArray(n.seqIds)) n.seqIds = [];
-    return n;
+  function nbNewId() { return 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function stEntryExists(id) {
+    var found = false;
+    try {
+      Object.keys(stData.entries).forEach(function (k) {
+        (Array.isArray(stData.entries[k]) ? stData.entries[k] : []).forEach(function (e) { if (e && String(e.id) === String(id)) found = true; });
+      });
+    } catch (e) { found = false; }
+    return found;
   }
-  function nbNote(k) {
-    var n = nbNotes[k];
-    if (!n || typeof n !== 'object' || Array.isArray(n)) return { seqIds: [], center: '', target: '', memo: '' };
-    if (!Array.isArray(n.seqIds)) n.seqIds = [];
-    return n;
+  function nbEntryId() {
+    var id;
+    do { id = 'e' + Date.now() + Math.random().toString(36).slice(2, 6); } while (stEntryExists(id));
+    return id;
+  }
+  function nbBlankItem(sid) {
+    return { id: nbNewId(), settleId: sid ? String(sid) : '', center: '', centerId: '', target: '', memo: '', seqIds: [], amount: 0, syncSettle: true, detached: false };
+  }
+  function nbNormItem(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    var it = {};
+    it.id = raw.id != null && String(raw.id) ? String(raw.id) : nbNewId();
+    it.settleId = raw.settleId != null ? String(raw.settleId) : '';
+    it.center = String(raw.center == null ? '' : raw.center);
+    it.centerId = raw.centerId != null ? String(raw.centerId) : '';
+    it.target = String(raw.target == null ? '' : raw.target);
+    it.memo = String(raw.memo == null ? '' : raw.memo);
+    it.seqIds = Array.isArray(raw.seqIds) ? raw.seqIds.filter(function (x) { return typeof x === 'string' && x; }) : [];
+    it.amount = Number(String(raw.amount == null ? 0 : raw.amount).replace(/[^0-9]/g, '')) || 0;
+    it.syncSettle = raw.syncSettle === false ? false : true;
+    it.detached = raw.detached === true;
+    return it;
+  }
+  function nbCloneItem(it) {
+    return {
+      id: it.id, settleId: it.settleId || '', center: it.center || '', centerId: it.centerId || '',
+      target: it.target || '', memo: it.memo || '', seqIds: (it.seqIds || []).slice(),
+      amount: Number(it.amount) || 0, syncSettle: it.syncSettle !== false, detached: it.detached === true
+    };
+  }
+  var nbRaw = readJSON(K_NOTES, {});
+  var nbNotes = {};
+  (function () {
+    if (!nbRaw || typeof nbRaw !== 'object' || Array.isArray(nbRaw)) return;
+    Object.keys(nbRaw).forEach(function (k) {
+      var raw = nbRaw[k];
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return;
+      if (Array.isArray(raw.items)) {
+        var items = [];
+        raw.items.forEach(function (x) {
+          var it = nbNormItem(x);
+          if (it && !items.some(function (y) { return y.id === it.id; })) items.push(it);
+        });
+        if (items.length) nbNotes[k] = { v: 2, items: items };
+      } else {
+        /* v86 단일 객체 → items 1개로 손실 없이 변환 (id는 'n0' 고정) */
+        var one = nbNormItem(raw);
+        if (one) { one.id = 'n0'; nbNotes[k] = { v: 2, items: [one] }; }
+      }
+    });
+  })();
+
+  function nbNoteItems(k) {
+    var d = nbNotes[k];
+    return (d && Array.isArray(d.items)) ? d.items : [];
+  }
+  function nbDayObj(k) {
+    if (!nbNotes[k] || !Array.isArray(nbNotes[k].items)) nbNotes[k] = { v: 2, items: [] };
+    return nbNotes[k];
+  }
+  function nbItemHasContent(it) {
+    if (!it) return false;
+    return !!((it.seqIds || []).length || String(it.center || '').trim() || String(it.target || '').trim() || String(it.memo || '').trim());
   }
   function nbHasContent(k) {
-    var n = nbNote(k);
-    return !!(n.seqIds.length || String(n.center || '').trim() || String(n.target || '').trim() || String(n.memo || '').trim());
+    return nbNoteItems(k).some(nbItemHasContent);
   }
   function nbPersist() {
+    var out = {};
     Object.keys(nbNotes).forEach(function (k) {
-      var n = nbNotes[k];
-      if (!n || typeof n !== 'object') { delete nbNotes[k]; return; }
-      var empty = !((n.seqIds || []).length) && !String(n.center || '').trim() && !String(n.target || '').trim() && !String(n.memo || '').trim();
-      if (empty) delete nbNotes[k];
+      var items = nbNoteItems(k).filter(nbItemHasContent);
+      if (items.length) out[k] = { v: 2, items: items.map(nbCloneItem) };
     });
-    writeJSON(K_NOTES, nbNotes);
+    writeJSON(K_NOTES, out);
   }
   function nbSeqList() {
     var list = [];
@@ -8592,6 +8731,24 @@ setTimeout(recheckLicense, 600);
       if (Array.isArray(raw)) list = raw;
     }
     return list;
+  }
+
+  function nbSetSaveState(state) {
+    nbSaveStateVal = state;
+    var el = $('nbSaveState');
+    if (!el) return;
+    el.classList.remove('saved', 'saving', 'done');
+    if (state === 'saving') { el.textContent = '수정 중…'; el.classList.add('saving'); }
+    else if (state === 'done') { el.textContent = '저장 완료 ✓'; el.classList.add('done'); }
+    else { el.textContent = '자동 저장됨 ✓'; el.classList.add('saved'); }
+  }
+  function nbMarkDirty() {
+    if (nbSaveTimer) clearTimeout(nbSaveTimer);
+    nbSetSaveState('saving');
+    nbSaveTimer = setTimeout(function () {
+      nbSaveTimer = null;
+      if (nbSaveStateVal === 'saving') nbSetSaveState('saved');
+    }, 450);
   }
 
   /* 무료 체험 · 수업노트: 이번 달 5개까지 작성 (시퀀스+노트 이용권은 무제한) */
@@ -8627,6 +8784,80 @@ setTimeout(recheckLicense, 600);
       + '<button class="st-limit-btn" type="button" data-notes-pass="1">' + (full ? '🔒 노트 무제한 열기' : '시퀀스+노트 이용권 보기') + '</button>';
   }
 
+  /* ---------- 하루 여러 수업: 정산 기록 + 노트 항목을 하나의 목록으로 ---------- */
+  function nbSettleEntries(k) {
+    try { if (typeof stEntries === 'function') return stEntries(k); } catch (e) {}
+    return [];
+  }
+  function nbClasses(k) {
+    var out = [];
+    var entries = nbSettleEntries(k);
+    var items = nbNoteItems(k);
+    var used = {};
+    var bySid = {};
+    items.forEach(function (it) { if (it.settleId && !bySid[it.settleId]) bySid[it.settleId] = it; });
+    entries.forEach(function (e) {
+      var it = bySid[String(e.id)] || null;
+      if (it) used[it.id] = true;
+      out.push({ key: 's:' + e.id, settleId: String(e.id), center: String(e.center == null ? '' : e.center), amount: Number(e.amount) || 0, item: it });
+    });
+    items.forEach(function (it) {
+      if (used[it.id]) return;
+      out.push({ key: 'n:' + it.id, settleId: '', center: String(it.center || ''), amount: Number(it.amount) || 0, item: it });
+    });
+    return out;
+  }
+  function nbActiveClass(k) {
+    var list = nbClasses(k);
+    if (!list.length) {
+      /* 수업이 없는 날은 빈 수업 카드 하나로 바로 적을 수 있게 한다(내용 없으면 저장되지 않음) */
+      var draft = nbBlankItem('');
+      nbDayObj(k).items.push(draft);
+      nbActive[k] = 'n:' + draft.id;
+      list = nbClasses(k);
+    }
+    var want = nbActive[k], cur = null;
+    for (var i = 0; i < list.length; i++) { if (list[i].key === want) { cur = list[i]; break; } }
+    if (!cur) { cur = list[0]; nbActive[k] = cur.key; }
+    return cur;
+  }
+  function nbEnsureItem(k, cls) {
+    if (cls.item) return cls.item;
+    var it = nbBlankItem(cls.settleId || '');
+    it.center = cls.center || '';
+    nbDayObj(k).items.push(it);
+    cls.item = it;
+    return it;
+  }
+  function nbActiveItem(k, create) {
+    var cls = nbActiveClass(k);
+    if (!cls) return null;
+    if (cls.item) return cls.item;
+    return create ? nbEnsureItem(k, cls) : null;
+  }
+  function nbPruneEmpty(k, keepId) {
+    var d = nbNotes[k];
+    if (!d || !Array.isArray(d.items)) return;
+    for (var i = d.items.length - 1; i >= 0; i--) {
+      var it = d.items[i];
+      if (it.id === keepId) continue;
+      if (!nbItemHasContent(it)) d.items.splice(i, 1);
+    }
+    if (!d.items.length) delete nbNotes[k];
+  }
+  function nbClassLabel(c) {
+    if (c.settleId) return (String(c.center || '').trim() || '기타') + ' · ' + yNum(c.amount) + '원';
+    var nm = String(c.center || '').trim() || '수업 메모';
+    return c.amount ? nm + ' · ' + yNum(c.amount) + '원' : nm;
+  }
+  function nbSettleHasNote(k, sid) {
+    var items = nbNoteItems(k);
+    for (var i = 0; i < items.length; i++) {
+      if (String(items[i].settleId) === String(sid) && nbItemHasContent(items[i])) return true;
+    }
+    return false;
+  }
+
   function nbRender() {
     if (!$('nbGrid')) return;
     nbRenderMonth();
@@ -8642,9 +8873,12 @@ setTimeout(recheckLicense, 600);
   }
 
   function nbCellDots(k) {
-    var n = nbNote(k);
-    var hasMemo = !!(String(n.center || '').trim() || String(n.target || '').trim() || String(n.memo || '').trim());
-    return (n.seqIds.length ? '<i class="dot-seq"></i>' : '')
+    var items = nbNoteItems(k);
+    var hasSeq = items.some(function (it) { return (it.seqIds || []).length > 0; });
+    var hasMemo = items.some(function (it) {
+      return !!(String(it.center || '').trim() || String(it.target || '').trim() || String(it.memo || '').trim());
+    });
+    return (hasSeq ? '<i class="dot-seq"></i>' : '')
       + (hasMemo ? '<i class="dot-memo"></i>' : '')
       + (stDayTotal(k) > 0 ? '<i class="dot-pay"></i>' : '');
   }
@@ -8673,13 +8907,38 @@ setTimeout(recheckLicense, 600);
     });
   }
 
-  function nbRenderBadge() {
-    var n = nbNote(nbSel);
-    if ($('nbSelBadge')) $('nbSelBadge').textContent = n.seqIds.length ? '시퀀스 ' + n.seqIds.length + '개 연결' : '시퀀스 미연결';
+  function nbRenderClassStrip() {
+    var k = nbSel;
+    var list = nbClasses(k);
+    var want = nbActive[k];
+    if ($('nbClassCount')) $('nbClassCount').textContent = String(list.length);
+    var box = $('nbClasses');
+    if (!box) return;
+    box.innerHTML = list.map(function (c, i) {
+      var on = c.key === want;
+      var hasNote = !!(c.item && nbItemHasContent(c.item));
+      return '<button type="button" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" class="nb-class' + (on ? ' on' : '') + (c.settleId ? ' settle' : '') + '" data-nb-class="' + yEsc(c.key) + '">'
+        + '<span class="nb-class-num">' + (i + 1) + '.</span> '
+        + '<span class="nb-class-name">' + yEsc(nbClassLabel(c)) + '</span> '
+        + '<i class="nb-class-tag' + (c.settleId ? '' : ' note') + '">' + (c.settleId ? '정산' : '노트') + '</i>'
+        + (hasNote ? '<i class="nb-class-ok" aria-label="노트 있음">✓</i>' : '')
+        + '</button>';
+    }).join('');
+  }
+
+  function nbRenderHint(it, locked, linked) {
+    var el = $('nbSaveHint');
+    if (!el) return;
+    var hint;
+    if (locked) hint = '무료 체험 한도에 걸려 이 날은 새로 적을 수 없어요';
+    else if (linked) hint = '정산과 연결된 수업이에요';
+    else if (it && it.syncSettle !== false) hint = '💾 저장하면 정산에도 함께 기록돼요';
+    else hint = '입력하면 자동 저장돼요';
+    el.textContent = hint;
   }
 
   function nbRenderDay() {
-    var k = nbSel, n = nbNote(k);
+    var k = nbSel;
     var dt = yParse(k), t = yToday();
     var dow = ['일', '월', '화', '수', '목', '금', '토'][dt.getDay()];
     if ($('nbSelDate')) $('nbSelDate').textContent = (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일 (' + dow + ')';
@@ -8687,17 +8946,48 @@ setTimeout(recheckLicense, 600);
       var diff = Math.round((dt - t) / 86400000);
       $('nbSelSub').textContent = diff === 0 ? '오늘' : diff === 1 ? '내일' : diff === -1 ? '어제' : diff > 0 ? diff + '일 뒤' : Math.abs(diff) + '일 전';
     }
-    nbRenderBadge();
-    var nbLocked = nbDayLocked(k);
-    if ($('nbCenter')) { $('nbCenter').value = n.center || ''; $('nbCenter').disabled = nbLocked; }
-    if ($('nbTarget')) { $('nbTarget').value = n.target || ''; $('nbTarget').disabled = nbLocked; }
-    if ($('nbMemo')) { $('nbMemo').value = n.memo || ''; $('nbMemo').disabled = nbLocked; }
+
+    var cls = nbActiveClass(k);
+    nbPruneEmpty(k, cls.key.indexOf('n:') === 0 ? cls.key.slice(2) : '');
+    var list = nbClasses(k);
+    var found = null;
+    list.forEach(function (c) { if (c.key === cls.key) found = c; });
+    cls = found || list[0];
+    if (!cls) return;
+    nbActive[k] = cls.key;
+    var it = cls.item;
+    var locked = nbDayLocked(k);
+    var linked = !!cls.settleId;
+
+    nbRenderClassStrip();
+
+    if ($('nbSelBadge')) {
+      var sc = (it && it.seqIds) ? it.seqIds.length : 0;
+      $('nbSelBadge').textContent = sc ? '시퀀스 ' + sc + '개 연결' : '시퀀스 미연결';
+    }
+    if ($('nbCenter')) {
+      $('nbCenter').value = linked ? cls.center : String((it && it.center) || '');
+      $('nbCenter').disabled = locked || linked;
+    }
+    if ($('nbFavArea')) $('nbFavArea').hidden = linked;
+    if ($('nbTarget')) { $('nbTarget').value = (it && it.target) || ''; $('nbTarget').disabled = locked; }
+    if ($('nbMemo')) { $('nbMemo').value = (it && it.memo) || ''; $('nbMemo').disabled = locked; }
+    var amt = linked ? (Number(cls.amount) || 0) : (it ? (Number(it.amount) || 0) : 0);
+    if ($('nbAmount')) { $('nbAmount').value = amt ? yNum(amt) : ''; $('nbAmount').disabled = locked || linked; }
+    if ($('nbSyncWrap')) $('nbSyncWrap').hidden = linked || locked;
+    if ($('nbSyncSettle')) { $('nbSyncSettle').checked = it ? (it.syncSettle !== false) : true; $('nbSyncSettle').disabled = locked; }
+    if ($('nbLinkedInfo')) {
+      $('nbLinkedInfo').hidden = !linked;
+      if (linked) $('nbLinkedInfo').textContent = '정산 기록과 연결됐어요 · 금액은 정산 탭에서 바꿔요';
+    }
+    nbRenderHint(it, locked, linked);
     nbRenderFavs();
 
     var seqs = nbSeqList();
+    var curIds = it ? (it.seqIds || []) : [];
     var chips = $('nbChips');
     if (chips) {
-      chips.innerHTML = n.seqIds.map(function (id) {
+      chips.innerHTML = curIds.map(function (id) {
         var s = null;
         seqs.forEach(function (x) { if (x.id === id) s = x; });
         var nm = s ? (s.title || '제목 없음') : '삭제된 시퀀스';
@@ -8705,7 +8995,7 @@ setTimeout(recheckLicense, 600);
         return '<span class="nb-chip"><span>' + yEsc(nm) + '</span><em>' + c + '</em><button type="button" data-unlink="' + yEsc(id) + '" aria-label="연결 해제">×</button></span>';
       }).join('');
     }
-    if ($('nbEmpty')) $('nbEmpty').style.display = n.seqIds.length ? 'none' : 'block';
+    if ($('nbEmpty')) $('nbEmpty').style.display = curIds.length ? 'none' : 'block';
 
     var opts = $('nbOptions');
     if (opts) {
@@ -8713,8 +9003,8 @@ setTimeout(recheckLicense, 600);
         opts.innerHTML = '<p class="nb-empty" style="margin:0;">저장된 시퀀스가 없어요. 시퀀스 탭에서 먼저 만들어 주세요.</p>';
       } else {
         opts.innerHTML = seqs.map(function (s) {
-          var on = n.seqIds.indexOf(s.id) !== -1;
-          return '<button type="button" class="nb-opt' + (on ? ' on' : '') + (nbLocked ? ' lockdim' : '') + '" data-link="' + yEsc(s.id) + '">'
+          var on = curIds.indexOf(s.id) !== -1;
+          return '<button type="button" class="nb-opt' + (on ? ' on' : '') + (locked ? ' lockdim' : '') + '" data-link="' + yEsc(s.id) + '">'
             + '<span class="tick">' + (on ? '✓' : '') + '</span>'
             + '<span class="nm">' + yEsc(s.title || '제목 없음') + '</span>'
             + '<span class="cnt">' + ((s.items || []).length) + '동작</span></button>';
@@ -8744,9 +9034,18 @@ setTimeout(recheckLicense, 600);
   }
 
   function nbSelect(k) {
+    var prev = nbSel;
+    if (prev && prev !== k) {
+      var pk = nbActive[prev];
+      nbPruneEmpty(prev, pk && pk.indexOf('n:') === 0 ? pk.slice(2) : '');
+      if (nbNotes[prev] && (!nbNotes[prev].items || !nbNotes[prev].items.length)) delete nbNotes[prev];
+      delete nbActive[prev];
+    }
     nbSel = k;
     var dt = yParse(k);
     nbViewDate = new Date(dt.getFullYear(), dt.getMonth(), 1);
+    if (nbSaveTimer) { clearTimeout(nbSaveTimer); nbSaveTimer = null; }
+    nbSetSaveState('saved');
     nbRender();
     var panel = $('nbChips');
     if (panel) {
@@ -8766,6 +9065,131 @@ setTimeout(recheckLicense, 600);
   function nbUserSelect(k) {
     nbSelect(k);
     if (nbDayLocked(k)) nbBlockNote();
+  }
+
+  /* 정산 탭의 📝 노트 → 이 날짜·이 수업으로 바로 이동 */
+  function nbOpenForSettle(k, sid) {
+    if (k !== nbSel) {
+      var prev = nbSel;
+      var pk = nbActive[prev];
+      nbPruneEmpty(prev, pk && pk.indexOf('n:') === 0 ? pk.slice(2) : '');
+      delete nbActive[prev];
+    }
+    nbSel = k;
+    var dt = yParse(k);
+    nbViewDate = new Date(dt.getFullYear(), dt.getMonth(), 1);
+    nbActive[k] = 's:' + sid;
+    if (nbSaveTimer) { clearTimeout(nbSaveTimer); nbSaveTimer = null; }
+    nbSetSaveState('saved');
+    switchTab('notes');
+    try {
+      var el = $('nbCenterField') || $('nbClasses');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (e) {}
+  }
+
+  /* 정산 기록이 지워지면: 연결된 노트는 링크만 풀어 일반 노트로 보존(내용이 비면 제거)
+     다시 저장할 때 같은 정산이 중복 생성되지 않도록 자동기록 스위치는 꺼 둔다. */
+  function nbOnSettleDeleted(k, entry) {
+    if (!entry) return;
+    var items = nbNoteItems(k);
+    var changed = false;
+    for (var i = items.length - 1; i >= 0; i--) {
+      var it = items[i];
+      if (String(it.settleId) !== String(entry.id)) continue;
+      it.settleId = '';
+      it.syncSettle = false;
+      it.detached = true;
+      changed = true;
+      if (!nbItemHasContent(it)) items.splice(i, 1);
+    }
+    if (changed) nbPersist();
+    if (nbActive[k] === 's:' + entry.id) delete nbActive[k];
+  }
+
+  /* 정산 탭에서 새 기록을 추가했을 때, 같은 날·같은 센터의 아직 연결 안 된 노트가 있으면 이어 준다 */
+  function nbLinkLegacyToSettle(k, entry) {
+    if (!entry || !entry.id) return null;
+    var items = nbNoteItems(k);
+    var center = String(entry.center || '').trim();
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (it.settleId || it.detached) continue;
+      if (!nbItemHasContent(it) && !(Number(it.amount) > 0)) continue;
+      if (String(it.center || '').trim() !== center) continue;
+      it.settleId = String(entry.id);
+      it.detached = false;
+      nbPersist();
+      return it;
+    }
+    return null;
+  }
+
+  /* v86처럼 정산 연결 없이 따로 적혀 있던 노트와 같은 날·같은 센터의 정산 기록을
+     읽을 때 짝지어 준다(서로 다른 수업의 내용을 합치지는 않고, 짝이 없을 때만). 메모리에서만 처리. */
+  function nbAutoPair() {
+    Object.keys(nbNotes).forEach(function (k) {
+      var entries = nbSettleEntries(k);
+      if (!entries.length) return;
+      var items = nbNoteItems(k);
+      var taken = {};
+      items.forEach(function (it) { if (it.settleId) taken[String(it.settleId)] = true; });
+      items.forEach(function (it) {
+        if (it.settleId || it.detached) return;
+        if (!nbItemHasContent(it)) return;
+        var nm = String(it.center || '').trim();
+        if (!nm) return;
+        for (var i = 0; i < entries.length; i++) {
+          var e = entries[i];
+          if (taken[String(e.id)]) continue;
+          if (String(e.center || '').trim() !== nm) continue;
+          it.settleId = String(e.id);
+          taken[String(e.id)] = true;
+          break;
+        }
+      });
+    });
+  }
+
+  /* 노트 → 정산: 금액이 있고 '정산에도 함께 기록'이 켜져 있으면 정산 기록을 만들고 연결 */
+  function nbLinkSettleForItem(k, it) {
+    if (!it || it.settleId) return { ok: false, reason: 'linked' };
+    if (it.syncSettle === false) return { ok: false, reason: 'off' };
+    var amt = Number(it.amount) || 0;
+    var center = String(it.center || '').trim();
+    if (amt <= 0 || !center) return { ok: false, reason: 'incomplete' };
+    var prefix = String(k).slice(0, 7) + '-';
+    if (!isPass('settle') && stMonthCount(prefix) >= FREE_SETTLE_LIMIT) return { ok: false, reason: 'limit' };
+    if (!Array.isArray(stData.entries[k])) stData.entries[k] = [];
+    var entry = { id: nbEntryId(), center: center, amount: amt };
+    stData.entries[k].push(entry);
+    stPersist();
+    it.settleId = String(entry.id);
+    it.detached = false;
+    nbActive[k] = 's:' + entry.id;
+    return { ok: true, entry: entry };
+  }
+
+  function nbSaveNow() {
+    if (nbDayLocked(nbSel)) { nbBlockNote(); nbRenderDay(); return; }
+    var cls = nbActiveClass(nbSel);
+    if (!cls) return;
+    var it = nbActiveItem(nbSel, true);
+    if (!it) return;
+    var res = { ok: false, reason: 'linked' };
+    if (!cls.settleId) res = nbLinkSettleForItem(nbSel, it);
+    nbPersist();
+    nbPruneEmpty(nbSel, it.id);
+    if (nbSaveTimer) { clearTimeout(nbSaveTimer); nbSaveTimer = null; }
+    try { if (res.ok) stRender(); } catch (e) {}
+    nbRenderDay();
+    nbPaintDots();
+    nbRenderWeeks();
+    nbRenderLimitNote();
+    nbSetSaveState('done');
+    if (res.ok) toast('수업노트를 저장했어요 · 정산에도 기록했어요', 2400);
+    else if (res.reason === 'limit') toast('수업노트를 저장했어요 · 정산은 이번 달 무료 한도를 다 채웠어요', 3000);
+    else toast('수업노트를 저장했어요');
   }
 
   if ($('nbGrid')) {
@@ -8792,34 +9216,98 @@ setTimeout(recheckLicense, 600);
     });
   }
 
+  if ($('nbClasses')) {
+    $('nbClasses').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-nb-class]');
+      if (!b) return;
+      var key = b.getAttribute('data-nb-class');
+      if (!key || key === nbActive[nbSel]) return;
+      var oldKey = nbActive[nbSel];
+      nbActive[nbSel] = key;
+      nbPruneEmpty(nbSel, key.indexOf('n:') === 0 ? key.slice(2) : '');
+      if (nbSaveTimer) { clearTimeout(nbSaveTimer); nbSaveTimer = null; }
+      nbSetSaveState('saved');
+      nbRenderDay();
+    });
+  }
+  if ($('nbAddClass')) {
+    $('nbAddClass').addEventListener('click', function () {
+      if (nbDayLocked(nbSel)) { nbBlockNote(); return; }
+      var oldKey = nbActive[nbSel];
+      var draft = nbBlankItem('');
+      nbDayObj(nbSel).items.push(draft);
+      nbActive[nbSel] = 'n:' + draft.id;
+      nbPruneEmpty(nbSel, draft.id);
+      if (nbSaveTimer) { clearTimeout(nbSaveTimer); nbSaveTimer = null; }
+      nbSetSaveState('saved');
+      nbRenderDay();
+      try { var t = $('nbTarget'); if (t && !t.disabled) t.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+      toast('수업을 추가했어요');
+    });
+  }
+  if ($('nbSaveBtn')) $('nbSaveBtn').addEventListener('click', nbSaveNow);
+
   ['nbCenter', 'nbTarget', 'nbMemo'].forEach(function (id) {
     var el = $(id);
     if (!el) return;
     el.addEventListener('input', function () {
       if (nbDayLocked(nbSel)) {
-        var cur = nbNote(nbSel);
-        el.value = id === 'nbCenter' ? (cur.center || '') : id === 'nbTarget' ? (cur.target || '') : (cur.memo || '');
+        nbRenderDay();
         nbBlockNote();
         return;
       }
-      var n = nbEnsure(nbSel);
-      n.center = id === 'nbCenter' ? el.value : n.center;
-      n.target = id === 'nbTarget' ? el.value : n.target;
-      n.memo = id === 'nbMemo' ? el.value : n.memo;
-      if (id === 'nbCenter' && n.centerId) {
+      var cls = nbActiveClass(nbSel);
+      if (cls && cls.settleId && id === 'nbCenter') return;
+      var it = nbActiveItem(nbSel, true);
+      if (!it) return;
+      if (id === 'nbCenter') {
+        it.center = el.value;
         /* 직접 쓴 이름이면 즐겨찾기 선택 표시(centerId)를 끈다 */
-        var typed = String(el.value || '').trim();
-        var curFav = null;
-        nbFavList().forEach(function (x) { if (String(x.id) === String(n.centerId)) curFav = x; });
-        if (!curFav || String(curFav.label == null ? '' : curFav.label).trim() !== typed) n.centerId = '';
-      }
+        if (it.centerId) {
+          var typed = String(el.value || '').trim();
+          var curFav = null;
+          nbFavList().forEach(function (x) { if (String(x.id) === String(it.centerId)) curFav = x; });
+          if (!curFav || String(curFav.label == null ? '' : curFav.label).trim() !== typed) it.centerId = '';
+        }
+      } else if (id === 'nbTarget') it.target = el.value;
+      else if (id === 'nbMemo') it.memo = el.value;
       nbPersist();
+      nbMarkDirty();
       nbPaintDots();
       nbRenderWeeks();
       nbRenderLimitNote();
-      if (id === 'nbCenter') nbRenderFavs();
+      if (id === 'nbCenter') { nbRenderFavs(); nbRenderClassStrip(); }
     });
   });
+
+  if ($('nbAmount')) {
+    $('nbAmount').addEventListener('input', function () {
+      if (nbDayLocked(nbSel)) { nbRenderDay(); nbBlockNote(); return; }
+      var cls = nbActiveClass(nbSel);
+      if (cls && cls.settleId) return;
+      var it = nbActiveItem(nbSel, true);
+      if (!it) return;
+      var v = String(this.value).replace(/[^0-9]/g, '');
+      it.amount = Number(v) || 0;
+      this.value = v ? Number(v).toLocaleString('ko-KR') : '';
+      nbPersist();
+      nbMarkDirty();
+      nbRenderClassStrip();
+      nbRenderHint(it, nbDayLocked(nbSel), false);
+    });
+  }
+  if ($('nbSyncSettle')) {
+    $('nbSyncSettle').addEventListener('change', function () {
+      var cls = nbActiveClass(nbSel);
+      if (cls && cls.settleId) return;
+      var it = nbActiveItem(nbSel, true);
+      if (!it) return;
+      it.syncSettle = !!this.checked;
+      nbPersist();
+      nbMarkDirty();
+      nbRenderHint(it, nbDayLocked(nbSel), false);
+    });
+  }
 
   /* =========================================================
      수업 노트 — 내 센터 즐겨찾기 (정산 탭 ‘내 센터’와 같은 저장소)
@@ -8839,8 +9327,10 @@ setTimeout(recheckLicense, 600);
     try { if (typeof stRenderDay === 'function') stRenderDay(); } catch (e) {}
   }
   function nbFavCurrent() {
-    var v = $('nbCenter') ? $('nbCenter').value : '';
-    if (typeof v !== 'string' || !v.trim()) v = nbNote(nbSel).center || '';
+    var cls = nbActiveClass(nbSel);
+    if (!cls) return '';
+    var v = cls.settleId ? cls.center : ($('nbCenter') ? $('nbCenter').value : '');
+    if (typeof v !== 'string' || !v.trim()) v = (cls.item && cls.item.center) || '';
     return String(v || '').trim();
   }
   function nbRenderFavs() {
@@ -8848,7 +9338,8 @@ setTimeout(recheckLicense, 600);
     var list = nbFavList();
     var cur = nbFavCurrent();
     /* 같은 센터 이름이 여러 개일 수 있어(v86): 마지막으로 고른 즐겨찾기 id로 하나만 표시한다 */
-    var curId = String(nbNote(nbSel).centerId || '');
+    var acls = nbActiveClass(nbSel);
+    var curId = String((acls && acls.item && acls.item.centerId) || '');
     var nameCount = {};
     list.forEach(function (f) {
       var l = String(f.label == null ? '' : f.label).trim();
@@ -8895,20 +9386,30 @@ setTimeout(recheckLicense, 600);
       var b = e.target.closest('[data-nb-fav]');
       if (!b || !$('nbCenter')) return;
       if (nbDayLocked(nbSel)) { nbBlockNote(); return; }
+      var cls = nbActiveClass(nbSel);
+      if (cls && cls.settleId) return;
       var id = b.getAttribute('data-nb-fav');
       var f = null;
       nbFavList().forEach(function (x) { if (String(x.id) === String(id)) f = x; });
       if (!f) return;
       $('nbCenter').value = f.label;
-      var n = nbEnsure(nbSel);
-      n.center = f.label;
-      n.centerId = String(f.id);
+      var it = nbActiveItem(nbSel, true);
+      if (!it) return;
+      it.center = f.label;
+      it.centerId = String(f.id);
+      if (Number(f.amount)) {
+        it.amount = Number(f.amount);
+        if ($('nbAmount')) $('nbAmount').value = yNum(it.amount);
+      }
       nbPersist();
+      nbMarkDirty();
       nbPaintDots();
       nbRenderWeeks();
       nbRenderLimitNote();
       nbRenderFavs();
-      toast('센터: ' + f.label);
+      nbRenderClassStrip();
+      nbRenderHint(it, false, false);
+      toast('센터: ' + f.label + (Number(f.amount) ? ' · ' + yNum(f.amount) + '원' : ''));
     });
   }
   if ($('nbFavEditToggle')) {
@@ -8974,9 +9475,12 @@ setTimeout(recheckLicense, 600);
     $('nbChips').addEventListener('click', function (e) {
       var b = e.target.closest('[data-unlink]');
       if (!b) return;
-      var n = nbEnsure(nbSel);
-      n.seqIds = n.seqIds.filter(function (x) { return x !== b.getAttribute('data-unlink'); });
+      if (nbDayLocked(nbSel)) { nbBlockNote(); return; }
+      var it = nbActiveItem(nbSel, true);
+      if (!it) return;
+      it.seqIds = (it.seqIds || []).filter(function (x) { return x !== b.getAttribute('data-unlink'); });
       nbPersist();
+      nbMarkDirty();
       nbRenderDay();
       nbPaintDots();
       nbRenderWeeks();
@@ -8988,10 +9492,13 @@ setTimeout(recheckLicense, 600);
       if (!b) return;
       if (nbDayLocked(nbSel)) { nbBlockNote(); return; }
       var id = b.getAttribute('data-link');
-      var n = nbEnsure(nbSel);
-      var i = n.seqIds.indexOf(id);
-      if (i === -1) n.seqIds.push(id); else n.seqIds.splice(i, 1);
+      var it = nbActiveItem(nbSel, true);
+      if (!it) return;
+      if (!Array.isArray(it.seqIds)) it.seqIds = [];
+      var i = it.seqIds.indexOf(id);
+      if (i === -1) it.seqIds.push(id); else it.seqIds.splice(i, 1);
       nbPersist();
+      nbMarkDirty();
       nbRenderDay();
       nbPaintDots();
       nbRenderWeeks();
@@ -9000,6 +9507,7 @@ setTimeout(recheckLicense, 600);
     });
   }
   if ($('nbGoSeq')) $('nbGoSeq').addEventListener('click', function () { switchTab('seq'); });
+  nbSetSaveState('saved');
 
   /* =========================================================
      수업 정산
@@ -9009,6 +9517,8 @@ setTimeout(recheckLicense, 600);
   var stData = readJSON(K_SETTLE, {});
   if (!stData || typeof stData !== 'object' || Array.isArray(stData)) stData = {};
   if (!stData.entries || typeof stData.entries !== 'object' || Array.isArray(stData.entries)) stData.entries = {};
+  /* v87: 예전에 따로 적힌 수업노트와 같은 날·같은 센터 정산 기록을 짝지어 보여 준다 */
+  try { nbAutoPair(); } catch (e) {}
 
   /* 기본 즐겨찾기 — 개인 센터명 대신 센터1 · 센터2 · 센터3 */
   function stDefaultFavs() {
@@ -9274,7 +9784,10 @@ setTimeout(recheckLicense, 600);
         list.innerHTML = '<div class="st-none">이 날 기록이 없어요. 위 즐겨찾기를 누르면 바로 기록돼요.</div>';
       } else {
         list.innerHTML = es.map(function (e, i) {
-          return '<div class="st-entry"><span class="ec">' + yEsc(e.center || '기타') + '</span><span class="ea">' + yNum(e.amount) + '원</span>'
+          var noteOn = false;
+          try { noteOn = nbSettleHasNote(k, e.id); } catch (err) { noteOn = false; }
+          return '<div class="st-entry"><span class="st-entry-num">' + (i + 1) + '.</span><span class="ec">' + yEsc(e.center || '기타') + '</span><span class="ea">' + yNum(e.amount) + '원</span>'
+            + '<button class="st-note-btn' + (noteOn ? ' has' : '') + '" type="button" data-entry-note="' + i + '" aria-label="이 수업의 수업노트 열기">📝 노트' + (noteOn ? ' ✓' : '') + '</button>'
             + '<button class="ex" type="button" data-entry-del="' + i + '" aria-label="삭제">✕</button></div>';
         }).join('');
       }
@@ -9301,9 +9814,13 @@ setTimeout(recheckLicense, 600);
       return;
     }
     if (!Array.isArray(stData.entries[stSel])) stData.entries[stSel] = [];
-    stData.entries[stSel].push({ id: 'e' + Date.now() + Math.random().toString(36).slice(2, 5), center: n, amount: amt });
+    var entry = { id: nbEntryId(), center: n, amount: amt };
+    stData.entries[stSel].push(entry);
     stPersist();
+    /* v87: 같은 날·같은 센터로 아직 정산에 연결되지 않은 수업노트가 있으면 이어 준다 */
+    try { nbLinkLegacyToSettle(stSel, entry); } catch (e) {}
     stRender();
+    try { nbPaintDots(); } catch (e) {}
     toast(n + ' ' + yNum(amt) + '원 기록');
   }
 
@@ -9390,14 +9907,25 @@ setTimeout(recheckLicense, 600);
   }
   if ($('stEntries')) {
     $('stEntries').addEventListener('click', function (e) {
+      var noteBtn = e.target.closest('[data-entry-note]');
+      if (noteBtn) {
+        var ni = Number(noteBtn.getAttribute('data-entry-note'));
+        var nes = stEntries(stSel);
+        if (ni >= 0 && ni < nes.length) nbOpenForSettle(stSel, nes[ni].id);
+        return;
+      }
       var b = e.target.closest('[data-entry-del]');
       if (!b) return;
       var i = Number(b.getAttribute('data-entry-del'));
       var es = stEntries(stSel);
       if (i >= 0 && i < es.length) {
+        var removed = es[i];
         es.splice(i, 1);
         stPersist();
+        /* v87: 연결된 수업노트 링크 정리 — 내용이 있으면 일반 노트로 보존, 비었으면 제거 */
+        try { nbOnSettleDeleted(stSel, removed); } catch (err) {}
         stRender();
+        try { if (!$('view-notes').hidden) nbRender(); } catch (err) {}
         toast('기록을 지웠어요');
       }
     });
@@ -10731,14 +11259,19 @@ setTimeout(recheckLicense, 600);
 
   function homeTodayInfo() {
     var k = yKey(yToday());
-    var n = nbNote(k);
+    var items = nbNoteItems(k);
     var seqs = nbSeqList();
-    var names = (n.seqIds || []).map(function (id) {
-      var s = null;
-      seqs.forEach(function (x) { if (x.id === id) s = x; });
-      return s ? (s.title || '제목 없음') : '';
-    }).filter(function (x) { return !!x; });
-    return { center: String(n.center || '').trim(), names: names, any: nbHasContent(k) };
+    var names = [], center = '';
+    items.forEach(function (it) {
+      if (!center && String(it.center || '').trim()) center = String(it.center).trim();
+      (it.seqIds || []).forEach(function (id) {
+        var s = null;
+        seqs.forEach(function (x) { if (x.id === id) s = x; });
+        var nm = s ? (s.title || '제목 없음') : '';
+        if (nm && names.indexOf(nm) === -1) names.push(nm);
+      });
+    });
+    return { center: center, names: names, any: nbHasContent(k) };
   }
 
   function homeMonthInfo() {
