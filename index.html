@@ -3104,6 +3104,108 @@
     color: var(--ink); font: inherit; font-size: 0.76rem; font-weight: 800; padding: 10px 8px; text-align: center; cursor: pointer;
   }
   .rv-box-acts .strong { border-color: var(--sage); background: var(--sage-soft); color: var(--sage); }
+
+  /* ---- v83: 체험·특강 신고 사유 선택 모달 ---- */
+  .rp-title { padding-right: 34px; }
+  .rp-target {
+    margin: 0 0 14px;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--bg);
+    min-width: 0;
+  }
+  .rp-target-label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.63rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--sage);
+  }
+  .rp-target-title {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 0.86rem;
+    font-weight: 800;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+  .rp-target-meta {
+    display: block;
+    margin-top: 3px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .rp-reasons {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .rp-reason {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 46px;
+    box-sizing: border-box;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--ink-muted);
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 800;
+    padding: 10px 12px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .rp-reason-ico { flex: 0 0 auto; font-size: 0.95rem; line-height: 1; }
+  .rp-reason-txt { flex: 1 1 auto; min-width: 0; }
+  .rp-reason-check { flex: 0 0 auto; font-size: 0.8rem; font-weight: 800; opacity: 0; }
+  .rp-reason[aria-pressed="true"] {
+    background: var(--lavender-soft);
+    border-color: var(--lavender);
+    color: var(--lavender-deep);
+  }
+  .rp-reason[aria-pressed="true"] .rp-reason-check { opacity: 1; }
+  .rp-reason:active { transform: scale(0.99); }
+  .rp-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .rp-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 46px;
+    border-radius: 13px;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 800;
+    padding: 12px 10px;
+    cursor: pointer;
+  }
+  .rp-btn:active { transform: scale(0.99); }
+  .rp-cancel {
+    flex: 0 0 34%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-muted);
+  }
+  .rp-send {
+    border: 1px solid var(--lavender);
+    background: var(--lavender);
+    color: var(--btn-primary-text);
+  }
+  .rp-send:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 </style>
 </head>
 <body>
@@ -4329,6 +4431,43 @@
     </div>
 
     <p class="inq-foot">이메일 요청 <b>wellness_ratna@naver.com</b><button class="inq-foot-copy" type="button" id="prFootCopy">복사</button></p>
+  </div>
+</div>
+
+<!-- ===================== 체험·특강 신고 사유 선택 모달 (v83) ===================== -->
+<div class="inq-backdrop" id="rpBackdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="rpTitle">
+  <div class="inq-modal rp-modal">
+    <button class="up-close" id="rpClose" type="button" aria-label="닫기">×</button>
+    <div class="inq-kicker">YELLI NOTE · REPORT</div>
+    <h2 class="inq-title rp-title" id="rpTitle">특강 신고·삭제 요청</h2>
+    <p class="inq-sub">사유를 하나 골라 주시면 확인하고 바로 반영할게요.</p>
+
+    <div class="rp-target">
+      <span class="rp-target-label">신고할 특강</span>
+      <b class="rp-target-title" id="rpTargetTitle"></b>
+      <span class="rp-target-meta" id="rpTargetMeta"></span>
+    </div>
+
+    <div class="inq-block">
+      <span class="inq-label" id="rpReasonLabel">사유 선택 <span class="inq-opt">필수</span></span>
+      <div class="rp-reasons" id="rpReasons" role="group" aria-labelledby="rpReasonLabel">
+        <button class="rp-reason" type="button" data-rp-reason="마감·종료된 행사" aria-pressed="false"><span class="rp-reason-ico" aria-hidden="true">⏰</span><span class="rp-reason-txt">마감·종료된 행사</span><span class="rp-reason-check" aria-hidden="true">✓</span></button>
+        <button class="rp-reason" type="button" data-rp-reason="정보가 달라요" aria-pressed="false"><span class="rp-reason-ico" aria-hidden="true">✏️</span><span class="rp-reason-txt">정보가 달라요</span><span class="rp-reason-check" aria-hidden="true">✓</span></button>
+        <button class="rp-reason" type="button" data-rp-reason="주최 측 삭제 요청" aria-pressed="false"><span class="rp-reason-ico" aria-hidden="true">🙏</span><span class="rp-reason-txt">주최 측 삭제 요청</span><span class="rp-reason-check" aria-hidden="true">✓</span></button>
+        <button class="rp-reason" type="button" data-rp-reason="기타" aria-pressed="false"><span class="rp-reason-ico" aria-hidden="true">💬</span><span class="rp-reason-txt">기타</span><span class="rp-reason-check" aria-hidden="true">✓</span></button>
+      </div>
+    </div>
+
+    <div class="inq-block">
+      <label class="inq-label" for="rpDetailInput">상세 내용 <span class="inq-opt">선택</span></label>
+      <input id="rpDetailInput" type="text" maxlength="120" autocomplete="off" placeholder="예: 날짜가 12/25로 바뀌었어요 (선택)">
+    </div>
+
+    <p class="inq-error" id="rpError"></p>
+    <div class="rp-actions">
+      <button class="rp-btn rp-cancel" id="rpCancelBtn" type="button">취소</button>
+      <button class="rp-btn rp-send" id="rpSendBtn" type="button" disabled>신고 보내기</button>
+    </div>
   </div>
 </div>
 
@@ -10135,25 +10274,143 @@ setTimeout(recheckLicense, 600);
       pgRender();
     });
   }
-  /* 신고·삭제 요청 — 앱에서는 서버 문의함으로 바로 접수, 외부 통신이 막히면 안내 */
-  function pgReport(p) {
-    if (!p) return;
-    var message = '특강 삭제·신고 요청\n제목: ' + (p.title || '')
+  /* 신고·삭제 요청 (v83) — 사유 선택 모달을 열어 받은 뒤 서버 문의함으로 접수, 외부 통신이 막히면 안내 */
+  var pgReportTarget = null;
+  var pgReportReason = '';
+  var pgReportSending = false;
+
+  function pgReportBuildMessage(p, reason, detail) {
+    var message = '특강 삭제·신고 요청\n사유: ' + reason;
+    if (detail) message += '\n내용: ' + detail;
+    message += '\n제목: ' + (p.title || '')
       + (p.host ? '\n주최: ' + p.host : '')
       + (p.source_url ? '\n링크: ' + p.source_url : '');
-    if (typeof fetch !== 'function') { toast('여기서는 바로 전송이 안 돼요 · wellness_ratna@naver.com 으로 알려 주세요'); return; }
+    return message;
+  }
+
+  function pgReportSync() {
+    var send = $('rpSendBtn');
+    if (!send) return;
+    send.disabled = pgReportSending || !pgReportReason;
+    send.textContent = pgReportSending ? '보내는 중...' : '신고 보내기';
+  }
+
+  function pgReportClose() {
+    var backdrop = $('rpBackdrop');
+    if (!backdrop) return;
+    backdrop.classList.remove('open');
+    backdrop.setAttribute('aria-hidden', 'true');
+    pgReportSending = false;
+    pgReportTarget = null;
+    pgReportReason = '';
+  }
+
+  function pgReportOpen(p) {
+    var backdrop = $('rpBackdrop');
+    if (!backdrop || !p) return;
+    pgReportTarget = p;
+    pgReportReason = '';
+    pgReportSending = false;
+    var titleEl = $('rpTargetTitle');
+    if (titleEl) titleEl.textContent = p.title || '제목 없는 특강';
+    var metaEl = $('rpTargetMeta');
+    if (metaEl) {
+      var meta = [];
+      if (p.host || p.source) meta.push('주최 · ' + (p.host || p.source));
+      var when = pgDateText(p);
+      if (when) meta.push(when);
+      if (p.region) meta.push(p.region);
+      metaEl.textContent = meta.join(' · ');
+      metaEl.style.display = meta.length ? '' : 'none';
+    }
+    Array.prototype.forEach.call(backdrop.querySelectorAll('[data-rp-reason]'), function (b) {
+      b.setAttribute('aria-pressed', 'false');
+    });
+    var detail = $('rpDetailInput');
+    if (detail) detail.value = '';
+    var err = $('rpError');
+    if (err) err.textContent = '';
+    pgReportSync();
+    backdrop.classList.add('open');
+    backdrop.setAttribute('aria-hidden', 'false');
+  }
+
+  function pgReport(p, reason, detail) {
+    if (!p || !reason) return;
+    var errBox = $('rpError');
+    if (typeof fetch !== 'function') {
+      if (errBox) errBox.textContent = '여기서는 바로 전송이 안 돼요 · wellness_ratna@naver.com 으로 알려 주세요';
+      return;
+    }
+    pgReportSending = true;
+    pgReportSync();
+    if (errBox) errBox.textContent = '';
     fetch('https://yelli-license-api.vercel.app/api/inquiry', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ category: 'program_report', contact: '', message: message })
+      body: JSON.stringify({ category: 'program_report', contact: '', message: pgReportBuildMessage(p, reason, detail) })
     })
       .then(function (res) { return res.json().catch(function () { return { ok: false }; }); })
       .then(function (data) {
-        if (data && data.ok) toast('신고·삭제 요청을 접수했어요 · 확인하고 바로 내릴게요');
-        else toast((data && data.error) || '접수하지 못했어요 · wellness_ratna@naver.com 으로 알려 주세요');
+        if (data && data.ok) {
+          pgReportClose();
+          toast('신고 요청을 보냈어요. 확인 후 바로 반영할게요');
+        } else {
+          pgReportSending = false;
+          pgReportSync();
+          if (errBox) errBox.textContent = (data && data.error) || '접수하지 못했어요 · wellness_ratna@naver.com 으로 알려 주세요';
+        }
       })
-      .catch(function () { toast('여기서는 바로 전송이 안 돼요 · wellness_ratna@naver.com 으로 알려 주세요'); });
+      .catch(function () {
+        pgReportSending = false;
+        pgReportSync();
+        if (errBox) errBox.textContent = '여기서는 바로 전송이 안 돼요 · wellness_ratna@naver.com 으로 알려 주세요';
+      });
   }
+
+  (function bindPgReportModal() {
+    var backdrop = $('rpBackdrop');
+    if (!backdrop) return;
+    var reasonsBox = $('rpReasons');
+    if (reasonsBox) {
+      reasonsBox.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-rp-reason]');
+        if (!btn) return;
+        pgReportReason = btn.getAttribute('data-rp-reason') || '';
+        Array.prototype.forEach.call(reasonsBox.querySelectorAll('[data-rp-reason]'), function (b) {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        var err = $('rpError');
+        if (err) err.textContent = '';
+        pgReportSync();
+      });
+    }
+    var detail = $('rpDetailInput');
+    if (detail) {
+      detail.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter') return;
+        e.preventDefault();
+        var sendBtn = $('rpSendBtn');
+        if (sendBtn && !sendBtn.disabled) sendBtn.click();
+      });
+    }
+    var send = $('rpSendBtn');
+    if (send) {
+      send.addEventListener('click', function () {
+        if (!pgReportTarget || !pgReportReason || pgReportSending) return;
+        var note = detail ? String(detail.value || '').trim().replace(/\s+/g, ' ').slice(0, 120) : '';
+        pgReport(pgReportTarget, pgReportReason, note);
+      });
+    }
+    var closeBtn = $('rpClose');
+    if (closeBtn) closeBtn.addEventListener('click', pgReportClose);
+    var cancelBtn = $('rpCancelBtn');
+    if (cancelBtn) cancelBtn.addEventListener('click', pgReportClose);
+    backdrop.addEventListener('click', function (e) { if (e.target === backdrop) pgReportClose(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && backdrop.classList.contains('open')) pgReportClose();
+    });
+  })();
 
   if ($('pgList')) {
     $('pgList').addEventListener('click', function (e) {
@@ -10164,7 +10421,7 @@ setTimeout(recheckLicense, 600);
         var rid = rep.getAttribute('data-pg-report');
         var target = null;
         pgAll().forEach(function (p) { if (p.id === rid) target = p; });
-        pgReport(target);
+        pgReportOpen(target);
         return;
       }
       var b = e.target.closest('[data-pg-save]');
