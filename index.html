@@ -9006,7 +9006,9 @@ setTimeout(recheckLicense, 600);
     $('jobScope').addEventListener('click', function (e) {
       var b = e.target.closest('[data-scope]');
       if (!b) return;
-      jobState.scope = b.getAttribute('data-scope') || '';
+      var sv = b.getAttribute('data-scope') || '';
+      /* v74: 이미 고른 칩을 한 번 더 누르면 기본값(전체)으로 토글 해제 */
+      jobState.scope = (sv && jobState.scope === sv) ? '' : sv;
       jobScopeSync();
       jobRefreshFilterUI();
       jobRender();
@@ -9016,7 +9018,9 @@ setTimeout(recheckLicense, 600);
     $('jobKind').addEventListener('click', function (e) {
       var b = e.target.closest('[data-kind]');
       if (!b) return;
-      jobState.kind = b.getAttribute('data-kind') || '';
+      var kv = b.getAttribute('data-kind') || '';
+      /* v74: 이미 고른 칩을 한 번 더 누르면 기본값(전체)으로 토글 해제 */
+      jobState.kind = (kv && jobState.kind === kv) ? '' : kv;
       jobKindSync();
       jobRefreshFilterUI();
       jobRender();
@@ -9026,7 +9030,9 @@ setTimeout(recheckLicense, 600);
     $('jobSport').addEventListener('click', function (e) {
       var b = e.target.closest('[data-sport]');
       if (!b) return;
-      jobState.sport = b.getAttribute('data-sport') || '';
+      var pv = b.getAttribute('data-sport') || '';
+      /* v74: 이미 고른 칩을 한 번 더 누르면 기본값(종목 전체)으로 토글 해제 */
+      jobState.sport = (pv && jobState.sport === pv) ? '' : pv;
       jobSportSync();
       jobRender();
     });
@@ -9426,7 +9432,16 @@ setTimeout(recheckLicense, 600);
     $('pgCat').addEventListener('click', function (e) {
       var b = e.target.closest('[data-cat]');
       if (!b) return;
-      pgState.cat = b.getAttribute('data-cat') || '';
+      var c = b.getAttribute('data-cat') || '';
+      /* v74: '전체'를 누르면 종류·키워드·저장 필터를 모두 초기화해 전체 목록으로 되돌린다 */
+      if (!c) {
+        pgState.cat = '';
+        pgState.kw = '';
+        pgState.savedOnly = false;
+      } else {
+        /* 이미 고른 종류 칩을 한 번 더 누르면 '전체'로 토글 해제 */
+        pgState.cat = (pgState.cat === c) ? '' : c;
+      }
       pgRender();
     });
   }
