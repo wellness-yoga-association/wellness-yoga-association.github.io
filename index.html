@@ -11286,10 +11286,9 @@ setTimeout(recheckLicense, 600);
     return copied;
   }
 
+  /* navigator.clipboard 는 Pickle 미니앱 화면에서 동작하지 않아, 기존 문의 모달처럼
+     textarea 선택 + execCommand('copy') 로 복사하고 실패하면 글자를 선택해 준다. */
   function copyPlain(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
-    }
     return Promise.resolve(fallbackCopy(text));
   }
 
