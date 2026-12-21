@@ -547,8 +547,8 @@
       <h1 class="lock-title">AI 팀 룸</h1>
       <p class="lock-sub">수정님 전용 개인 공간이에요.<br>PIN을 입력하면 열려요.</p>
       <form id="lockForm" autocomplete="off">
-        <label class="sr-only" for="pinInput">PIN</label>
-        <input id="pinInput" type="password" inputmode="numeric" maxlength="32" placeholder="PIN" autocomplete="off" required>
+        <label class="sr-only" for="pinInput">비밀번호(PIN)</label>
+        <input id="pinInput" type="password" inputmode="text" maxlength="32" placeholder="비밀번호(PIN)" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
         <button id="lockSubmit" type="submit">잠금 해제</button>
       </form>
       <p id="lockError" class="lock-error" role="alert" aria-live="polite"></p>
