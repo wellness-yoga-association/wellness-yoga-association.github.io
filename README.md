@@ -41,7 +41,17 @@
 
 ## 업데이트 방법
 
-`index.html`을 고친 뒤 `sw.js`의 `CACHE` 값을 올리면(`-v7` → `-v8`) 기존 방문자 브라우저에도 새 버전이 바로 반영됩니다. 현재 `-v91`.
+`index.html`을 고친 뒤 `sw.js`의 `CACHE` 값을 올리면(`-v7` → `-v8`) 기존 방문자 브라우저에도 새 버전이 바로 반영됩니다. 현재 `-v95`.
+
+## 라잉 15종 삭제 · 교정 2종 (v95)
+
+- **라잉 삭제 15종**(`POSES`·`POS_MAP`·`SPRITE_TILE` 정리, 삭제 후 아사나 전체 **672종**): `야스티카아사나 (막대 자세)`(`yastikasana`) · `누운 고양이 소`(`supine-cat-cow`) · `발끝으로 마츠야아사나`(`matsyasana-on-toes`) · `숩타 아르다 고무카아사나 (다리 뻗기)`(`supta-ardha-gomukhasana-eka-pada`) · `숩타 트리비크라마아사나`(`supta-trivikramasana`) · `숩타 에카 부자 스와스티카아사나 A`(`supta-eka-bhuja-swastikasana-a`) · `숩타 아그니스탐바아사나 (누운 장작 자세)`(`supta-agnistambhasana`) · `드위 파다 칸다라아사나`(`dwi-pada-kandharasana`) · `드위 파다 칸다라아사나 변형`(`dwi-pada-kandharasana-variation`) · `카샤파아사나`(`kashyapasana`) · `우타나 파다아사나 (무릎 굽힘)`(`uttana-padasana-bent-knees`) · `에카 파다 우타나 파다아사나`(`eka-pada-uttana-padasana`) · `에카 파다 우타나 파다아사나 (무릎 굽힘 변형)`(`eka-pada-uttana-padasana-variation`) · `에카 파다 우타나 파다아사나 (팔 머리 위)`(`eka-pada-uttana-padasana-arms-overhead`) · `우르드바 프라사리타 파다아사나`(`urdhva-prasarita-padasana`).
+- **그림 교정 2종**
+  - `파르스바 다누라아사나`(`parsva-dhanurasana`, 사이드 라이잉 · `assets/sheet-backbend.jpg`): 옆으로 누워 두 무릎을 뒤로 접고 **양손으로 양발등을 각각 잡아** 가슴을 연 옆눕기 활 자세로 다시 그림(v91 타일 교체).
+  - `우타나 파다아사나`(`uttana-padasana`, 라잉 · `assets/sheet-core.jpg`): 정수리 바닥·등 아치·두 다리 45° 사선에 **두 팔을 뻗어 양손 합장(손바닥 붙임)**으로 동작과 그림체를 원본 옐리체 기준으로 다시 그림. cue를 `정수리 바닥·등 아치, 다리 45°·두 팔 뻗어 양손 합장`으로 맞춤.
+- **스프라이트 시트 재조립**: `sheet-core.jpg`(107→101) · `sheet-backbend.jpg`(99→96) · `sheet-hips.jpg`(105→100) 재조립. `sheet-fold.jpg`는 행 수 변화가 없어(14행 유지) 원본 유지(삭제 타일 1칸 미사용).
+- **아사나 전체 672종** (시팅 182 · 닐링 61 · 쪼그려앉기 35 · 스탠딩 157 · 프론 67 · 라잉 83 · 사이드 라이잉 16 · 암밸런스 53 · 역자세 18). 스프라이트 시트: seated 156 · standing 150 · core 101 · fold 69 · backbend 96 · hips 100.
+- `sw.js` `CACHE` `yelli-sequence-builder-v94` → **`v95`** (v92~v94 힐링케어 아로마 계산기·비야나 반다 위에 적용).
 
 ## 암밸런스·닐링·사이드 라이잉 일괄 정리 (v91)
 
