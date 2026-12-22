@@ -608,6 +608,295 @@
     z-index: 100;
     text-align: center;
   }
+
+  /* ---------- 사무실 / 채팅 뷰 전환 세그먼트 탭 ---------- */
+  .view-tabs {
+    display: flex;
+    gap: 3px;
+    margin: 0 12px 8px;
+    padding: 3px;
+    flex: 0 0 auto;
+    border-radius: 12px;
+    background: #EDE6D9;
+  }
+  .view-tab {
+    flex: 1;
+    height: 32px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: #6A6257;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .view-tab.active {
+    background: var(--paper);
+    color: var(--accent);
+    font-weight: 800;
+    box-shadow: 0 1px 3px rgba(44, 42, 37, 0.14);
+  }
+
+  /* ---------- 사무실 뷰 — 어두운 픽셀 오피스 ---------- */
+  .office-view {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: #1e2230;
+  }
+  .office-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0 0 2px;
+    -webkit-overflow-scrolling: touch;
+    background-color: #1e2230;
+    background-image:
+      radial-gradient(120% 46% at 50% 0%, rgba(255, 214, 150, 0.10), rgba(255, 214, 150, 0) 62%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='28'%3E%3Cpath d='M0 0h48M0 14h48M0 0v14M24 0v14M12 14v14M36 14v14' stroke='%23ffffff' stroke-opacity='0.05' stroke-width='1'/%3E%3C/svg%3E");
+    background-size: auto, 48px 28px;
+  }
+  .office-wall {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px 6px;
+  }
+  .office-plaque {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 10px;
+    border: 1px solid #2f2118;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #6B4B34, #513726);
+    box-shadow: 0 2px 0 #291c14;
+    color: #F4E8CE;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+  }
+  .office-neon {
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 10px 0 12px;
+    border: 2px solid rgba(140, 235, 255, 0.7);
+    border-radius: 7px;
+    background: rgba(16, 23, 38, 0.6);
+    color: #C8F5FF;
+    font-family: "Courier New", ui-monospace, monospace;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.24em;
+    text-shadow: 0 0 5px rgba(120, 225, 255, 0.95), 0 0 14px rgba(120, 225, 255, 0.55);
+    box-shadow: 0 0 10px rgba(120, 225, 255, 0.25), inset 0 0 7px rgba(120, 225, 255, 0.2);
+    animation: officeNeon 6s ease-in-out infinite;
+  }
+  @keyframes officeNeon {
+    0%, 92%, 100% { opacity: 1; }
+    94% { opacity: 0.72; }
+    96% { opacity: 0.95; }
+  }
+  .office-summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 30px;
+    margin: 0 12px 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(12, 16, 27, 0.55);
+    color: #C6D0E3;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .office-summary .osum { display: inline-flex; align-items: center; gap: 4px; }
+  .office-summary .osum b { color: #FFFFFF; font-weight: 800; }
+  .office-summary .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; }
+  .office-summary .dot.waiting { background: #E5534B; box-shadow: 0 0 6px rgba(229, 83, 75, 0.75); }
+  .office-summary .dot.doing { background: #EFC15A; box-shadow: 0 0 5px rgba(239, 193, 90, 0.5); }
+  .office-summary .dot.done { background: #6FCF97; }
+  .office-summary .sep { color: #46506B; }
+  .desk-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 0 12px;
+  }
+  .office-empty {
+    grid-column: 1 / -1;
+    padding: 24px 12px;
+    text-align: center;
+    color: #97A4BE;
+    font-size: 12.5px;
+    border: 1px dashed rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+  }
+  .desk-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 0;
+    padding: 7px 7px 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    background: linear-gradient(180deg, #2B3146, #242A3B);
+    box-shadow: 0 2px 0 #141824;
+    color: #E8ECF5;
+    font-family: inherit;
+    text-align: center;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+  }
+  .desk-card:active { transform: translateY(1px); box-shadow: 0 1px 0 #141824; }
+  .desk-card:focus-visible { outline: 2px solid #7CD8EC; outline-offset: 1px; }
+  .desk-bubble {
+    position: relative;
+    display: block;
+    height: 22px;
+    line-height: 22px;
+    max-width: 100%;
+    margin: 0 auto 5px;
+    padding: 0 5px;
+    border-radius: 6px;
+    background: #F4EFE3;
+    color: #2C2A25;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .desk-bubble::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -4px;
+    margin-left: -3px;
+    border: 3px solid transparent;
+    border-top-color: #F4EFE3;
+    border-bottom: 0;
+  }
+  .desk-card.st-waiting .desk-bubble { background: #FFE7E3; color: #7A231D; }
+  .desk-card.st-waiting .desk-bubble::after { border-top-color: #FFE7E3; }
+  .desk-card.st-doing .desk-bubble { background: #E7F6EC; color: #1F4A33; }
+  .desk-card.st-doing .desk-bubble::after { border-top-color: #E7F6EC; }
+  .desk-card.st-idle .desk-bubble { background: #DDE3EE; color: #4A5570; }
+  .desk-card.st-idle .desk-bubble::after { border-top-color: #DDE3EE; }
+  .desk-scene { display: block; width: 100%; }
+  .desk-svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .desk-name {
+    margin-top: 1px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #DCE3F0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .desk-name b { font-weight: 800; color: #FFFFFF; }
+  .desk-status {
+    position: absolute;
+    top: -4px;
+    right: -3px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #1E2230;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 1;
+    z-index: 2;
+  }
+  .desk-status.st-waiting { background: #E5534B; color: #FFFFFF; animation: officeBadgePulse 1.4s ease-in-out infinite; }
+  .desk-status.st-doing { background: #6FCF97; color: #12301F; }
+  .desk-status.st-done { background: #3C594C; color: #B9E3C9; }
+  .desk-status.st-idle { background: #3A4258; color: #97A4BE; }
+  @keyframes officeBadgePulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(229, 83, 75, 0.6); }
+    50% { box-shadow: 0 0 0 4px rgba(229, 83, 75, 0); }
+  }
+  .desk-svg .lamp-glow { opacity: 0.12; transition: opacity 0.2s; }
+  .desk-svg .lamp-beam { opacity: 0.05; transition: opacity 0.2s; }
+  .desk-svg .laptop-screen { fill: #33425E; }
+  .desk-svg .mug-steam { opacity: 0.2; }
+  .desk-card.st-waiting .lamp-glow { opacity: 0.95; animation: officeLamp 1.5s ease-in-out infinite; }
+  .desk-card.st-waiting .lamp-beam { opacity: 0.3; animation: officeLampBeam 1.5s ease-in-out infinite; }
+  .desk-card.st-doing .lamp-glow { opacity: 0.7; }
+  .desk-card.st-doing .lamp-beam { opacity: 0.2; }
+  .desk-card.st-doing .laptop-screen { fill: #79E3F2; animation: officeScreen 1.3s steps(2, end) infinite; }
+  .desk-card.st-done .lamp-glow { opacity: 0.4; }
+  .desk-card.st-done .lamp-beam { opacity: 0.1; }
+  .desk-card.st-done .laptop-screen { fill: #5E8C7A; }
+  .desk-card.st-idle .laptop-screen { fill: #2B3852; }
+  .desk-card.st-doing .mug-steam,
+  .desk-card.st-done .mug-steam { opacity: 0.3; animation: officeSteam 2.6s linear infinite; }
+  @keyframes officeLamp { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.7; } }
+  @keyframes officeLampBeam { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.18; } }
+  @keyframes officeScreen { 0%, 100% { opacity: 1; } 50% { opacity: 0.68; } }
+  @keyframes officeSteam { 0% { transform: translateY(0); opacity: 0.28; } 100% { transform: translateY(-4px); opacity: 0; } }
+  .office-cta {
+    display: block;
+    width: calc(100% - 24px);
+    height: 42px;
+    margin: 10px 12px 14px;
+    border: 1px solid #4E7396;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #374765, #2B3750);
+    box-shadow: 0 2px 0 #121825;
+    color: #EAF2FC;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .office-cta:active { transform: translateY(1px); box-shadow: 0 1px 0 #121825; }
+
+  /* 사무실 팀원 미니 시트 */
+  .os-head { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+  .os-avatar {
+    width: 42px; height: 42px; border-radius: 12px;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 17px; font-weight: 800; flex: 0 0 auto;
+  }
+  .os-role { font-size: 12px; color: var(--muted); margin-top: 1px; overflow-wrap: anywhere; }
+  .os-status-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11.5px; font-weight: 800; padding: 3px 10px;
+    border-radius: 999px; border: 1px solid transparent;
+  }
+  .os-status-pill.st-waiting { background: #FFE7E3; color: #7A231D; border-color: #F2CDC6; }
+  .os-status-pill.st-doing { background: var(--green-bg); color: var(--green-ink); border-color: var(--green-line); }
+  .os-status-pill.st-done { background: var(--blue-bg); color: var(--blue-ink); border-color: var(--blue-line); }
+  .os-status-pill.st-idle { background: var(--paper-soft); color: var(--muted); border-color: var(--line); }
+  .os-msg {
+    margin-top: 4px; background: var(--paper-soft); border: 1px solid var(--line-soft);
+    border-radius: 12px; padding: 10px 11px; max-height: 210px; overflow-y: auto;
+  }
+  .os-msg-meta { font-size: 11.5px; color: var(--muted); }
+  .os-msg-text {
+    margin-top: 4px; font-size: 12.5px; line-height: 1.62; color: var(--ink);
+    white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  .os-empty {
+    margin-top: 4px; background: var(--paper-soft); border: 1px dashed var(--line);
+    border-radius: 12px; padding: 14px 12px; text-align: center;
+    font-size: 12.5px; color: var(--muted);
+  }
+  #officeAssignBtn { margin-top: 14px; }
 </style>
 </head>
 <body>
@@ -639,6 +928,21 @@
         <button id="lockTopBtn" class="top-btn ghost" type="button">잠금</button>
       </div>
     </header>
+    <nav id="viewTabs" class="view-tabs" role="tablist" aria-label="화면 전환">
+      <button id="viewOfficeBtn" class="view-tab active" type="button" role="tab" data-view="office" aria-selected="true">사무실</button>
+      <button id="viewChatBtn" class="view-tab" type="button" role="tab" data-view="chat" aria-selected="false">채팅</button>
+    </nav>
+    <section id="officeView" class="office-view" aria-label="사무실">
+      <div id="officeScroll" class="office-scroll">
+        <div class="office-wall">
+          <span class="office-plaque">사무실</span>
+          <span class="office-neon" aria-label="WORK 네온사인">WORK</span>
+        </div>
+        <div id="officeSummary" class="office-summary" aria-live="polite"></div>
+        <div id="deskGrid" class="desk-grid"></div>
+        <button id="officeAllBtn" class="office-cta" type="button">채팅으로 전체 지시하기</button>
+      </div>
+    </section>
     <nav id="roomTabs" class="room-tabs" aria-label="방 선택"></nav>
     <main id="timelineWrap" class="timeline-wrap">
       <div id="promoCard" class="promo-card hidden"></div>
@@ -715,6 +1019,15 @@
     <button id="guideCopyBtn" class="primary-btn" type="button">안내문 복사</button>
   </section>
 
+  <!-- 사무실 팀원 미니 시트 -->
+  <section id="officeSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="officeSheetTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="officeSheetTitle">팀원</h2>
+      <button class="sheet-close" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div id="officeSheetBody"></div>
+  </section>
+
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 </div>
 
@@ -734,6 +1047,13 @@
   var MEMBER_COLORS = ['#5E7C64', '#8A6F4D', '#6B7C99', '#9A6B5C', '#7B6B8F', '#577A7A', '#8B7A4F', '#7A5E6E'];
   var STATUS_LABEL = { waiting: '대기', doing: '진행중', done: '완료' };
   var STATUS_ORDER = ['waiting', 'doing', 'done'];
+  var OFFICE_STATUS_LABEL = { waiting: '확인 필요', doing: '작업 중', done: '완료', idle: '대기 중' };
+  var OFFICE_BADGE = { waiting: '!', doing: '▶', done: '✓', idle: '·' };
+  var OFFICE_FALLBACK = [
+    { main: '#7B93B8', dark: '#3E526F', light: '#DCE7F5', accent: '#9FB9DD' },
+    { main: '#B98BA8', dark: '#6E4560', light: '#F2DCEA', accent: '#D9A9C7' },
+    { main: '#6FA8A0', dark: '#39615B', light: '#D5EDE9', accent: '#8FCBC2' }
+  ];
   function urlDefaultSender() {
     try {
       var as = new URLSearchParams(window.location.search).get('as');
@@ -796,6 +1116,10 @@
     promoOpen: true,
     selectedMentions: [],
     sender: urlDefaultSender(),
+    view: urlDefaultSender() === 'gpt' ? 'chat' : 'office',
+    officeMessages: [],
+    officeLoaded: false,
+    officeSheetMemberId: null,
     activeSheet: null,
     msgSheetId: null,
     deleteConfirmUntil: 0,
@@ -834,6 +1158,15 @@
   var toastTimer = 0;
   var ttsAutoBtn = $('#ttsAutoBtn');
   var micBtn = $('#micBtn');
+  var viewOfficeBtn = $('#viewOfficeBtn');
+  var viewChatBtn = $('#viewChatBtn');
+  var officeView = $('#officeView');
+  var officeSummary = $('#officeSummary');
+  var deskGrid = $('#deskGrid');
+  var officeAllBtn = $('#officeAllBtn');
+  var officeSheetBody = $('#officeSheetBody');
+  var officeSheetTitle = $('#officeSheetTitle');
+  var composerEl = document.querySelector('.composer');
 
   function toast(msg) {
     toastEl.textContent = msg;
@@ -1173,6 +1506,9 @@
     state.promo = null;
     state.rooms = [];
     state.members = [];
+    state.officeMessages = [];
+    state.officeLoaded = false;
+    state.officeSheetMemberId = null;
     state.selectedMentions = [];
     showLock(typeof message === 'string' ? message : '');
   }
@@ -1243,10 +1579,12 @@
     mainScreen.classList.remove('hidden');
     renderTtsAutoBtn();
     renderSenderRow();
+    applyView();
     refreshCurrent({ silent: true }).then(function (ok) {
       if (ok) {
         if (state.roomId === 'promo') timelineWrap.scrollTop = 0;
         else scrollBottom();
+        if (state.view === 'office') fetchOffice({ silent: true });
       }
     });
   }
@@ -1328,6 +1666,7 @@
     renderMentionRow();
     renderPromo();
     renderTimeline();
+    renderOffice();
   }
 
   function renderSenderRow() {
@@ -1474,6 +1813,309 @@
   function findMemberById(id) {
     for (var i = 0; i < state.members.length; i++) if (state.members[i].id === id) return state.members[i];
     return null;
+  }
+
+  // ------------------------------------------------------------ 사무실 뷰 (어두운 픽셀 오피스)
+  function officeAiMembers() {
+    return state.members.filter(function (m) { return m.active !== false && m.kind !== 'human'; });
+  }
+  function officeThemeFor(member) {
+    var id = String(member.id || '');
+    var name = String(member.name || '');
+    var mention = String(member.mention || '');
+    if (id === 'm_ratna' || name === '라트나' || mention === '라트나') return { role: '총괄·일정', main: '#7FAE88', dark: '#3F654B', light: '#DCEEDD', accent: '#A9D8A4' };
+    if (id === 'm_yelli' || name === '옐리 피클' || mention === '옐리 피클') return { role: '옐리노트·교재', main: '#D98B5F', dark: '#8A492B', light: '#F8D8C2', accent: '#F4B183' };
+    if (id === 'm_muse' || name === '뮤즈' || mention === '뮤즈') return { role: '홍보·특강', main: '#9C8BD8', dark: '#54438B', light: '#E3DBF8', accent: '#C2B3F5' };
+    if (id === 'm_gpt4' || name.toUpperCase() === 'GPT' || mention.toUpperCase() === 'GPT') return { role: '기획·아이디어', main: '#5DB8D6', dark: '#276880', light: '#D3EEF7', accent: '#8BE0F0' };
+    if (id === 'm_bird' || name === '버드' || mention === '버드') return { role: '보조·메모', main: '#E6BF58', dark: '#8C6824', light: '#F8E8B4', accent: '#F6C95E' };
+    var idx = 0;
+    for (var i = 0; i < state.members.length; i++) { if (state.members[i].id === member.id) { idx = i; break; } }
+    var fb = OFFICE_FALLBACK[idx % OFFICE_FALLBACK.length];
+    return { role: officeRoleFallback(member), main: fb.main, dark: fb.dark, light: fb.light, accent: fb.accent };
+  }
+  function officeRoleFallback(member) {
+    var role = String(member.role || '').trim();
+    if (role && !/^(AI|AI 어시스턴트|AI · (OpenAI|Meta|옐리)|사람)$/i.test(role)) return clipText(role.replace(/^AI\s*·\s*/i, ''), 10);
+    var bio = String(member.bio || '').trim();
+    if (bio) {
+      var first = bio.split(/[·,|/]/)[0].trim();
+      if (first) return clipText(first, 10);
+    }
+    return '팀원';
+  }
+  function clipText(s, max) {
+    var arr = Array.from(String(s || ''));
+    if (arr.length <= max) return arr.join('');
+    return arr.slice(0, max).join('').replace(/[\s.,;:!?~\-]+$/, '') + '…';
+  }
+  function officeFindRelated(member) {
+    var list = state.officeMessages || [];
+    var best = null;
+    var bestAt = -Infinity;
+    for (var i = 0; i < list.length; i++) {
+      var m = list[i];
+      if (!m) continue;
+      var related = m.senderId === member.id || m.senderName === member.name;
+      if (!related && m.mentions && m.mentions.length) {
+        for (var j = 0; j < m.mentions.length; j++) {
+          var mm = m.mentions[j];
+          if (!mm) continue;
+          if (mm.id === member.id || mm.name === member.mention || mm.name === member.name) { related = true; break; }
+        }
+      }
+      if (!related) continue;
+      var t = Date.parse(m.createdAt);
+      if (isNaN(t)) t = i;
+      if (t >= bestAt) { bestAt = t; best = m; }
+    }
+    return best;
+  }
+  function officeMemberInfo(member) {
+    var msg = officeFindRelated(member);
+    var status = 'idle';
+    if (msg) status = (msg.status === 'doing' || msg.status === 'done' || msg.status === 'waiting') ? msg.status : 'waiting';
+    return { msg: msg, status: status };
+  }
+  function officeSnippet(text) {
+    var s = String(text || '');
+    s = s.replace(/```[\s\S]*?```/g, ' ');
+    s = s.split(/\r?\n/)[0] || '';
+    s = s.replace(/^[#>\-*\s]+/, '');
+    s = s.replace(/^\[([^\]]+)\]\s*/, '$1 ');
+    s = s.replace(/[*_`~]/g, '').replace(/\s+/g, ' ').trim();
+    return s;
+  }
+  function officeBubbleText(info) {
+    if (!info.msg) return '대기 중';
+    var line = officeSnippet(info.msg.text);
+    if (!line) return info.status === 'waiting' ? '확인 필요해요!' : (info.status === 'doing' ? '작업 중…' : '완료 · 대기 중');
+    return clipText(line, 13);
+  }
+  function officeRobotSvg(theme, status) {
+    var st = status || 'idle';
+    var eyes;
+    if (st === 'waiting') {
+      eyes = '<rect x="60" y="22" width="9" height="11" rx="1" fill="#1C2230"/>'
+           + '<rect x="91" y="22" width="9" height="11" rx="1" fill="#1C2230"/>';
+    } else if (st === 'done') {
+      eyes = '<rect x="60" y="28" width="9" height="3" fill="#1C2230"/>'
+           + '<rect x="91" y="28" width="9" height="3" fill="#1C2230"/>';
+    } else if (st === 'doing') {
+      eyes = '<rect x="60" y="24" width="9" height="8" rx="1" fill="#1C2230"/>'
+           + '<rect x="91" y="24" width="9" height="8" rx="1" fill="#1C2230"/>'
+           + '<rect x="60" y="24" width="9" height="3" fill="' + theme.accent + '"/>'
+           + '<rect x="91" y="24" width="9" height="3" fill="' + theme.accent + '"/>';
+    } else {
+      eyes = '<rect x="61" y="25" width="7" height="8" rx="1" fill="#1C2230"/>'
+           + '<rect x="92" y="25" width="7" height="8" rx="1" fill="#1C2230"/>';
+    }
+    var mouth = st === 'waiting'
+      ? '<rect x="77" y="33" width="6" height="5" fill="#1C2230"/>'
+      : (st === 'done'
+        ? '<rect x="74" y="35" width="12" height="2" fill="' + theme.dark + '"/>'
+        : '<rect x="75" y="35" width="10" height="2" fill="' + theme.dark + '"/>');
+    return '<svg class="desk-svg" viewBox="0 0 160 116" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true">'
+      + '<polygon class="lamp-beam" points="133,48 155,48 160,88 128,88" fill="#FFD98A"/>'
+      + '<circle class="lamp-glow" cx="144" cy="50" r="20" fill="#FFD98A"/>'
+      + '<rect x="4" y="112" width="152" height="3" fill="#0F131E" opacity="0.55"/>'
+      + '<rect class="mug-steam" x="19" y="72" width="2" height="4" fill="#FFFFFF"/>'
+      + '<rect class="mug-steam" x="23" y="73" width="2" height="4" fill="#FFFFFF"/>'
+      + '<path d="M27 81h3v4h-3" fill="none" stroke="#E7DFD1" stroke-width="1.5"/>'
+      + '<rect x="16" y="78" width="11" height="9" fill="#E7DFD1"/>'
+      + '<rect x="16" y="78" width="11" height="2" fill="#B07A55"/>'
+      + '<rect x="78" y="3" width="4" height="7" fill="' + theme.dark + '"/>'
+      + '<rect x="75" y="0" width="10" height="3" fill="' + theme.accent + '"/>'
+      + '<rect x="40" y="22" width="6" height="13" fill="' + theme.dark + '"/>'
+      + '<rect x="114" y="22" width="6" height="13" fill="' + theme.dark + '"/>'
+      + '<rect x="45" y="8" width="70" height="40" fill="' + theme.dark + '"/>'
+      + '<rect x="48" y="11" width="64" height="34" fill="' + theme.main + '"/>'
+      + '<rect x="55" y="18" width="50" height="22" fill="' + theme.light + '"/>'
+      + eyes + mouth
+      + '<rect x="52" y="46" width="56" height="42" fill="' + theme.dark + '"/>'
+      + '<rect x="55" y="46" width="50" height="40" fill="' + theme.main + '"/>'
+      + '<rect x="34" y="52" width="16" height="28" fill="' + theme.dark + '"/>'
+      + '<rect x="36" y="54" width="12" height="24" fill="' + theme.main + '"/>'
+      + '<rect x="110" y="52" width="16" height="28" fill="' + theme.dark + '"/>'
+      + '<rect x="112" y="54" width="12" height="24" fill="' + theme.main + '"/>'
+      + '<rect x="58" y="58" width="44" height="27" fill="#172033"/>'
+      + '<rect class="laptop-screen" x="61" y="61" width="38" height="20" fill="#33425E"/>'
+      + '<rect x="64" y="64" width="12" height="2" fill="#FFFFFF" opacity="0.28"/>'
+      + '<rect x="54" y="85" width="52" height="4" fill="#9AA3B5"/>'
+      + '<rect x="6" y="88" width="148" height="6" fill="#8A6A4F"/>'
+      + '<rect x="6" y="88" width="148" height="2" fill="#A5825F"/>'
+      + '<rect x="6" y="94" width="148" height="8" fill="#5E4534"/>'
+      + '<rect x="12" y="102" width="8" height="12" fill="#4A3629"/>'
+      + '<rect x="140" y="102" width="8" height="12" fill="#4A3629"/>'
+      + '<rect x="143" y="46" width="3" height="42" fill="#7C8598"/>'
+      + '<rect x="136" y="86" width="17" height="4" fill="#596173"/>'
+      + '<rect x="134" y="38" width="22" height="4" fill="#F2CE7C"/>'
+      + '<rect x="132" y="42" width="26" height="4" fill="#E9BE66"/>'
+      + '<rect x="132" y="46" width="26" height="3" fill="#D9A95A"/>'
+    + '</svg>';
+  }
+  function officeDeskCard(member) {
+    var theme = officeThemeFor(member);
+    var info = officeMemberInfo(member);
+    var st = info.status;
+    var label = OFFICE_STATUS_LABEL[st] || '대기 중';
+    var bubbleText = officeBubbleText(info);
+    var card = el('button', 'desk-card st-' + st);
+    card.type = 'button';
+    card.dataset.memberId = member.id;
+    card.dataset.status = st;
+    card.setAttribute('aria-label', member.name + ' · ' + theme.role + ' · ' + label + ' — 눌러서 최근 메시지 보기');
+    var bubble = el('span', 'desk-bubble', bubbleText);
+    bubble.title = bubbleText;
+    card.appendChild(bubble);
+    var badge = el('span', 'desk-status st-' + st, OFFICE_BADGE[st] || '·');
+    badge.setAttribute('aria-hidden', 'true');
+    card.appendChild(badge);
+    var scene = el('span', 'desk-scene');
+    scene.innerHTML = officeRobotSvg(theme, st);
+    card.appendChild(scene);
+    var name = el('span', 'desk-name');
+    name.appendChild(el('b', '', member.name));
+    name.appendChild(document.createTextNode(' · ' + theme.role));
+    name.title = member.name + ' · ' + theme.role;
+    card.appendChild(name);
+    card.addEventListener('click', function () { openOfficeSheet(member.id); });
+    return card;
+  }
+  function renderOffice() {
+    if (!deskGrid) return;
+    var list = officeAiMembers();
+    deskGrid.innerHTML = '';
+    var counts = { waiting: 0, doing: 0, done: 0 };
+    list.forEach(function (member) {
+      var info = officeMemberInfo(member);
+      if (info.status === 'waiting') counts.waiting += 1;
+      else if (info.status === 'doing') counts.doing += 1;
+      else counts.done += 1;
+      deskGrid.appendChild(officeDeskCard(member));
+    });
+    if (!list.length) deskGrid.appendChild(el('div', 'office-empty', '아직 표시할 AI 팀원이 없어요.'));
+    officeSummary.innerHTML = '';
+    function addSum(kind, text, n) {
+      var s = el('span', 'osum');
+      var d = el('span', 'dot ' + kind);
+      d.setAttribute('aria-hidden', 'true');
+      s.appendChild(d);
+      s.appendChild(document.createTextNode(text + ' '));
+      s.appendChild(el('b', '', String(n)));
+      officeSummary.appendChild(s);
+    }
+    addSum('waiting', '확인 필요', counts.waiting);
+    officeSummary.appendChild(el('span', 'sep', ' · '));
+    addSum('doing', '작업 중', counts.doing);
+    officeSummary.appendChild(el('span', 'sep', ' · '));
+    addSum('done', '완료', counts.done);
+  }
+  function fetchOffice(opts) {
+    opts = opts || {};
+    if (!state.token) return Promise.resolve(false);
+    return teamGet('?limit=100')
+      .then(function (data) {
+        if (Array.isArray(data.rooms)) state.rooms = data.rooms;
+        if (Array.isArray(data.members)) state.members = data.members;
+        state.officeMessages = Array.isArray(data.messages) ? data.messages : [];
+        state.officeLoaded = true;
+        renderOffice();
+        if (!opts.silent) toast('새로고침했어요');
+        return true;
+      })
+      .catch(function (err) {
+        if (err && err.status === 401) { lockExpired(); return false; }
+        if (!opts.silent) toast('새로고침하지 못했어요');
+        return false;
+      });
+  }
+  function applyView() {
+    var chat = state.view === 'chat';
+    roomTabs.classList.toggle('hidden', !chat);
+    timelineWrap.classList.toggle('hidden', !chat);
+    composerEl.classList.toggle('hidden', !chat);
+    officeView.classList.toggle('hidden', chat);
+    viewOfficeBtn.classList.toggle('active', !chat);
+    viewChatBtn.classList.toggle('active', chat);
+    viewOfficeBtn.setAttribute('aria-selected', !chat ? 'true' : 'false');
+    viewChatBtn.setAttribute('aria-selected', chat ? 'true' : 'false');
+  }
+  function setView(v) {
+    var next = v === 'chat' ? 'chat' : 'office';
+    var changed = state.view !== next;
+    state.view = next;
+    applyView();
+    if (next === 'office') {
+      renderOffice();
+      if (state.token && changed) fetchOffice({ silent: true });
+    } else {
+      scrollBottom();
+      if (changed && state.token && !state.messages.length && !state.loadingRoom) refreshCurrent({ silent: true });
+    }
+  }
+  function openOfficeSheet(memberId) {
+    state.officeSheetMemberId = memberId;
+    renderOfficeSheet();
+    openSheet('officeSheet');
+  }
+  function renderOfficeSheet() {
+    var member = findMemberById(state.officeSheetMemberId);
+    officeSheetBody.innerHTML = '';
+    if (!member) {
+      officeSheetTitle.textContent = '팀원';
+      officeSheetBody.appendChild(el('p', 'sheet-desc', '팀원 정보를 찾을 수 없어요.'));
+      return;
+    }
+    var theme = officeThemeFor(member);
+    var info = officeMemberInfo(member);
+    var st = info.status;
+    officeSheetTitle.textContent = member.name;
+
+    var head = el('div', 'os-head');
+    var av = el('span', 'os-avatar', initialOf(member.name));
+    av.style.background = theme.dark;
+    head.appendChild(av);
+    var who = el('div');
+    who.appendChild(el('div', 'member-name', member.name));
+    who.appendChild(el('div', 'os-role', theme.role + (member.mention ? ' · @' + member.mention : '')));
+    head.appendChild(who);
+    officeSheetBody.appendChild(head);
+
+    officeSheetBody.appendChild(el('div', 'field-label', '현재 상태'));
+    var pill = el('span', 'os-status-pill st-' + st, (st === 'waiting' ? '! ' : '') + (OFFICE_STATUS_LABEL[st] || '대기 중'));
+    officeSheetBody.appendChild(pill);
+
+    officeSheetBody.appendChild(el('div', 'field-label', '최근 메시지'));
+    if (info.msg) {
+      var box = el('div', 'os-msg');
+      box.appendChild(el('div', 'os-msg-meta', (info.msg.senderName || '') + ' · ' + fmtMsgTime(info.msg.createdAt) + ' · ' + (STATUS_LABEL[info.msg.status] || '대기')));
+      box.appendChild(el('div', 'os-msg-text', info.msg.text || ''));
+      officeSheetBody.appendChild(box);
+    } else {
+      officeSheetBody.appendChild(el('div', 'os-empty', '아직 주고받은 메시지가 없어요.'));
+    }
+
+    var assign = el('button', 'primary-btn', '💬 이 팀원에게 지시하기');
+    assign.type = 'button';
+    assign.id = 'officeAssignBtn';
+    assign.addEventListener('click', function () { assignToMember(member.id); });
+    officeSheetBody.appendChild(assign);
+  }
+  function assignToMember(memberId) {
+    var member = findMemberById(memberId);
+    if (!member) return;
+    closeSheets();
+    state.selectedMentions = [member.id];
+    setView('chat');
+    renderMentionRow();
+    try { messageInput.focus(); } catch (e) {}
+  }
+  function assignToAll() {
+    var ids = officeAiMembers().map(function (m) { return m.id; });
+    state.selectedMentions = ids.slice();
+    setView('chat');
+    renderMentionRow();
+    try { messageInput.focus(); } catch (e) {}
   }
 
   function buildMessage(m) {
@@ -1894,7 +2536,7 @@
   // ------------------------------------------------------------ 시트 공통
   function openSheet(id) {
     sheetBackdrop.classList.remove('hidden');
-    ['msgSheet', 'membersSheet', 'guideSheet'].forEach(function (sid) {
+    ['msgSheet', 'membersSheet', 'guideSheet', 'officeSheet'].forEach(function (sid) {
       var node = document.getElementById(sid);
       if (sid === id) node.classList.remove('hidden');
       else node.classList.add('hidden');
@@ -1903,7 +2545,7 @@
   }
   function closeSheets() {
     sheetBackdrop.classList.add('hidden');
-    ['msgSheet', 'membersSheet', 'guideSheet'].forEach(function (sid) {
+    ['msgSheet', 'membersSheet', 'guideSheet', 'officeSheet'].forEach(function (sid) {
       document.getElementById(sid).classList.add('hidden');
     });
     state.activeSheet = null;
@@ -2002,15 +2644,22 @@
       });
   }
 
-  // ------------------------------------------------------------ 상단 버튼
-  $('#refreshBtn').addEventListener('click', function () { refreshCurrent({ silent: false }); });
+  // ------------------------------------------------------------ 상단 버튼 · 뷰 전환
+  $('#refreshBtn').addEventListener('click', function () {
+    if (state.view === 'office') fetchOffice({ silent: false });
+    else refreshCurrent({ silent: false });
+  });
   $('#membersBtn').addEventListener('click', openMembersSheet);
   $('#guideBtn').addEventListener('click', openGuideSheet);
   $('#lockTopBtn').addEventListener('click', function () { lock(); });
+  viewOfficeBtn.addEventListener('click', function () { setView('office'); });
+  viewChatBtn.addEventListener('click', function () { setView('chat'); });
+  officeAllBtn.addEventListener('click', assignToAll);
 
   // ------------------------------------------------------------ 자동 새로고침
   setInterval(function () {
     if (!state.token || document.hidden || state.activeSheet || state.busy || state.loadingRoom) return;
+    if (state.view === 'office') { fetchOffice({ silent: true }); return; }
     if (!$('#messageInput').value) refreshCurrent({ silent: true });
   }, 15000);
 
@@ -2018,6 +2667,8 @@
   function boot() {
     renderTtsAutoBtn();
     renderSenderRow();
+    applyView();
+    renderOffice();
     if (state.token) {
       lockScreen.classList.add('hidden');
       mainScreen.classList.remove('hidden');
