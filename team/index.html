@@ -687,7 +687,7 @@
   }
 
   var state = {
-    token: sessionStorage.getItem(SESSION_KEY) || '',
+    token: localStorage.getItem(SESSION_KEY) || '',
     rooms: [],
     members: [],
     roomId: localStorage.getItem(ROOM_KEY) || 'general',
@@ -770,15 +770,18 @@
     lockSubmit.textContent = '잠금 해제';
     setTimeout(function () { try { pinInput.focus(); } catch (e) {} }, 60);
   }
-  function lock() {
+  function lock(message) {
     state.token = '';
-    sessionStorage.removeItem(SESSION_KEY);
+    localStorage.removeItem(SESSION_KEY);
     state.messages = [];
     state.promo = null;
     state.rooms = [];
     state.members = [];
     state.selectedMentions = [];
-    showLock('');
+    showLock(typeof message === 'string' ? message : '');
+  }
+  function lockExpired() {
+    lock('로그인이 만료됐어요. PIN을 다시 입력해 주세요.');
   }
   lockForm.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -791,7 +794,7 @@
       .then(function (data) {
         if (!data || !data.token) throw new Error('로그인에 실패했어요.');
         state.token = data.token;
-        sessionStorage.setItem(SESSION_KEY, data.token);
+        localStorage.setItem(SESSION_KEY, data.token);
         pinInput.value = '';
         enterMain();
       })
@@ -850,7 +853,7 @@
         return true;
       })
       .catch(function (err) {
-        if (err && err.status === 401) { lock(); return false; }
+        if (err && err.status === 401) { lockExpired(); return false; }
         if (!opts.silent) toast('새로고침하지 못했어요');
         return true;
       });
@@ -877,7 +880,7 @@
       })
       .catch(function (err) {
         state.loadingRoom = false;
-        if (err && err.status === 401) { lock(); return; }
+        if (err && err.status === 401) { lockExpired(); return; }
         toast('방을 불러오지 못했어요');
         renderTimeline();
       });
@@ -1116,7 +1119,7 @@
         return refreshCurrent({ silent: true });
       })
       .catch(function (err) {
-        if (err && err.status === 401) { lock(); return; }
+        if (err && err.status === 401) { lockExpired(); return; }
         toast((err && err.message) || '상태를 바꾸지 못했어요');
       });
   }
@@ -1128,7 +1131,7 @@
         return refreshCurrent({ silent: true });
       })
       .catch(function (err) {
-        if (err && err.status === 401) { lock(); return; }
+        if (err && err.status === 401) { lockExpired(); return; }
         toast((err && err.message) || '삭제하지 못했어요');
       });
   }
@@ -1297,7 +1300,7 @@
         .catch(function (err2) {
           saveBtn.disabled = false;
           saveBtn.textContent = '저장';
-          if (err2 && err2.status === 401) { lock(); return; }
+          if (err2 && err2.status === 401) { lockExpired(); return; }
           err.textContent = (err2 && err2.message) || '팀원을 저장하지 못했어요.';
         });
     });
@@ -1318,7 +1321,7 @@
         toast('팀원을 삭제했어요');
       })
       .catch(function (err) {
-        if (err && err.status === 401) { lock(); return; }
+        if (err && err.status === 401) { lockExpired(); return; }
         toast((err && err.message) || '팀원을 삭제하지 못했어요');
       });
   }
@@ -1505,7 +1508,7 @@
         return refreshCurrent({ silent: true, scrollTo: 'bottom' });
       })
       .catch(function (err) {
-        if (err && err.status === 401) { lock(); return; }
+        if (err && err.status === 401) { lockExpired(); return; }
         toast((err && err.message) || '보내지 못했어요. 잠시 뒤 다시 시도해 주세요.');
       })
       .then(function () {
@@ -1519,7 +1522,7 @@
   $('#refreshBtn').addEventListener('click', function () { refreshCurrent({ silent: false }); });
   $('#membersBtn').addEventListener('click', openMembersSheet);
   $('#guideBtn').addEventListener('click', openGuideSheet);
-  $('#lockTopBtn').addEventListener('click', lock);
+  $('#lockTopBtn').addEventListener('click', function () { lock(); });
 
   // ------------------------------------------------------------ 자동 새로고침
   setInterval(function () {
