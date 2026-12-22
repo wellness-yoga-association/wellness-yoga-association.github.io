@@ -849,11 +849,22 @@
   @keyframes officeLampBeam { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.18; } }
   @keyframes officeScreen { 0%, 100% { opacity: 1; } 50% { opacity: 0.68; } }
   @keyframes officeSteam { 0% { transform: translateY(0); opacity: 0.28; } 100% { transform: translateY(-4px); opacity: 0; } }
-  .office-cta {
-    display: block;
-    width: calc(100% - 24px);
-    height: 42px;
+  .office-cta-row {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
     margin: 10px 12px 14px;
+  }
+  .office-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    height: 42px;
+    margin: 0;
+    padding: 0 6px;
     border: 1px solid #4E7396;
     border-radius: 10px;
     background: linear-gradient(180deg, #374765, #2B3750);
@@ -862,6 +873,14 @@
     font-size: 13px;
     font-weight: 800;
     letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .office-cta.voice {
+    border-color: #7CD8EC;
+    background: linear-gradient(180deg, #3E6382, #2E4C66);
+    color: #F2FBFF;
+    box-shadow: 0 2px 0 #121825, 0 0 10px rgba(124, 216, 236, 0.22);
   }
   .office-cta:active { transform: translateY(1px); box-shadow: 0 1px 0 #121825; }
 
@@ -896,7 +915,27 @@
     border-radius: 12px; padding: 14px 12px; text-align: center;
     font-size: 12.5px; color: var(--muted);
   }
-  #officeAssignBtn { margin-top: 14px; }
+  .office-sheet-actions {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .office-sheet-actions .primary-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    margin-top: 0;
+    padding: 0 6px;
+    font-size: 12.5px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .office-sheet-actions .primary-btn.voice {
+    background: #3F5F4B;
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.28);
+  }
+  #officeAssignBtn { margin-top: 0; }
 </style>
 </head>
 <body>
@@ -940,7 +979,10 @@
         </div>
         <div id="officeSummary" class="office-summary" aria-live="polite"></div>
         <div id="deskGrid" class="desk-grid"></div>
-        <button id="officeAllBtn" class="office-cta" type="button">채팅으로 전체 지시하기</button>
+        <div class="office-cta-row">
+          <button id="officeVoiceAllBtn" class="office-cta voice" type="button">🎤 말로 전체 지시</button>
+          <button id="officeAllBtn" class="office-cta" type="button">채팅으로 전체 지시</button>
+        </div>
       </div>
     </section>
     <nav id="roomTabs" class="room-tabs" aria-label="방 선택"></nav>
@@ -1164,6 +1206,7 @@
   var officeSummary = $('#officeSummary');
   var deskGrid = $('#deskGrid');
   var officeAllBtn = $('#officeAllBtn');
+  var officeVoiceAllBtn = $('#officeVoiceAllBtn');
   var officeSheetBody = $('#officeSheetBody');
   var officeSheetTitle = $('#officeSheetTitle');
   var composerEl = document.querySelector('.composer');
@@ -1183,6 +1226,7 @@
   var micBaseText = '';
   var micFinalText = '';
   var micInterimText = '';
+  var micMentionKey = '';
   var micStopTimer = 0;
   var speakToken = 0;
   var speakFallbackTimer = 0;
@@ -1372,6 +1416,8 @@
         micInterimText = interimText;
         messageInput.value = joinSpeechText(micBaseText, micFinalText, micInterimText);
         autoGrow();
+        var spoken = String(finalText || '') + (interimText ? ' ' + String(interimText) : '');
+        applyVoiceMentionDetection(spoken);
       };
       micRecognition.onerror = function (ev) {
         micEnded(ev && ev.error ? String(ev.error) : 'error');
@@ -1392,6 +1438,7 @@
     autoGrow();
     var got = (micFinalText || '').trim();
     micBaseText = ''; micFinalText = ''; micInterimText = '';
+    micMentionKey = '';
     if (err === 'not-allowed' || err === 'service-not-allowed') {
       toast('마이크 권한이 없어요. 브라우저 설정에서 마이크를 허용해 주세요.');
     } else if (err === 'no-speech') {
@@ -1414,6 +1461,7 @@
     micBaseText = messageInput.value;
     micFinalText = '';
     micInterimText = '';
+    micMentionKey = '';
     micStopping = false;
     try {
       rec.start();
@@ -1442,6 +1490,7 @@
     micListening = false;
     micStopping = false;
     micBaseText = ''; micFinalText = ''; micInterimText = '';
+    micMentionKey = '';
     try { if (micRecognition) micRecognition.abort(); } catch (e) {}
     setMicUi();
   }
@@ -1450,6 +1499,126 @@
     if (micListening) stopListening();
     else startListening();
   });
+
+  // 음성 인식 결과에서 팀원 호칭을 감지해 @멘션을 자동 선택
+  var VOICE_MENTION_BUILTINS = [
+    { target: '라트나', alias: '라트나야', vocative: true },
+    { target: '라트나', alias: '라트나', vocative: false },
+    { target: '뮤즈', alias: '뮤즈야', vocative: true },
+    { target: '뮤즈', alias: '뮤즈', vocative: false },
+    { target: '옐리 피클', alias: '옐리 피클아', vocative: true },
+    { target: '옐리 피클', alias: '옐리피클아', vocative: true },
+    { target: '옐리 피클', alias: '옐리 피클', vocative: false },
+    { target: '옐리 피클', alias: '옐리피클', vocative: false },
+    { target: '옐리 피클', alias: '옐리야', vocative: true },
+    { target: 'GPT', alias: 'GPT야', vocative: true },
+    { target: 'GPT', alias: '지피티야', vocative: true },
+    { target: 'GPT', alias: '지피티', vocative: false },
+    { target: 'GPT', alias: '모아야', vocative: true },
+    { target: 'GPT', alias: '모아', vocative: false },
+    { target: 'GPT', alias: 'GPT', vocative: false },
+    { target: '버드', alias: '버드야', vocative: true },
+    { target: '버드', alias: '버드', vocative: false }
+  ];
+  function voiceNormText(s) {
+    return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+  function voiceNormKey(s) {
+    return String(s || '').toLowerCase().replace(/\s+/g, '');
+  }
+  function voiceEscapeRe(s) {
+    return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+  function voiceAliasSource(alias, vocative) {
+    var a = voiceNormText(alias);
+    if (vocative && /[야아]$/.test(a) && a.length > 1) {
+      var head = a.slice(0, -1).trim().split(' ').map(voiceEscapeRe).join('\\s*');
+      return head + '\\s*' + voiceEscapeRe(a.slice(-1));
+    }
+    return a.split(' ').map(voiceEscapeRe).join('\\s*');
+  }
+  function buildVoiceMentionRules() {
+    var rules = [];
+    var seen = {};
+    function add(alias, target, vocative) {
+      var a = voiceNormText(alias);
+      var key = a + '|' + voiceNormKey(target) + '|' + (vocative ? 'v' : 'b');
+      if (!a || seen[key]) return;
+      seen[key] = true;
+      rules.push({ alias: a, target: target, vocative: !!vocative });
+    }
+    VOICE_MENTION_BUILTINS.forEach(function (r) { add(r.alias, r.target, r.vocative); });
+    activeAiMembers().forEach(function (m) {
+      var target = m.mention || m.name;
+      [m.name, m.mention].forEach(function (n) {
+        var base = voiceNormText(n);
+        if (!base) return;
+        add(base, target, false);
+        add(base + '야', target, true);
+        add(base + '아', target, true);
+        var compact = base.replace(/\s+/g, '');
+        if (compact !== base) {
+          add(compact, target, false);
+          add(compact + '야', target, true);
+          add(compact + '아', target, true);
+        }
+      });
+    });
+    return rules;
+  }
+  function detectVoiceMentions(text) {
+    var s = voiceNormText(text);
+    var out = { all: false, targets: [] };
+    if (!s) return out;
+    var hit = {};
+    buildVoiceMentionRules().forEach(function (r) {
+      var src = voiceAliasSource(r.alias, r.vocative);
+      var re = new RegExp('(?:^|[^가-힣a-z0-9])' + src + (r.vocative ? '' : '(?![가-힣a-z0-9])'));
+      if (!re.test(s)) return;
+      var k = voiceNormKey(r.target);
+      if (!hit[k]) { hit[k] = true; out.targets.push(r.target); }
+    });
+    if (/(?:^|[,.!?~]\s*)\s*(?:얘들아|다들|모두야|모두|전체야|전체요|전체)(?=[\s,!?~.]|$)/.test(s)) out.all = true;
+    return out;
+  }
+  function findAiMemberForVoiceTarget(target) {
+    var key = voiceNormKey(target);
+    var list = activeAiMembers();
+    for (var i = 0; i < list.length; i++) {
+      if (voiceNormKey(list[i].mention || '') === key || voiceNormKey(list[i].name || '') === key) return list[i];
+    }
+    return null;
+  }
+  function applyVoiceMentionDetection(spokenText) {
+    var det = detectVoiceMentions(spokenText);
+    var ids = [];
+    if (det.targets.length) {
+      det.targets.forEach(function (t) {
+        var m = findAiMemberForVoiceTarget(t);
+        if (m && ids.indexOf(m.id) < 0) ids.push(m.id);
+      });
+    } else if (det.all) {
+      ids = activeAiMembers().map(function (m) { return m.id; });
+    }
+    if (!ids.length) return;
+    var key = ids.slice().sort().join('|');
+    if (key === micMentionKey) return;
+    micMentionKey = key;
+    var same = state.selectedMentions.length === ids.length && ids.every(function (id) { return state.selectedMentions.indexOf(id) >= 0; });
+    if (same) return;
+    state.selectedMentions = ids;
+    renderMentionRow();
+    var labels;
+    if (det.all && !det.targets.length) {
+      labels = ['@전체'];
+    } else {
+      labels = ids.map(function (id) {
+        var m = findMemberById(id);
+        return m && m.mention ? '@' + m.mention : '';
+      }).filter(function (s) { return !!s; });
+    }
+    if (labels.length) toast(labels.join(', ') + ' 멘션 자동 선택');
+  }
   ttsAutoBtn.addEventListener('click', function () {
     if (!ttsSupported()) { toast(TTS_UNSUPPORTED_MSG); return; }
     state.ttsAuto = !state.ttsAuto;
@@ -2095,13 +2264,21 @@
       officeSheetBody.appendChild(el('div', 'os-empty', '아직 주고받은 메시지가 없어요.'));
     }
 
+    var actions = el('div', 'office-sheet-actions');
     var assign = el('button', 'primary-btn', '💬 이 팀원에게 지시하기');
     assign.type = 'button';
     assign.id = 'officeAssignBtn';
     assign.addEventListener('click', function () { assignToMember(member.id); });
-    officeSheetBody.appendChild(assign);
+    actions.appendChild(assign);
+    var voice = el('button', 'primary-btn voice', '🎤 말로 지시');
+    voice.type = 'button';
+    voice.id = 'officeVoiceAssignBtn';
+    voice.setAttribute('aria-label', member.name + '에게 말로 지시하기');
+    voice.addEventListener('click', function () { assignToMember(member.id, { voice: true }); });
+    actions.appendChild(voice);
+    officeSheetBody.appendChild(actions);
   }
-  function assignToMember(memberId) {
+  function assignToMember(memberId, opts) {
     var member = findMemberById(memberId);
     if (!member) return;
     closeSheets();
@@ -2109,13 +2286,15 @@
     setView('chat');
     renderMentionRow();
     try { messageInput.focus(); } catch (e) {}
+    if (opts && opts.voice) startListening();
   }
-  function assignToAll() {
+  function assignToAll(opts) {
     var ids = officeAiMembers().map(function (m) { return m.id; });
     state.selectedMentions = ids.slice();
     setView('chat');
     renderMentionRow();
     try { messageInput.focus(); } catch (e) {}
+    if (opts && opts.voice) startListening();
   }
 
   function buildMessage(m) {
@@ -2654,7 +2833,8 @@
   $('#lockTopBtn').addEventListener('click', function () { lock(); });
   viewOfficeBtn.addEventListener('click', function () { setView('office'); });
   viewChatBtn.addEventListener('click', function () { setView('chat'); });
-  officeAllBtn.addEventListener('click', assignToAll);
+  officeAllBtn.addEventListener('click', function () { assignToAll(); });
+  officeVoiceAllBtn.addEventListener('click', function () { assignToAll({ voice: true }); });
 
   // ------------------------------------------------------------ 자동 새로고침
   setInterval(function () {
