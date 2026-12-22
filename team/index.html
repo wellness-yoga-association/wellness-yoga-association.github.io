@@ -304,6 +304,37 @@
     scrollbar-width: none;
   }
   .mention-row::-webkit-scrollbar { display: none; }
+  .sender-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .sender-label {
+    flex: 0 0 auto;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .sender-switch { display: inline-flex; gap: 4px; min-width: 0; }
+  .sender-opt {
+    flex: 0 0 auto;
+    height: 26px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    color: #6A6257;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .sender-opt.on {
+    background: var(--accent-soft);
+    border-color: var(--accent-line);
+    color: var(--accent);
+    font-weight: 800;
+  }
   .mention-toggle {
     flex: 0 0 auto;
     height: 28px;
@@ -614,6 +645,13 @@
       <div id="timeline" class="timeline" aria-live="polite"></div>
     </main>
     <footer class="composer">
+      <div id="senderRow" class="sender-row" role="group" aria-label="보내는 사람">
+        <span class="sender-label">보내는 사람</span>
+        <div class="sender-switch">
+          <button id="senderOwnerBtn" class="sender-opt on" type="button" data-sender="owner" aria-pressed="true">윤수정(대표)</button>
+          <button id="senderGptBtn" class="sender-opt" type="button" data-sender="gpt" aria-pressed="false">GPT</button>
+        </div>
+      </div>
       <div id="mentionRow" class="mention-row" aria-label="멘션 선택"></div>
       <div class="compose-row">
         <label>
@@ -696,6 +734,12 @@
   var MEMBER_COLORS = ['#5E7C64', '#8A6F4D', '#6B7C99', '#9A6B5C', '#7B6B8F', '#577A7A', '#8B7A4F', '#7A5E6E'];
   var STATUS_LABEL = { waiting: '대기', doing: '진행중', done: '완료' };
   var STATUS_ORDER = ['waiting', 'doing', 'done'];
+  function urlDefaultSender() {
+    try {
+      var as = new URLSearchParams(window.location.search).get('as');
+      return String(as || '').trim().toLowerCase() === 'gpt' ? 'gpt' : 'owner';
+    } catch (e) { return 'owner'; }
+  }
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function el(tag, cls, text) {
@@ -751,6 +795,7 @@
     promoError: false,
     promoOpen: true,
     selectedMentions: [],
+    sender: urlDefaultSender(),
     activeSheet: null,
     msgSheetId: null,
     deleteConfirmUntil: 0,
@@ -779,6 +824,8 @@
   var promoCard = $('#promoCard');
   var timeline = $('#timeline');
   var mentionRow = $('#mentionRow');
+  var senderOwnerBtn = $('#senderOwnerBtn');
+  var senderGptBtn = $('#senderGptBtn');
   var statusSelect = $('#statusSelect');
   var messageInput = $('#messageInput');
   var sendBtn = $('#sendBtn');
@@ -1195,6 +1242,7 @@
     lockScreen.classList.add('hidden');
     mainScreen.classList.remove('hidden');
     renderTtsAutoBtn();
+    renderSenderRow();
     refreshCurrent({ silent: true }).then(function (ok) {
       if (ok) {
         if (state.roomId === 'promo') timelineWrap.scrollTop = 0;
@@ -1276,10 +1324,25 @@
   // ------------------------------------------------------------ 그리기
   function renderAll() {
     renderTabs();
+    renderSenderRow();
     renderMentionRow();
     renderPromo();
     renderTimeline();
   }
+
+  function renderSenderRow() {
+    var isGpt = state.sender === 'gpt';
+    senderOwnerBtn.classList.toggle('on', !isGpt);
+    senderGptBtn.classList.toggle('on', isGpt);
+    senderOwnerBtn.setAttribute('aria-pressed', !isGpt ? 'true' : 'false');
+    senderGptBtn.setAttribute('aria-pressed', isGpt ? 'true' : 'false');
+  }
+  function setSender(key) {
+    state.sender = key === 'gpt' ? 'gpt' : 'owner';
+    renderSenderRow();
+  }
+  senderOwnerBtn.addEventListener('click', function () { setSender('owner'); });
+  senderGptBtn.addEventListener('click', function () { setSender('gpt'); });
 
   function renderTabs() {
     roomTabs.innerHTML = '';
@@ -1882,25 +1945,36 @@
   });
   sendBtn.addEventListener('click', sendMessage);
 
-  function sendMessage() {
-    var text = messageInput.value.trim();
-    if (!text) { messageInput.focus(); return; }
-    if (state.busy) return;
-    abortListening();
-    var sender = null;
-    for (var i = 0; i < state.members.length; i++) {
-      if (state.members[i].id === 'm_owner') { sender = state.members[i]; break; }
+  function senderForSend() {
+    if (state.sender === 'gpt') {
+      var gpt = findMemberById('m_gpt4');
+      if (!gpt) {
+        for (var i = 0; i < state.members.length; i++) {
+          var mm = state.members[i];
+          if (String(mm.name || '').toLowerCase() === 'gpt' || String(mm.mention || '').toLowerCase() === 'gpt') { gpt = mm; break; }
+        }
+      }
+      return gpt ? gpt.id : 'GPT';
     }
+    var sender = findMemberById('m_owner');
     if (!sender) {
       for (var j = 0; j < state.members.length; j++) {
         if (state.members[j].kind === 'human') { sender = state.members[j]; break; }
       }
     }
     if (!sender && state.members.length) sender = state.members[0];
+    return sender ? sender.id : '윤수정(대표)';
+  }
+
+  function sendMessage() {
+    var text = messageInput.value.trim();
+    if (!text) { messageInput.focus(); return; }
+    if (state.busy) return;
+    abortListening();
     var body = {
       action: 'send',
       room: state.roomId,
-      sender: sender ? sender.id : '윤수정',
+      sender: senderForSend(),
       mentions: state.selectedMentions.slice(),
       text: text,
       status: statusSelect.value
@@ -1943,6 +2017,7 @@
   // ------------------------------------------------------------ 시작
   function boot() {
     renderTtsAutoBtn();
+    renderSenderRow();
     if (state.token) {
       lockScreen.classList.add('hidden');
       mainScreen.classList.remove('hidden');
