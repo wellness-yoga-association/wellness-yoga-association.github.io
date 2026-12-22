@@ -41,7 +41,27 @@
 
 ## 업데이트 방법
 
-`index.html`을 고친 뒤 `sw.js`의 `CACHE` 값을 올리면(`-v7` → `-v8`) 기존 방문자 브라우저에도 새 버전이 바로 반영됩니다. 현재 `-v95`.
+`index.html`을 고친 뒤 `sw.js`의 `CACHE` 값을 올리면(`-v7` → `-v8`) 기존 방문자 브라우저에도 새 버전이 바로 반영됩니다. 현재 `-v96`.
+
+## 삭제 8종 · 교정 및 옐리체 복구 8종 (v96)
+
+- **삭제 8종**(`POSES`·`POS_MAP`·`SPRITE_TILE` 정리, 삭제 후 아사나 전체 **664종**):
+  - 라잉 5: `파리브르타 살람바 사르방가아사나`(`parivrtta-salamba-sarvangasana`) · `파르스바 우르드바 사르방가아사나 (측면 어깨서기)`(`parsva-urdhva-sarvangasana`) · `숩타 가루다아사나 (누운 독수리 자세)`(`supta-garudasana`) · `숩타 수카아사나 (팔꿈치 묶기)`(`supta-sukhasana-baddha-kehuni`) · `숩타 바라드바자아사나 II`(`supta-bharadvajasana-2`)
+  - 프론 2: `수프타 나타라자아사나 II`(`supta-natarajasana-2`) · `수프타 파리브리타 브르시카아사나`(`supta-parivrtta-vrischikasana`)
+  - 스탠딩 1: `파리브르타 아르다 찬드라 차파사나`(`parivrtta-ardha-chandra-chapasana`)
+- **교정 · 원본 옐리체 복구 8종** (모두 정상 원본 옐리 타일만 `--edit` 기준으로 사용, 실사 사진은 눈으로만 대조)
+  - `우르드바 파드마아사나`(`urdhva-padmasana`, 라잉 · `assets/sheet-core.jpg`): 어깨·뒤통수로 받치고 두 다리를 연꽃으로 접어 올린 측면 구도, 양팔을 뻗어 양 무릎을 받치는 정통 자세로 교정.
+  - `파리브리타 카포타사나`(`parivrtta-kapotasana`, 프론 · `assets/sheet-backbend.jpg`): 비둘기 앉기에서 상체를 비틀어 뒤돌아보는 회전 비둘기 자세 그대로 원본 옐리체로 복구.
+  - `파리브리타 트리코나아사나`(`parivrtta-trikonasana`, 스탠딩): 양다리 곧게, 몸통을 앞다리 위로 비틀어 아래 손은 바닥·위 팔은 하늘로 뻗는 회전 삼각 자세 그대로 원본 옐리체로 복구.
+  - `회전 삼각 자세 (손 허리에)`(`parivrtta-trikonasana-hands-on-hips`, 스탠딩): 앞다리 무릎에 댄 손과 허리에 댄 손 구성 그대로 원본 옐리체로 복구.
+  - `파리브리타 아르다 찬드라아사나`(`parivrtta-ardha-chandrasana`, 스탠딩): 지지 다리·든 다리 곧게, 아래 손 바닥·위 팔 수직의 회전 반달 자세 그대로 원본 옐리체로 복구.
+  - `파리브리타 파르스보타나아사나`(`parivrtta-parsvottanasana`, 스탠딩): 넓은 자세에서 몸통 비틀어 가슴 앞 기도 손·팔꿈치를 앞 무릎 바깥에 대는 회전 피라미드 자세 그대로 원본 옐리체로 복구.
+  - `바타야아사나`(`vatayanasana`, 스탠딩): 반연꽃 접은 무릎은 바닥에 대고, 지지하는 다리 무릎은 90°로 굽혀 발바닥을 매트에 댄 자세 + 원본 옐리체로 교정.
+  - `로우 런지 오픈 트위스트`(`parivrtta-anjaneyasana-open`, 닐링 · `assets/sheet-seated.jpg`): 앞다리 쪽 팔을 위로 뻗고 반대 손을 앞발 옆 바닥에 짚어 상체를 앞 무릎 쪽으로 비트는 방향으로 교정 + 원본 옐리체.
+- **스프라이트 시트 재조립**: `sheet-core.jpg`(101→99) · `sheet-standing.jpg`(150→149) · `sheet-backbend.jpg`(96→94) · `sheet-hips.jpg`(100→97) · `sheet-seated.jpg`(156, 타일 1장 교체) 재조립, `sheet-fold.jpg`는 변화 없어 원본 유지(삭제 타일 1칸 미사용). `SPRITE_TILE` 좌표 갱신.
+- **아사나 전체 664종** (시팅 182 · 닐링 61 · 쪼그려앉기 35 · 스탠딩 156 · 프론 65 · 라잉 78 · 사이드 라이잉 16 · 암밸런스 53 · 역자세 18). 스프라이트 시트: seated 156 · standing 149 · core 99 · fold 69 · backbend 94 · hips 97.
+- `sw.js` `CACHE` `yelli-sequence-builder-v95` → **`v96`**.
+- 전후 비교: `attachments/2026-12-22/v96-before-after.jpg` · 라이브 375×812 확인: `attachments/2026-12-22/v96-live-375.png`.
 
 ## 라잉 15종 삭제 · 교정 2종 (v95)
 
