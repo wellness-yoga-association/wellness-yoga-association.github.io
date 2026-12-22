@@ -135,6 +135,7 @@
   }
   .top-btn.icon { width: 30px; padding: 0; font-size: 15px; line-height: 1; }
   .top-btn.ghost { color: var(--muted); }
+  .top-btn.tts-auto.on { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent); font-weight: 800; }
   .top-btn:active { background: var(--paper-soft); }
 
   .room-tabs {
@@ -245,6 +246,21 @@
   .msg-name { font-size: 12.5px; font-weight: 700; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .msg-right { margin-left: auto; display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
   .msg-time { font-size: 11px; color: var(--muted); }
+  .msg-listen {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper-soft);
+    color: var(--accent);
+    flex: 0 0 auto;
+  }
+  .msg-listen:active { background: var(--accent-soft); }
+  .msg-listen.on { background: var(--accent); border-color: var(--accent); color: #fff; }
   .status-badge {
     display: inline-block;
     font-size: 11px;
@@ -301,6 +317,7 @@
     white-space: nowrap;
   }
   .mention-toggle.on { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent); font-weight: 800; }
+  .mention-toggle.all { font-weight: 800; }
   .compose-row { display: flex; align-items: flex-end; gap: 6px; }
   #statusSelect {
     flex: 0 0 auto;
@@ -344,6 +361,30 @@
     font-weight: 700;
   }
   .send-btn:disabled { opacity: 0.65; }
+  .mic-btn {
+    flex: 0 0 auto;
+    width: 38px;
+    height: 40px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ink-soft);
+  }
+  .mic-btn:active { background: var(--paper-soft); }
+  .mic-btn.on {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    animation: micPulse 1.3s ease-in-out infinite;
+  }
+  @keyframes micPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(79, 107, 87, 0.32); }
+    50% { box-shadow: 0 0 0 4px rgba(79, 107, 87, 0.14); }
+  }
 
   /* ---------- 바텀 시트 ---------- */
   .sheet-backdrop {
@@ -561,6 +602,7 @@
       <span class="brand-name">AI 팀 룸</span>
       <div class="top-actions">
         <button id="refreshBtn" class="top-btn icon" type="button" aria-label="새로고침" title="새로고침">↻</button>
+        <button id="ttsAutoBtn" class="top-btn tts-auto" type="button" aria-label="자동 읽기" aria-pressed="false" title="자동 읽기">자동 읽기</button>
         <button id="membersBtn" class="top-btn" type="button">팀원</button>
         <button id="guideBtn" class="top-btn" type="button">연결 안내</button>
         <button id="lockTopBtn" class="top-btn ghost" type="button">잠금</button>
@@ -584,6 +626,14 @@
         </label>
         <label class="sr-only" for="messageInput">메시지</label>
         <textarea id="messageInput" rows="1" placeholder="메시지를 입력하세요" maxlength="4000"></textarea>
+        <button id="micBtn" class="mic-btn" type="button" aria-label="음성 입력" aria-pressed="false" title="음성 입력">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="3" width="6" height="11" rx="3"/>
+            <path d="M5 11a7 7 0 0 0 14 0"/>
+            <path d="M12 18v3"/>
+            <path d="M8.5 21h7"/>
+          </svg>
+        </button>
         <button id="sendBtn" class="send-btn" type="button">전송</button>
       </div>
     </footer>
@@ -639,6 +689,10 @@
   var PROMO_API = API + '/daily-promo';
   var SESSION_KEY = 'ai_team_session';
   var ROOM_KEY = 'ai_team_room';
+  var TTS_AUTO_KEY = 'ai_team_tts_auto';
+  var MIC_UNSUPPORTED_MSG = '이 브라우저는 음성 입력을 지원하지 않아요. 크롬·삼성 인터넷에서 이용해 주세요.';
+  var TTS_UNSUPPORTED_MSG = '이 브라우저는 읽어주기를 지원하지 않아요. 크롬·삼성 인터넷에서 이용해 주세요.';
+  var SPEAKER_ICON = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
   var MEMBER_COLORS = ['#5E7C64', '#8A6F4D', '#6B7C99', '#9A6B5C', '#7B6B8F', '#577A7A', '#8B7A4F', '#7A5E6E'];
   var STATUS_LABEL = { waiting: '대기', doing: '진행중', done: '완료' };
   var STATUS_ORDER = ['waiting', 'doing', 'done'];
@@ -706,7 +760,12 @@
     editingMember: null,
     guideMemberId: null,
     busy: false,
-    loadingRoom: false
+    loadingRoom: false,
+    ttsAuto: ttsSupported() && localStorage.getItem(TTS_AUTO_KEY) === '1',
+    speakingId: null,
+    ttsQueue: [],
+    spokenSeen: {},
+    autoReadRoom: null
   };
 
   var lockScreen = $('#lockScreen');
@@ -726,6 +785,8 @@
   var sheetBackdrop = $('#sheetBackdrop');
   var toastEl = $('#toast');
   var toastTimer = 0;
+  var ttsAutoBtn = $('#ttsAutoBtn');
+  var micBtn = $('#micBtn');
 
   function toast(msg) {
     toastEl.textContent = msg;
@@ -733,6 +794,290 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toastEl.classList.add('hidden'); }, 2200);
   }
+
+  // ------------------------------------------------------------ 읽어주기 (TTS) · 음성 입력 (마이크)
+  var SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  var micRecognition = null;
+  var micListening = false;
+  var micStopping = false;
+  var micBaseText = '';
+  var micFinalText = '';
+  var micInterimText = '';
+  var micStopTimer = 0;
+  var speakToken = 0;
+  var speakFallbackTimer = 0;
+
+  function ttsSupported() {
+    return typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
+  }
+  var ttsVoices = [];
+  function loadTtsVoices() {
+    if (!ttsSupported()) return;
+    try { ttsVoices = window.speechSynthesis.getVoices() || []; } catch (e) { ttsVoices = []; }
+  }
+  function pickKoreanVoice() {
+    if (!ttsVoices.length) loadTtsVoices();
+    var ko = [], exact = [];
+    for (var i = 0; i < ttsVoices.length; i++) {
+      var lang = String(ttsVoices[i].lang || '');
+      if (/^ko([-_]|$)/i.test(lang)) {
+        ko.push(ttsVoices[i]);
+        if (/^ko[-_]KR/i.test(lang)) exact.push(ttsVoices[i]);
+      }
+    }
+    var pool = exact.length ? exact : ko;
+    for (var j = 0; j < pool.length; j++) if (pool[j].localService) return pool[j];
+    return pool[0] || null;
+  }
+  if (ttsSupported()) {
+    loadTtsVoices();
+    try {
+      if (typeof window.speechSynthesis.addEventListener === 'function') {
+        window.speechSynthesis.addEventListener('voiceschanged', loadTtsVoices);
+      } else {
+        window.speechSynthesis.onvoiceschanged = loadTtsVoices;
+      }
+    } catch (e) {}
+  }
+
+  function renderTtsAutoBtn() {
+    var on = !!(state.ttsAuto && ttsSupported());
+    ttsAutoBtn.classList.toggle('on', on);
+    ttsAutoBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    ttsAutoBtn.setAttribute('aria-label', on ? '자동 읽기 켜짐' : '자동 읽기');
+    ttsAutoBtn.title = on ? '자동 읽기 끄기' : '자동 읽기 켜기';
+  }
+  function updateListenButtons() {
+    if (!timeline) return;
+    var btns = timeline.querySelectorAll('.msg-listen');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      var on = b.getAttribute('data-listen') === state.speakingId;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.setAttribute('aria-label', on ? '읽기 중지' : '메시지 읽어주기');
+      b.title = on ? '읽기 중지' : '읽어주기';
+    }
+  }
+  function stopSpeaking() {
+    state.ttsQueue = [];
+    speakToken += 1;
+    clearTimeout(speakFallbackTimer);
+    if (ttsSupported()) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    state.speakingId = null;
+    updateListenButtons();
+  }
+  function speakOne(m, opts) {
+    opts = opts || {};
+    if (!m || !m.text) return;
+    if (!ttsSupported()) {
+      if (!opts.auto) toast(TTS_UNSUPPORTED_MSG);
+      return;
+    }
+    speakToken += 1;
+    var token = speakToken;
+    clearTimeout(speakFallbackTimer);
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    state.speakingId = m.id;
+    updateListenButtons();
+    var utter;
+    try {
+      utter = new window.SpeechSynthesisUtterance((m.senderName || '') + ': ' + m.text);
+    } catch (e2) {
+      state.speakingId = null;
+      updateListenButtons();
+      if (!opts.auto) toast('읽어주지 못했어요.');
+      return;
+    }
+    utter.lang = 'ko-KR';
+    utter.rate = 1.0;
+    var voice = pickKoreanVoice();
+    if (voice) { try { utter.voice = voice; } catch (e3) {} }
+    function finish() {
+      if (token !== speakToken) return;
+      clearTimeout(speakFallbackTimer);
+      state.speakingId = null;
+      updateListenButtons();
+      if (state.ttsQueue.length) {
+        var next = state.ttsQueue.shift();
+        speakOne(next, { auto: true });
+      }
+    }
+    utter.onend = finish;
+    utter.onerror = function (ev) {
+      if (token !== speakToken) return;
+      var err = ev && ev.error ? String(ev.error) : '';
+      if (err === 'interrupted' || err === 'canceled' || err === 'aborted') { finish(); return; }
+      if (err === 'synthesis-failed' || err === 'synthesis-unavailable') {
+        // 음성 엔진이 없는 환경(헤드리스·오디오 장치 없음 등) — 소리는 나지 않지만 읽는 중 상태를 유지하고
+        // 글 길이에 맞춰 잠시 뒤 자동으로 끝냄 (다시 누르면 즉시 중지)
+        clearTimeout(speakFallbackTimer);
+        var fallbackMs = Math.min(8000, Math.max(1800, Math.round(String(m.text || '').length * 55)));
+        speakFallbackTimer = setTimeout(function () {
+          if (token === speakToken) finish();
+        }, fallbackMs);
+        if (!opts.auto) toast('이 기기에서는 소리가 나오지 않아요. 읽기 상태로 표시할게요.');
+        return;
+      }
+      if (!opts.auto) toast('읽어주지 못했어요.');
+      finish();
+    };
+    try {
+      window.speechSynthesis.speak(utter);
+    } catch (e4) {
+      if (token === speakToken) {
+        state.speakingId = null;
+        updateListenButtons();
+      }
+      if (!opts.auto) toast('읽어주지 못했어요.');
+    }
+  }
+  function toggleSpeakMessage(m) {
+    if (!m) return;
+    if (!ttsSupported()) { toast(TTS_UNSUPPORTED_MSG); return; }
+    if (state.speakingId === m.id) { stopSpeaking(); return; }
+    stopSpeaking();
+    speakOne(m, { auto: false });
+  }
+  function isAutoReadable(m) {
+    if (!m || !m.text) return false;
+    var mem = m.senderId ? findMemberById(m.senderId) : null;
+    if (!mem) return false;
+    if (mem.kind === 'human' || mem.id === 'm_owner') return false;
+    return true;
+  }
+  function queueAutoRead(msgs) {
+    if (!msgs || !msgs.length) return;
+    for (var i = 0; i < msgs.length; i++) state.ttsQueue.push(msgs[i]);
+    if (state.speakingId === null && ttsSupported()) {
+      var next = state.ttsQueue.shift();
+      if (next) speakOne(next, { auto: true });
+    }
+  }
+
+  // 음성 입력 (마이크)
+  function joinSpeechText(base, finalT, interimT) {
+    var spoken = String(finalT || '') + String(interimT || '');
+    spoken = spoken.trim();
+    if (!spoken) return base;
+    if (!base) return spoken;
+    return /[\s]$/.test(base) ? base + spoken : base + ' ' + spoken;
+  }
+  function setMicUi() {
+    micBtn.classList.toggle('on', micListening);
+    micBtn.setAttribute('aria-pressed', micListening ? 'true' : 'false');
+    micBtn.setAttribute('aria-label', micListening ? '음성 입력 중지' : '음성 입력');
+    micBtn.title = micListening ? '음성 입력 중지' : '음성 입력';
+  }
+  function ensureRecognition() {
+    if (micRecognition) return micRecognition;
+    if (!SpeechRecognitionCtor) return null;
+    try {
+      micRecognition = new SpeechRecognitionCtor();
+      micRecognition.lang = 'ko-KR';
+      micRecognition.interimResults = true;
+      micRecognition.continuous = false;
+      micRecognition.maxAlternatives = 1;
+      micRecognition.onresult = function (ev) {
+        if (!micListening) return;
+        var finalText = '', interimText = '';
+        var results = ev && ev.results ? ev.results : [];
+        for (var i = 0; i < results.length; i++) {
+          var r = results[i];
+          var t = r && r[0] && r[0].transcript ? r[0].transcript : '';
+          if (r && r.isFinal) finalText += t;
+          else interimText += t;
+        }
+        micFinalText = finalText;
+        micInterimText = interimText;
+        messageInput.value = joinSpeechText(micBaseText, micFinalText, micInterimText);
+        autoGrow();
+      };
+      micRecognition.onerror = function (ev) {
+        micEnded(ev && ev.error ? String(ev.error) : 'error');
+      };
+      micRecognition.onend = function () { micEnded(''); };
+    } catch (e) {
+      micRecognition = null;
+    }
+    return micRecognition;
+  }
+  function micEnded(err) {
+    if (!micListening) return;
+    micListening = false;
+    micStopping = false;
+    clearTimeout(micStopTimer);
+    setMicUi();
+    messageInput.value = joinSpeechText(micBaseText, micFinalText, '');
+    autoGrow();
+    var got = (micFinalText || '').trim();
+    micBaseText = ''; micFinalText = ''; micInterimText = '';
+    if (err === 'not-allowed' || err === 'service-not-allowed') {
+      toast('마이크 권한이 없어요. 브라우저 설정에서 마이크를 허용해 주세요.');
+    } else if (err === 'no-speech') {
+      toast('잘 들리지 않았어요. 다시 눌러 주세요.');
+    } else if (err === 'network') {
+      toast('음성 인식을 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+    } else if (err === 'language-not-supported') {
+      toast('한국어 음성 인식을 지원하지 않아요.');
+    } else if (err && err !== 'aborted') {
+      toast('음성 입력을 하지 못했어요. 다시 시도해 주세요.');
+    }
+    if (got) { try { messageInput.focus(); } catch (e) {} }
+  }
+  function startListening() {
+    if (!SpeechRecognitionCtor) { toast(MIC_UNSUPPORTED_MSG); return; }
+    var rec = ensureRecognition();
+    if (!rec) { toast(MIC_UNSUPPORTED_MSG); return; }
+    if (micListening) return;
+    stopSpeaking();
+    micBaseText = messageInput.value;
+    micFinalText = '';
+    micInterimText = '';
+    micStopping = false;
+    try {
+      rec.start();
+    } catch (e2) {
+      micListening = false;
+      setMicUi();
+      toast('음성 입력을 시작하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+      return;
+    }
+    micListening = true;
+    setMicUi();
+    toast('듣고 있어요… 다시 누르면 끝나요');
+  }
+  function stopListening() {
+    if (!micListening) return;
+    micStopping = true;
+    try { if (micRecognition) micRecognition.stop(); } catch (e) {}
+    clearTimeout(micStopTimer);
+    micStopTimer = setTimeout(function () {
+      if (micListening && micStopping) micEnded('');
+    }, 1500);
+  }
+  function abortListening() {
+    clearTimeout(micStopTimer);
+    if (!micListening) return;
+    micListening = false;
+    micStopping = false;
+    micBaseText = ''; micFinalText = ''; micInterimText = '';
+    try { if (micRecognition) micRecognition.abort(); } catch (e) {}
+    setMicUi();
+  }
+  micBtn.addEventListener('click', function () {
+    if (!SpeechRecognitionCtor) { toast(MIC_UNSUPPORTED_MSG); return; }
+    if (micListening) stopListening();
+    else startListening();
+  });
+  ttsAutoBtn.addEventListener('click', function () {
+    if (!ttsSupported()) { toast(TTS_UNSUPPORTED_MSG); return; }
+    state.ttsAuto = !state.ttsAuto;
+    try { localStorage.setItem(TTS_AUTO_KEY, state.ttsAuto ? '1' : '0'); } catch (e) {}
+    if (!state.ttsAuto) stopSpeaking();
+    renderTtsAutoBtn();
+    toast(state.ttsAuto ? '새 메시지를 자동으로 읽어줄게요' : '자동 읽기를 껐어요');
+  });
 
   // ------------------------------------------------------------ 서버 호출
   function request(method, url, body, headers) {
@@ -773,6 +1118,10 @@
   function lock(message) {
     state.token = '';
     localStorage.removeItem(SESSION_KEY);
+    stopSpeaking();
+    abortListening();
+    state.spokenSeen = {};
+    state.autoReadRoom = null;
     state.messages = [];
     state.promo = null;
     state.rooms = [];
@@ -811,15 +1160,31 @@
   });
 
   // ------------------------------------------------------------ 데이터 불러오기
-  function applyData(data) {
+  function applyData(data, opts) {
+    opts = opts || {};
     state.rooms = Array.isArray(data.rooms) ? data.rooms : [];
     state.members = Array.isArray(data.members) ? data.members : [];
-    state.messages = Array.isArray(data.messages) ? data.messages : [];
+    var nextMessages = Array.isArray(data.messages) ? data.messages : [];
     if (!state.rooms.some(function (r) { return r.id === state.roomId; })) {
       state.roomId = state.rooms.length ? state.rooms[0].id : 'general';
     }
     var activeIds = state.members.filter(function (m) { return m.active; }).map(function (m) { return m.id; });
     state.selectedMentions = state.selectedMentions.filter(function (id) { return activeIds.indexOf(id) >= 0; });
+
+    // 새로 도착한 AI 팀원 메시지 감지 — 같은 방을 보고 있을 때만, 첫 로딩·방 이동 직후에는 기존 메시지를 읽지 않음
+    var sameRoom = state.autoReadRoom === state.roomId;
+    var fresh = [];
+    for (var i = 0; i < nextMessages.length; i++) {
+      var mm = nextMessages[i];
+      if (!mm || state.spokenSeen[mm.id]) continue;
+      state.spokenSeen[mm.id] = true;
+      if (sameRoom && opts.allowAutoRead) fresh.push(mm);
+    }
+    state.autoReadRoom = state.roomId;
+    state.messages = nextMessages;
+    if (opts.allowAutoRead && state.ttsAuto && fresh.length) {
+      queueAutoRead(fresh.filter(isAutoReadable));
+    }
   }
   function isNearBottom() {
     return timelineWrap.scrollHeight - timelineWrap.scrollTop - timelineWrap.clientHeight < 90;
@@ -829,6 +1194,7 @@
   function enterMain() {
     lockScreen.classList.add('hidden');
     mainScreen.classList.remove('hidden');
+    renderTtsAutoBtn();
     refreshCurrent({ silent: true }).then(function (ok) {
       if (ok) {
         if (state.roomId === 'promo') timelineWrap.scrollTop = 0;
@@ -843,7 +1209,7 @@
     var prevTop = timelineWrap.scrollTop;
     return teamGet('?room=' + encodeURIComponent(state.roomId) + '&limit=100')
       .then(function (data) {
-        applyData(data);
+        applyData(data, { allowAutoRead: true });
         renderAll();
         if (opts.scrollTo === 'bottom') scrollBottom();
         else if (opts.scrollTo === 'top') timelineWrap.scrollTop = 0;
@@ -861,6 +1227,8 @@
 
   function switchRoom(id) {
     if (id === state.roomId && !state.loadingRoom) return;
+    abortListening();
+    stopSpeaking();
     state.roomId = id;
     localStorage.setItem(ROOM_KEY, id);
     state.selectedMentions = [];
@@ -873,7 +1241,7 @@
     teamGet('?room=' + encodeURIComponent(id) + '&limit=100')
       .then(function (data) {
         state.loadingRoom = false;
-        applyData(data);
+        applyData(data, { allowAutoRead: false });
         renderAll();
         if (id === 'promo') { loadPromo(); timelineWrap.scrollTop = 0; }
         else scrollBottom();
@@ -925,8 +1293,33 @@
     });
   }
 
+  function activeAiMembers() {
+    return state.members.filter(function (m) { return m.active !== false && m.kind !== 'human'; });
+  }
   function renderMentionRow() {
     mentionRow.innerHTML = '';
+    var aiMembers = activeAiMembers();
+    if (aiMembers.length) {
+      var allIds = aiMembers.map(function (m) { return m.id; });
+      var allOn = allIds.every(function (id) { return state.selectedMentions.indexOf(id) >= 0; });
+      var allBtn = el('button', 'mention-toggle all' + (allOn ? ' on' : ''), '@전체');
+      allBtn.type = 'button';
+      allBtn.id = 'mentionAllBtn';
+      allBtn.dataset.mentionAll = '1';
+      allBtn.setAttribute('aria-pressed', allOn ? 'true' : 'false');
+      allBtn.title = '활성 AI 팀원 모두에게';
+      allBtn.addEventListener('click', function () {
+        var ids = activeAiMembers().map(function (m) { return m.id; });
+        var isOn = ids.length > 0 && ids.every(function (id) { return state.selectedMentions.indexOf(id) >= 0; });
+        if (isOn) {
+          state.selectedMentions = state.selectedMentions.filter(function (id) { return ids.indexOf(id) < 0; });
+        } else {
+          ids.forEach(function (id) { if (state.selectedMentions.indexOf(id) < 0) state.selectedMentions.push(id); });
+        }
+        renderMentionRow();
+      });
+      mentionRow.appendChild(allBtn);
+    }
     state.members.filter(function (m) { return m.active; }).forEach(function (m) {
       var on = state.selectedMentions.indexOf(m.id) >= 0;
       var b = el('button', 'mention-toggle' + (on ? ' on' : ''), '@' + m.mention);
@@ -1035,6 +1428,22 @@
     head.appendChild(el('span', 'msg-name', m.senderName));
     var right = el('span', 'msg-right');
     right.appendChild(el('span', 'msg-time', fmtMsgTime(m.createdAt)));
+    var speaking = state.speakingId === m.id;
+    var listenBtn = el('button', 'msg-listen' + (speaking ? ' on' : ''));
+    listenBtn.type = 'button';
+    listenBtn.dataset.listen = m.id;
+    listenBtn.setAttribute('aria-label', speaking ? '읽기 중지' : '메시지 읽어주기');
+    listenBtn.setAttribute('aria-pressed', speaking ? 'true' : 'false');
+    listenBtn.title = speaking ? '읽기 중지' : '읽어주기';
+    listenBtn.innerHTML = SPEAKER_ICON;
+    listenBtn.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      toggleSpeakMessage(findMessage(m.id) || m);
+    });
+    listenBtn.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') ev.stopPropagation();
+    });
+    right.appendChild(listenBtn);
     var st = m.status === 'doing' || m.status === 'done' ? m.status : 'waiting';
     right.appendChild(el('span', 'status-badge st-' + st, STATUS_LABEL[st]));
     head.appendChild(right);
@@ -1477,6 +1886,7 @@
     var text = messageInput.value.trim();
     if (!text) { messageInput.focus(); return; }
     if (state.busy) return;
+    abortListening();
     var sender = null;
     for (var i = 0; i < state.members.length; i++) {
       if (state.members[i].id === 'm_owner') { sender = state.members[i]; break; }
@@ -1532,6 +1942,7 @@
 
   // ------------------------------------------------------------ 시작
   function boot() {
+    renderTtsAutoBtn();
     if (state.token) {
       lockScreen.classList.add('hidden');
       mainScreen.classList.remove('hidden');
