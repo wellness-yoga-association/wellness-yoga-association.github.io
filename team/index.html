@@ -726,8 +726,8 @@
   .desk-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    padding: 0 12px;
+    gap: 10px 9px;
+    padding: 2px 12px 0;
   }
   .office-empty {
     grid-column: 1 / -1;
@@ -738,15 +738,23 @@
     border: 1px dashed rgba(255, 255, 255, 0.14);
     border-radius: 10px;
   }
+  .office-hint {
+    margin: 10px 14px 14px;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #9DAECB;
+    letter-spacing: -0.01em;
+  }
   .desk-card {
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: stretch;
     min-width: 0;
-    padding: 7px 7px 8px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 10px;
+    padding: 8px 8px 9px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 14px;
     background: linear-gradient(180deg, #2B3146, #242A3B);
     box-shadow: 0 2px 0 #141824;
     color: #E8ECF5;
@@ -755,69 +763,129 @@
     appearance: none;
     -webkit-appearance: none;
     cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
   }
   .desk-card:active { transform: translateY(1px); box-shadow: 0 1px 0 #141824; }
   .desk-card:focus-visible { outline: 2px solid #7CD8EC; outline-offset: 1px; }
+  .desk-card.targeted {
+    border-color: var(--tone, #7CD8EC);
+    background: linear-gradient(180deg, #353E59, #293046);
+    box-shadow: 0 0 0 2px var(--tone, #7CD8EC), 0 6px 16px rgba(0, 0, 0, 0.45), 0 0 18px rgba(124, 216, 236, 0.18);
+  }
+  .desk-card.targeted::before {
+    content: '💬 말 거는 중';
+    position: absolute;
+    left: 50%;
+    top: -10px;
+    transform: translateX(-50%);
+    z-index: 3;
+    height: 20px;
+    line-height: 20px;
+    padding: 0 9px;
+    border-radius: 999px;
+    background: var(--tone, #7CD8EC);
+    color: #10141F;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  }
   .desk-bubble {
     position: relative;
     display: block;
-    height: 22px;
-    line-height: 22px;
+    min-height: 48px;
     max-width: 100%;
-    margin: 0 auto 5px;
-    padding: 0 5px;
-    border-radius: 6px;
-    background: #F4EFE3;
-    color: #2C2A25;
-    font-size: 10.5px;
+    margin: 0 auto 10px;
+    padding: 7px 9px 8px;
+    border-radius: 12px;
+    background: #FFFDF7;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 2px 0 rgba(8, 12, 22, 0.4);
+    color: #1E1C18;
+    font-size: 13.5px;
     font-weight: 700;
+    line-height: 1.38;
     letter-spacing: -0.02em;
-    white-space: nowrap;
+    text-align: center;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .desk-bubble-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
     overflow: hidden;
-    text-overflow: ellipsis;
+    max-width: 100%;
   }
   .desk-bubble::after {
     content: '';
     position: absolute;
     left: 50%;
-    bottom: -4px;
-    margin-left: -3px;
-    border: 3px solid transparent;
-    border-top-color: #F4EFE3;
+    bottom: -5px;
+    margin-left: -4px;
+    border: 5px solid transparent;
+    border-top-color: #FFFDF7;
     border-bottom: 0;
   }
-  .desk-card.st-waiting .desk-bubble { background: #FFE7E3; color: #7A231D; }
-  .desk-card.st-waiting .desk-bubble::after { border-top-color: #FFE7E3; }
-  .desk-card.st-doing .desk-bubble { background: #E7F6EC; color: #1F4A33; }
-  .desk-card.st-doing .desk-bubble::after { border-top-color: #E7F6EC; }
-  .desk-card.st-idle .desk-bubble { background: #DDE3EE; color: #4A5570; }
-  .desk-card.st-idle .desk-bubble::after { border-top-color: #DDE3EE; }
-  .desk-scene { display: block; width: 100%; }
+  .desk-card.st-waiting .desk-bubble { background: #FFE6E0; color: #6E1B15; border-color: #FFB9AD; }
+  .desk-card.st-waiting .desk-bubble::after { border-top-color: #FFE6E0; }
+  .desk-card.st-doing .desk-bubble { background: #DFF7E8; color: #14432C; border-color: #9CDDB8; }
+  .desk-card.st-doing .desk-bubble::after { border-top-color: #DFF7E8; }
+  .desk-card.st-idle .desk-bubble { background: #E6ECF7; color: #34405C; border-color: #C4D0E6; }
+  .desk-card.st-idle .desk-bubble::after { border-top-color: #E6ECF7; }
+  .desk-scene { display: block; width: 74%; margin: 0 auto; }
   .desk-svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .desk-name {
-    margin-top: 1px;
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: #DCE3F0;
+  .desk-name-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    margin-top: 3px;
+    min-width: 0;
+  }
+  .desk-name-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    height: 27px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: var(--tone-soft, #F4EFE3);
+    border: 1.5px solid var(--tone, #B8C4D8);
+    box-shadow: 0 2px 0 rgba(8, 12, 22, 0.4);
+    color: var(--tone-ink, #2C2A25);
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .desk-name b { font-weight: 800; color: #FFFFFF; }
+  .desk-role {
+    max-width: 100%;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #B9C5DC;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .desk-status {
     position: absolute;
-    top: -4px;
-    right: -3px;
-    min-width: 18px;
-    height: 18px;
-    padding: 0 4px;
+    top: -5px;
+    right: -5px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     border: 2px solid #1E2230;
     border-radius: 999px;
-    font-size: 10.5px;
+    font-size: 11.5px;
     font-weight: 800;
     line-height: 1;
     z-index: 2;
@@ -849,40 +917,120 @@
   @keyframes officeLampBeam { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.18; } }
   @keyframes officeScreen { 0%, 100% { opacity: 1; } 50% { opacity: 0.68; } }
   @keyframes officeSteam { 0% { transform: translateY(0); opacity: 0.28; } 100% { transform: translateY(-4px); opacity: 0; } }
-  .office-cta-row {
+  /* ---------- 사무실 인라인 말하기 패널 ---------- */
+  .office-composer {
+    flex: 0 0 auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    background: #171B28;
+    padding: 8px 10px calc(9px + env(safe-area-inset-bottom));
     display: flex;
-    align-items: stretch;
-    gap: 8px;
-    margin: 10px 12px 14px;
+    flex-direction: column;
+    gap: 7px;
+    box-shadow: 0 -6px 18px rgba(8, 11, 18, 0.35);
   }
-  .office-cta {
+  .office-recipient-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .office-recipient-label {
+    flex: 0 0 auto;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #9DAECB;
+    letter-spacing: -0.01em;
+  }
+  #officeRecipientChipWrap { display: flex; align-items: center; min-width: 0; flex: 1 1 auto; }
+  .office-target-chip {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    flex: 1 1 0;
-    min-width: 0;
-    width: auto;
-    height: 42px;
-    margin: 0;
-    padding: 0 6px;
-    border: 1px solid #4E7396;
-    border-radius: 10px;
-    background: linear-gradient(180deg, #374765, #2B3750);
-    box-shadow: 0 2px 0 #121825;
-    color: #EAF2FC;
+    gap: 5px;
+    height: 29px;
+    max-width: 100%;
+    padding: 0 9px;
+    border: 1.5px solid var(--chip-line, #C3D2C0);
+    border-radius: 999px;
+    background: var(--chip-bg, #E8EEE5);
+    color: var(--chip-ink, #2C3A30);
     font-size: 13px;
     font-weight: 800;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
     white-space: nowrap;
     overflow: hidden;
   }
-  .office-cta.voice {
-    border-color: #7CD8EC;
-    background: linear-gradient(180deg, #3E6382, #2E4C66);
-    color: #F2FBFF;
-    box-shadow: 0 2px 0 #121825, 0 0 10px rgba(124, 216, 236, 0.22);
+  .office-target-chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--chip-dot, #4F6B57); flex: 0 0 auto; }
+  .office-target-chip .x { margin-left: 1px; font-size: 14px; font-weight: 800; opacity: 0.72; }
+  .office-target-chip.all { --chip-bg: #EAF2FC; --chip-line: #A9C7E8; --chip-ink: #1F3350; }
+  .office-target-empty {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #8C9AB6;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .office-cta:active { transform: translateY(1px); box-shadow: 0 1px 0 #121825; }
+  .office-all-toggle {
+    flex: 0 0 auto;
+    height: 29px;
+    padding: 0 10px;
+    border: 1px solid #3A4664;
+    border-radius: 999px;
+    background: #232B40;
+    color: #C9D6EE;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .office-all-toggle.on {
+    background: #EAF2FC;
+    border-color: #EAF2FC;
+    color: #1F3350;
+    font-weight: 800;
+  }
+  .office-thread-btn {
+    flex: 0 0 auto;
+    height: 29px;
+    padding: 0 10px;
+    border: 1px solid #3A4664;
+    border-radius: 999px;
+    background: transparent;
+    color: #C9D6EE;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .office-thread-btn:disabled { opacity: 0.38; }
+  .office-compose-row { display: flex; align-items: flex-end; gap: 6px; }
+  #officeInput {
+    flex: 1;
+    min-width: 0;
+    min-height: 42px;
+    max-height: 108px;
+    resize: none;
+    border: 1px solid #C9D4E6;
+    border-radius: 12px;
+    background: #FFFFFF;
+    padding: 10px 11px;
+    font-size: 14.5px;
+    line-height: 1.42;
+    color: #1E2230;
+    outline: none;
+    overflow-y: auto;
+  }
+  #officeInput:focus { border-color: #7CD8EC; box-shadow: 0 0 0 2px rgba(124, 216, 236, 0.22); }
+  #officeInput::placeholder { color: #8F9BB2; }
+  .office-mic { width: 42px; height: 42px; border-color: #C9D4E6; }
+  .office-send {
+    flex: 0 0 auto;
+    height: 42px;
+    padding: 0 15px;
+    border: 0;
+    border-radius: 12px;
+    background: #4F6B57;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .office-send:disabled { opacity: 0.6; }
 
   /* 사무실 팀원 미니 시트 */
   .os-head { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
@@ -905,6 +1053,27 @@
     margin-top: 4px; background: var(--paper-soft); border: 1px solid var(--line-soft);
     border-radius: 12px; padding: 10px 11px; max-height: 210px; overflow-y: auto;
   }
+  .os-thread {
+    margin-top: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    max-height: 38dvh;
+    overflow-y: auto;
+    padding: 2px 1px;
+  }
+  .os-thread-item {
+    border: 1px solid var(--line-soft);
+    background: var(--paper-soft);
+    border-radius: 12px;
+    padding: 8px 10px;
+  }
+  .os-thread-item.from-me { background: #F1F5EE; border-color: var(--accent-line); }
+  .os-thread-item.latest { background: #FFFFFF; border-color: var(--accent-line); }
+  .os-thread-item.from-me.latest { background: #ECF3E9; }
+  .os-thread-meta { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .os-thread-meta b { color: var(--ink); font-weight: 800; }
+  .os-thread-text { margin-top: 3px; font-size: 13px; line-height: 1.6; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
   .os-msg-meta { font-size: 11.5px; color: var(--muted); }
   .os-msg-text {
     margin-top: 4px; font-size: 12.5px; line-height: 1.62; color: var(--ink);
@@ -979,11 +1148,29 @@
         </div>
         <div id="officeSummary" class="office-summary" aria-live="polite"></div>
         <div id="deskGrid" class="desk-grid"></div>
-        <div class="office-cta-row">
-          <button id="officeVoiceAllBtn" class="office-cta voice" type="button">🎤 말로 전체 지시</button>
-          <button id="officeAllBtn" class="office-cta" type="button">채팅으로 전체 지시</button>
-        </div>
+        <p class="office-hint">그림을 누르면 그 팀원에게만 말이 가요 · 답변은 말풍선에 떠요</p>
       </div>
+      <footer id="officeComposer" class="office-composer" aria-label="사무실에서 바로 말하기">
+        <div class="office-recipient-row">
+          <span class="office-recipient-label">받는 사람</span>
+          <div id="officeRecipientChipWrap"></div>
+          <button id="officeAllToggle" class="office-all-toggle" type="button" aria-pressed="false" title="활성 AI 팀원 모두에게">@전체</button>
+          <button id="officeThreadBtn" class="office-thread-btn" type="button" disabled title="한 팀원을 고르면 최근 대화를 펼쳐볼 수 있어요">대화</button>
+        </div>
+        <div class="office-compose-row">
+          <label class="sr-only" for="officeInput">메시지</label>
+          <textarea id="officeInput" rows="1" placeholder="팀원 그림을 눌러 선택하세요" maxlength="4000"></textarea>
+          <button id="officeMicBtn" class="mic-btn office-mic" type="button" aria-label="음성 입력" aria-pressed="false" title="음성 입력">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="3" width="6" height="11" rx="3"/>
+              <path d="M5 11a7 7 0 0 0 14 0"/>
+              <path d="M12 18v3"/>
+              <path d="M8.5 21h7"/>
+            </svg>
+          </button>
+          <button id="officeSendBtn" class="office-send" type="button">보내기</button>
+        </div>
+      </footer>
     </section>
     <nav id="roomTabs" class="room-tabs" aria-label="방 선택"></nav>
     <main id="timelineWrap" class="timeline-wrap">
@@ -1161,6 +1348,7 @@
     view: urlDefaultSender() === 'gpt' ? 'chat' : 'office',
     officeMessages: [],
     officeLoaded: false,
+    officeTarget: '',
     officeSheetMemberId: null,
     activeSheet: null,
     msgSheetId: null,
@@ -1205,11 +1393,16 @@
   var officeView = $('#officeView');
   var officeSummary = $('#officeSummary');
   var deskGrid = $('#deskGrid');
-  var officeAllBtn = $('#officeAllBtn');
-  var officeVoiceAllBtn = $('#officeVoiceAllBtn');
   var officeSheetBody = $('#officeSheetBody');
   var officeSheetTitle = $('#officeSheetTitle');
   var composerEl = document.querySelector('.composer');
+  var officeComposer = $('#officeComposer');
+  var officeInput = $('#officeInput');
+  var officeSendBtn = $('#officeSendBtn');
+  var officeMicBtn = $('#officeMicBtn');
+  var officeRecipientChipWrap = $('#officeRecipientChipWrap');
+  var officeAllToggle = $('#officeAllToggle');
+  var officeThreadBtn = $('#officeThreadBtn');
 
   function toast(msg) {
     toastEl.textContent = msg;
@@ -1387,11 +1580,24 @@
     if (!base) return spoken;
     return /[\s]$/.test(base) ? base + spoken : base + ' ' + spoken;
   }
+  function activeInputEl() {
+    return state.view === 'office' ? officeInput : messageInput;
+  }
+  function growInput(inp) {
+    if (!inp) return;
+    inp.style.height = 'auto';
+    var maxH = inp === officeInput ? 108 : 120;
+    var minH = inp === officeInput ? 42 : 40;
+    inp.style.height = Math.min(maxH, Math.max(minH, inp.scrollHeight)) + 'px';
+  }
   function setMicUi() {
-    micBtn.classList.toggle('on', micListening);
-    micBtn.setAttribute('aria-pressed', micListening ? 'true' : 'false');
-    micBtn.setAttribute('aria-label', micListening ? '음성 입력 중지' : '음성 입력');
-    micBtn.title = micListening ? '음성 입력 중지' : '음성 입력';
+    [micBtn, officeMicBtn].forEach(function (b) {
+      if (!b) return;
+      b.classList.toggle('on', micListening);
+      b.setAttribute('aria-pressed', micListening ? 'true' : 'false');
+      b.setAttribute('aria-label', micListening ? '음성 입력 중지' : '음성 입력');
+      b.title = micListening ? '음성 입력 중지' : '음성 입력';
+    });
   }
   function ensureRecognition() {
     if (micRecognition) return micRecognition;
@@ -1414,8 +1620,9 @@
         }
         micFinalText = finalText;
         micInterimText = interimText;
-        messageInput.value = joinSpeechText(micBaseText, micFinalText, micInterimText);
-        autoGrow();
+        var inp = activeInputEl();
+        inp.value = joinSpeechText(micBaseText, micFinalText, micInterimText);
+        growInput(inp);
         var spoken = String(finalText || '') + (interimText ? ' ' + String(interimText) : '');
         applyVoiceMentionDetection(spoken);
       };
@@ -1434,8 +1641,9 @@
     micStopping = false;
     clearTimeout(micStopTimer);
     setMicUi();
-    messageInput.value = joinSpeechText(micBaseText, micFinalText, '');
-    autoGrow();
+    var doneInput = activeInputEl();
+    doneInput.value = joinSpeechText(micBaseText, micFinalText, '');
+    growInput(doneInput);
     var got = (micFinalText || '').trim();
     micBaseText = ''; micFinalText = ''; micInterimText = '';
     micMentionKey = '';
@@ -1450,7 +1658,7 @@
     } else if (err && err !== 'aborted') {
       toast('음성 입력을 하지 못했어요. 다시 시도해 주세요.');
     }
-    if (got) { try { messageInput.focus(); } catch (e) {} }
+    if (got) { try { doneInput.focus(); } catch (e) {} }
   }
   function startListening() {
     if (!SpeechRecognitionCtor) { toast(MIC_UNSUPPORTED_MSG); return; }
@@ -1458,7 +1666,7 @@
     if (!rec) { toast(MIC_UNSUPPORTED_MSG); return; }
     if (micListening) return;
     stopSpeaking();
-    micBaseText = messageInput.value;
+    micBaseText = activeInputEl().value;
     micFinalText = '';
     micInterimText = '';
     micMentionKey = '';
@@ -1495,6 +1703,11 @@
     setMicUi();
   }
   micBtn.addEventListener('click', function () {
+    if (!SpeechRecognitionCtor) { toast(MIC_UNSUPPORTED_MSG); return; }
+    if (micListening) stopListening();
+    else startListening();
+  });
+  officeMicBtn.addEventListener('click', function () {
     if (!SpeechRecognitionCtor) { toast(MIC_UNSUPPORTED_MSG); return; }
     if (micListening) stopListening();
     else startListening();
@@ -1568,15 +1781,17 @@
   }
   function detectVoiceMentions(text) {
     var s = voiceNormText(text);
-    var out = { all: false, targets: [] };
+    var out = { all: false, targets: [], lead: [] };
     if (!s) return out;
     var hit = {};
     buildVoiceMentionRules().forEach(function (r) {
       var src = voiceAliasSource(r.alias, r.vocative);
-      var re = new RegExp('(?:^|[^가-힣a-z0-9])' + src + (r.vocative ? '' : '(?![가-힣a-z0-9])'));
+      var tail = r.vocative ? '' : '(?![가-힣a-z0-9])';
+      var re = new RegExp('(?:^|[^가-힣a-z0-9])' + src + tail);
       if (!re.test(s)) return;
       var k = voiceNormKey(r.target);
       if (!hit[k]) { hit[k] = true; out.targets.push(r.target); }
+      if (new RegExp('^' + src + tail).test(s) && out.lead.indexOf(r.target) < 0) out.lead.push(r.target);
     });
     if (/(?:^|[,.!?~]\s*)\s*(?:얘들아|다들|모두야|모두|전체야|전체요|전체)(?=[\s,!?~.]|$)/.test(s)) out.all = true;
     return out;
@@ -1601,6 +1816,40 @@
       ids = activeAiMembers().map(function (m) { return m.id; });
     }
     if (!ids.length) return;
+
+    // 사무실 뷰: 한 사람에게만 말 걸기 — 부르는 이름이 맨 앞에 있으면 그 사람으로 바꾸고,
+    // 아직 고른 사람이 없을 때만 음성으로 한 명(또는 @전체)을 자동 선택한다.
+    if (state.view === 'office') {
+      var leadIds = [];
+      (det.lead || []).forEach(function (t) {
+        var lm = findAiMemberForVoiceTarget(t);
+        if (lm && leadIds.indexOf(lm.id) < 0) leadIds.push(lm.id);
+      });
+      var target = '';
+      if (leadIds.length === 1) target = leadIds[0];
+      else if (!det.targets.length && det.all) target = 'all';
+      else if (!state.officeTarget && ids.length === 1) target = ids[0];
+      if (!target) {
+        if (!state.officeTarget && ids.length > 1) {
+          var multiKey = 'office-multi:' + ids.slice().sort().join('|');
+          if (multiKey !== micMentionKey) {
+            micMentionKey = multiKey;
+            toast('여러 팀원 이름이 들렸어요. 그림을 눌러 한 명을 고르거나 @전체를 눌러 주세요');
+          }
+        }
+        return;
+      }
+      if (target === state.officeTarget) return;
+      var officeKey = 'office:' + target;
+      if (officeKey === micMentionKey) return;
+      micMentionKey = officeKey;
+      setOfficeTarget(target);
+      var om = target === 'all' ? null : findMemberById(target);
+      toast((target === 'all' ? '@전체' : (om && om.mention ? '@' + om.mention : (om ? om.name : target))) + ' 선택');
+      return;
+    }
+
+    // 채팅 탭 — 기존 멘션 칩 자동 선택
     var key = ids.slice().sort().join('|');
     if (key === micMentionKey) return;
     micMentionKey = key;
@@ -1677,6 +1926,7 @@
     state.members = [];
     state.officeMessages = [];
     state.officeLoaded = false;
+    state.officeTarget = '';
     state.officeSheetMemberId = null;
     state.selectedMentions = [];
     showLock(typeof message === 'string' ? message : '');
@@ -1764,7 +2014,7 @@
     var prevTop = timelineWrap.scrollTop;
     return teamGet('?room=' + encodeURIComponent(state.roomId) + '&limit=100')
       .then(function (data) {
-        applyData(data, { allowAutoRead: true });
+        applyData(data, { allowAutoRead: opts.allowAutoRead !== false });
         renderAll();
         if (opts.scrollTo === 'bottom') scrollBottom();
         else if (opts.scrollTo === 'top') timelineWrap.scrollTop = 0;
@@ -2017,33 +2267,56 @@
     if (arr.length <= max) return arr.join('');
     return arr.slice(0, max).join('').replace(/[\s.,;:!?~\-]+$/, '') + '…';
   }
-  function officeFindRelated(member) {
+  function isAllMentionEntry(x) {
+    if (!x) return false;
+    var id = String(x.id || '').toLowerCase();
+    var nm = String(x.name || '').trim().replace(/^@+/, '').toLowerCase();
+    return id === 'all' || id === 'm_all' || id === 'everyone'
+      || nm === '전체' || nm === 'all' || nm === '모두';
+  }
+  function mentionAddressesMember(x, member, includeAll) {
+    if (!member || !x) return false;
+    if (includeAll && isAllMentionEntry(x)) return true;
+    return x.id === member.id || x.name === member.mention || x.name === member.name;
+  }
+  function officeMessageTime(m, fallback) {
+    var t = Date.parse(m && m.createdAt);
+    return isNaN(t) ? fallback : t;
+  }
+  function officeThreadMessages(member) {
+    var out = [];
+    if (!member) return out;
+    (state.officeMessages || []).forEach(function (m, i) {
+      if (!m) return;
+      var own = m.senderId === member.id || m.senderName === member.name;
+      var addressed = !!(m.mentions && m.mentions.some(function (x) { return mentionAddressesMember(x, member, true); }));
+      if (own || addressed) out.push({ m: m, t: officeMessageTime(m, i), i: i });
+    });
+    out.sort(function (a, b) { return a.t - b.t || a.i - b.i; });
+    return out.map(function (x) { return x.m; });
+  }
+  function officeMemberInfo(member) {
     var list = state.officeMessages || [];
-    var best = null;
-    var bestAt = -Infinity;
+    var own = null, ownT = -Infinity, ownI = -1;
+    var ask = null, askT = -Infinity, askI = -1;
     for (var i = 0; i < list.length; i++) {
       var m = list[i];
       if (!m) continue;
-      var related = m.senderId === member.id || m.senderName === member.name;
-      if (!related && m.mentions && m.mentions.length) {
-        for (var j = 0; j < m.mentions.length; j++) {
-          var mm = m.mentions[j];
-          if (!mm) continue;
-          if (mm.id === member.id || mm.name === member.mention || mm.name === member.name) { related = true; break; }
-        }
+      var t = officeMessageTime(m, i);
+      var fromMember = m.senderId === member.id || m.senderName === member.name;
+      if (fromMember) {
+        if (t > ownT || (t === ownT && i >= ownI)) { own = m; ownT = t; ownI = i; }
+      } else if (m.mentions && m.mentions.some(function (x) { return mentionAddressesMember(x, member, true); })) {
+        if (t > askT || (t === askT && i >= askI)) { ask = m; askT = t; askI = i; }
       }
-      if (!related) continue;
-      var t = Date.parse(m.createdAt);
-      if (isNaN(t)) t = i;
-      if (t >= bestAt) { bestAt = t; best = m; }
     }
-    return best;
-  }
-  function officeMemberInfo(member) {
-    var msg = officeFindRelated(member);
+    var latest = null;
+    if (own && (!ask || ownT >= askT)) latest = own;
+    else if (ask) latest = ask;
     var status = 'idle';
-    if (msg) status = (msg.status === 'doing' || msg.status === 'done' || msg.status === 'waiting') ? msg.status : 'waiting';
-    return { msg: msg, status: status };
+    if (latest) status = (latest.status === 'doing' || latest.status === 'done' || latest.status === 'waiting') ? latest.status : 'waiting';
+    var pending = !!(ask && (!own || askT > ownT) && status === 'waiting');
+    return { msg: latest, ownMsg: own, askMsg: ask, status: status, pending: pending };
   }
   function officeSnippet(text) {
     var s = String(text || '');
@@ -2055,10 +2328,13 @@
     return s;
   }
   function officeBubbleText(info) {
-    if (!info.msg) return '대기 중';
-    var line = officeSnippet(info.msg.text);
-    if (!line) return info.status === 'waiting' ? '확인 필요해요!' : (info.status === 'doing' ? '작업 중…' : '완료 · 대기 중');
-    return clipText(line, 13);
+    if (info.ownMsg) {
+      var line = officeSnippet(info.ownMsg.text);
+      if (line) return clipText(line, 52);
+      return info.status === 'doing' ? '작업 중…' : (info.status === 'done' ? '완료했어요' : '확인했어요');
+    }
+    if (info.askMsg) return info.status === 'waiting' ? '답변 기다리는 중…' : (OFFICE_STATUS_LABEL[info.status] || '대기 중');
+    return '대기 중';
   }
   function officeRobotSvg(theme, status) {
     var st = status || 'idle';
@@ -2128,13 +2404,19 @@
     var st = info.status;
     var label = OFFICE_STATUS_LABEL[st] || '대기 중';
     var bubbleText = officeBubbleText(info);
-    var card = el('button', 'desk-card st-' + st);
+    var targeted = state.officeTarget === member.id || state.officeTarget === 'all';
+    var card = el('button', 'desk-card st-' + st + (targeted ? ' targeted' : ''));
     card.type = 'button';
     card.dataset.memberId = member.id;
     card.dataset.status = st;
-    card.setAttribute('aria-label', member.name + ' · ' + theme.role + ' · ' + label + ' — 눌러서 최근 메시지 보기');
-    var bubble = el('span', 'desk-bubble', bubbleText);
-    bubble.title = bubbleText;
+    card.style.setProperty('--tone', theme.accent || theme.main);
+    card.style.setProperty('--tone-soft', theme.light || '#DCE7F5');
+    card.style.setProperty('--tone-ink', theme.dark || '#22303F');
+    card.setAttribute('aria-pressed', state.officeTarget === member.id ? 'true' : 'false');
+    card.setAttribute('aria-label', member.name + ' · ' + theme.role + ' · ' + label + (state.officeTarget === member.id ? ' · 말 거는 중' : '') + ' — 눌러서 이 팀원에게 바로 말 걸기');
+    var bubble = el('span', 'desk-bubble');
+    bubble.appendChild(el('span', 'desk-bubble-text', bubbleText));
+    bubble.title = info.ownMsg ? String(info.ownMsg.text || '') : bubbleText;
     card.appendChild(bubble);
     var badge = el('span', 'desk-status st-' + st, OFFICE_BADGE[st] || '·');
     badge.setAttribute('aria-hidden', 'true');
@@ -2142,12 +2424,13 @@
     var scene = el('span', 'desk-scene');
     scene.innerHTML = officeRobotSvg(theme, st);
     card.appendChild(scene);
-    var name = el('span', 'desk-name');
-    name.appendChild(el('b', '', member.name));
-    name.appendChild(document.createTextNode(' · ' + theme.role));
-    name.title = member.name + ' · ' + theme.role;
-    card.appendChild(name);
-    card.addEventListener('click', function () { openOfficeSheet(member.id); });
+    var nameWrap = el('span', 'desk-name-wrap');
+    var pill = el('span', 'desk-name-pill', member.name);
+    pill.title = member.name;
+    nameWrap.appendChild(pill);
+    nameWrap.appendChild(el('span', 'desk-role', theme.role));
+    card.appendChild(nameWrap);
+    card.addEventListener('click', function () { selectOfficeMember(member.id); });
     return card;
   }
   function renderOffice() {
@@ -2178,6 +2461,106 @@
     addSum('doing', '작업 중', counts.doing);
     officeSummary.appendChild(el('span', 'sep', ' · '));
     addSum('done', '완료', counts.done);
+    renderOfficeRecipient();
+  }
+  function applyOfficeTargetUI() {
+    if (!deskGrid) return;
+    var cards = deskGrid.querySelectorAll('.desk-card');
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      var id = c.dataset.memberId;
+      var on = state.officeTarget === id || state.officeTarget === 'all';
+      c.classList.toggle('targeted', on);
+      c.setAttribute('aria-pressed', state.officeTarget === id ? 'true' : 'false');
+    }
+    renderOfficeRecipient();
+  }
+  function officeTargetLabel(target) {
+    if (target === 'all') return '@전체';
+    var m = target ? findMemberById(target) : null;
+    return m ? m.name : '';
+  }
+  function renderOfficeRecipient() {
+    if (!officeRecipientChipWrap) return;
+    officeRecipientChipWrap.innerHTML = '';
+    var t = state.officeTarget;
+    var member = (t && t !== 'all') ? findMemberById(t) : null;
+    var isAll = t === 'all';
+    if (member) {
+      var theme = officeThemeFor(member);
+      var chip = el('button', 'office-target-chip');
+      chip.type = 'button';
+      chip.style.setProperty('--chip-bg', theme.light);
+      chip.style.setProperty('--chip-ink', theme.dark);
+      chip.style.setProperty('--chip-line', theme.accent || theme.main);
+      chip.style.setProperty('--chip-dot', theme.main);
+      chip.setAttribute('aria-label', '받는 사람 ' + member.name + ' — 눌러서 선택 해제');
+      chip.title = '눌러서 받는 사람 해제';
+      chip.appendChild(el('span', 'dot'));
+      chip.appendChild(document.createTextNode(member.name));
+      chip.appendChild(el('span', 'x', '×'));
+      chip.addEventListener('click', function () { clearOfficeTarget(); try { officeInput.focus(); } catch (e) {} });
+      officeRecipientChipWrap.appendChild(chip);
+    } else if (isAll) {
+      var allChip = el('button', 'office-target-chip all');
+      allChip.type = 'button';
+      allChip.setAttribute('aria-label', '받는 사람 @전체 — 눌러서 선택 해제');
+      allChip.appendChild(document.createTextNode('@전체'));
+      allChip.appendChild(el('span', 'x', '×'));
+      allChip.addEventListener('click', function () { clearOfficeTarget(); try { officeInput.focus(); } catch (e) {} });
+      officeRecipientChipWrap.appendChild(allChip);
+    } else {
+      officeRecipientChipWrap.appendChild(el('span', 'office-target-empty', '없음 · 그림을 눌러 선택'));
+    }
+    officeAllToggle.classList.toggle('on', isAll);
+    officeAllToggle.setAttribute('aria-pressed', isAll ? 'true' : 'false');
+    officeThreadBtn.disabled = !member;
+    officeThreadBtn.title = member ? member.name + '의 최근 대화 펼쳐보기' : '한 팀원을 고르면 최근 대화를 펼쳐볼 수 있어요';
+    if (officeInput) {
+      officeInput.placeholder = member
+        ? member.name + '에게 바로 말하기…'
+        : (isAll ? '@전체에게 바로 말하기…' : '팀원 그림을 눌러 선택하세요');
+    }
+  }
+  function setOfficeTarget(target, opts) {
+    opts = opts || {};
+    var next = '';
+    if (target === 'all') next = 'all';
+    else if (target) {
+      var mem = findMemberById(target);
+      if (mem && mem.active !== false && mem.kind !== 'human') next = mem.id;
+    }
+    state.officeTarget = next;
+    if (!opts.keepMentions) {
+      if (next === 'all') state.selectedMentions = activeAiMembers().map(function (m) { return m.id; });
+      else if (next) state.selectedMentions = [next];
+      else state.selectedMentions = [];
+      renderMentionRow();
+    }
+    applyOfficeTargetUI();
+  }
+  function clearOfficeTarget() {
+    setOfficeTarget('');
+  }
+  function selectOfficeMember(memberId, opts) {
+    opts = opts || {};
+    setOfficeTarget(memberId);
+    if (opts.focus !== false) {
+      try { officeInput.focus({ preventScroll: true }); } catch (e) { try { officeInput.focus(); } catch (e2) {} }
+    }
+    if (opts.voice) startListening();
+  }
+  function syncOfficeTargetFromMentions() {
+    var ai = activeAiMembers();
+    var ids = ai.map(function (m) { return m.id; });
+    var sel = state.selectedMentions || [];
+    var next = '';
+    if (sel.length === 1 && ids.indexOf(sel[0]) >= 0) next = sel[0];
+    else if (ids.length && sel.length === ids.length && ids.every(function (id) { return sel.indexOf(id) >= 0; })) next = 'all';
+    if (next !== state.officeTarget) {
+      state.officeTarget = next;
+      applyOfficeTargetUI();
+    }
   }
   function fetchOffice(opts) {
     opts = opts || {};
@@ -2188,6 +2571,10 @@
         if (Array.isArray(data.members)) state.members = data.members;
         state.officeMessages = Array.isArray(data.messages) ? data.messages : [];
         state.officeLoaded = true;
+        if (state.officeTarget && state.officeTarget !== 'all') {
+          var still = state.members.some(function (m) { return m.id === state.officeTarget && m.active !== false && m.kind !== 'human'; });
+          if (!still) state.officeTarget = '';
+        }
         renderOffice();
         if (!opts.silent) toast('새로고침했어요');
         return true;
@@ -2212,14 +2599,21 @@
   function setView(v) {
     var next = v === 'chat' ? 'chat' : 'office';
     var changed = state.view !== next;
+    if (changed) abortListening();
     state.view = next;
     applyView();
     if (next === 'office') {
+      syncOfficeTargetFromMentions();
       renderOffice();
-      if (state.token && changed) fetchOffice({ silent: true });
+      if (state.token && changed) {
+        fetchOffice({ silent: true });
+        refreshCurrent({ silent: true, allowAutoRead: false });
+      }
     } else {
       scrollBottom();
-      if (changed && state.token && !state.messages.length && !state.loadingRoom) refreshCurrent({ silent: true });
+      if (changed && state.token && !state.loadingRoom) {
+        refreshCurrent({ silent: true }).then(function (ok) { if (ok) scrollBottom(); });
+      }
     }
   }
   function openOfficeSheet(memberId) {
@@ -2254,47 +2648,53 @@
     var pill = el('span', 'os-status-pill st-' + st, (st === 'waiting' ? '! ' : '') + (OFFICE_STATUS_LABEL[st] || '대기 중'));
     officeSheetBody.appendChild(pill);
 
-    officeSheetBody.appendChild(el('div', 'field-label', '최근 메시지'));
-    if (info.msg) {
-      var box = el('div', 'os-msg');
-      box.appendChild(el('div', 'os-msg-meta', (info.msg.senderName || '') + ' · ' + fmtMsgTime(info.msg.createdAt) + ' · ' + (STATUS_LABEL[info.msg.status] || '대기')));
-      box.appendChild(el('div', 'os-msg-text', info.msg.text || ''));
-      officeSheetBody.appendChild(box);
+    officeSheetBody.appendChild(el('div', 'field-label', '최근 대화'));
+    var thread = officeThreadMessages(member).slice(-12);
+    if (thread.length) {
+      var list = el('div', 'os-thread');
+      thread.forEach(function (m, idx) {
+        var sm = m.senderId ? findMemberById(m.senderId) : null;
+        var mine = m.senderId === 'm_owner' || !!(sm && sm.kind === 'human');
+        var item = el('div', 'os-thread-item' + (mine ? ' from-me' : '') + (idx === thread.length - 1 ? ' latest' : ''));
+        var meta = el('div', 'os-thread-meta');
+        meta.appendChild(el('b', '', m.senderName || ''));
+        meta.appendChild(document.createTextNode('· ' + fmtMsgTime(m.createdAt)));
+        var st2 = m.status === 'doing' || m.status === 'done' ? m.status : 'waiting';
+        meta.appendChild(el('span', 'status-badge st-' + st2, STATUS_LABEL[st2]));
+        item.appendChild(meta);
+        if (m.mentions && m.mentions.length) {
+          var mrow = el('div', 'msg-mentions');
+          m.mentions.forEach(function (x) { mrow.appendChild(el('span', 'mention-chip', '@' + x.name)); });
+          item.appendChild(mrow);
+        }
+        item.appendChild(el('div', 'os-thread-text', m.text || ''));
+        list.appendChild(item);
+      });
+      officeSheetBody.appendChild(list);
     } else {
       officeSheetBody.appendChild(el('div', 'os-empty', '아직 주고받은 메시지가 없어요.'));
     }
 
     var actions = el('div', 'office-sheet-actions');
-    var assign = el('button', 'primary-btn', '💬 이 팀원에게 지시하기');
+    var assign = el('button', 'primary-btn', '💬 바로 말 걸기');
     assign.type = 'button';
     assign.id = 'officeAssignBtn';
-    assign.addEventListener('click', function () { assignToMember(member.id); });
+    assign.addEventListener('click', function () {
+      closeSheets();
+      selectOfficeMember(member.id, { focus: true });
+    });
     actions.appendChild(assign);
-    var voice = el('button', 'primary-btn voice', '🎤 말로 지시');
+    var voice = el('button', 'primary-btn voice', '🎤 말로 말하기');
     voice.type = 'button';
     voice.id = 'officeVoiceAssignBtn';
-    voice.setAttribute('aria-label', member.name + '에게 말로 지시하기');
-    voice.addEventListener('click', function () { assignToMember(member.id, { voice: true }); });
+    voice.setAttribute('aria-label', member.name + '에게 말로 말하기');
+    voice.addEventListener('click', function () {
+      closeSheets();
+      selectOfficeMember(member.id, { focus: true, voice: true });
+    });
     actions.appendChild(voice);
     officeSheetBody.appendChild(actions);
-  }
-  function assignToMember(memberId, opts) {
-    var member = findMemberById(memberId);
-    if (!member) return;
-    closeSheets();
-    state.selectedMentions = [member.id];
-    setView('chat');
-    renderMentionRow();
-    try { messageInput.focus(); } catch (e) {}
-    if (opts && opts.voice) startListening();
-  }
-  function assignToAll(opts) {
-    var ids = officeAiMembers().map(function (m) { return m.id; });
-    state.selectedMentions = ids.slice();
-    setView('chat');
-    renderMentionRow();
-    try { messageInput.focus(); } catch (e) {}
-    if (opts && opts.voice) startListening();
+    officeSheetBody.appendChild(el('p', 'sheet-note', '사무실 화면을 벗어나지 않고 바로 말을 걸어요. 같은 대화가 채팅 탭에도 그대로 남아요.'));
   }
 
   function buildMessage(m) {
@@ -2753,11 +3153,7 @@
   }
 
   // ------------------------------------------------------------ 입력 바
-  function autoGrow() {
-    messageInput.style.height = 'auto';
-    messageInput.style.height = Math.min(120, Math.max(40, messageInput.scrollHeight)) + 'px';
-  }
-  messageInput.addEventListener('input', autoGrow);
+  messageInput.addEventListener('input', function () { growInput(messageInput); });
   messageInput.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
       e.preventDefault();
@@ -2765,6 +3161,24 @@
     }
   });
   sendBtn.addEventListener('click', sendMessage);
+
+  // 사무실 인라인 입력바
+  officeInput.addEventListener('input', function () { growInput(officeInput); });
+  officeInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      sendOfficeMessage();
+    }
+  });
+  officeSendBtn.addEventListener('click', sendOfficeMessage);
+  officeAllToggle.addEventListener('click', function () {
+    if (state.officeTarget === 'all') clearOfficeTarget();
+    else setOfficeTarget('all');
+    try { officeInput.focus({ preventScroll: true }); } catch (e) {}
+  });
+  officeThreadBtn.addEventListener('click', function () {
+    if (state.officeTarget && state.officeTarget !== 'all') openOfficeSheet(state.officeTarget);
+  });
 
   function senderForSend() {
     if (state.sender === 'gpt') {
@@ -2806,11 +3220,13 @@
     teamPost(body)
       .then(function () {
         messageInput.value = '';
-        autoGrow();
+        growInput(messageInput);
         state.selectedMentions = [];
+        state.officeTarget = '';
         renderMentionRow();
+        applyOfficeTargetUI();
         toast('보냈어요');
-        return refreshCurrent({ silent: true, scrollTo: 'bottom' });
+        return refreshCurrent({ silent: true, scrollTo: 'bottom' }).then(function () { return fetchOffice({ silent: true }); });
       })
       .catch(function (err) {
         if (err && err.status === 401) { lockExpired(); return; }
@@ -2820,6 +3236,50 @@
         state.busy = false;
         sendBtn.disabled = false;
         sendBtn.textContent = '전송';
+      });
+  }
+
+  // 사무실 화면에서 바로 말 걸기 — 고른 한 사람(또는 @전체)에게만 멘션
+  function sendOfficeMessage() {
+    var text = officeInput.value.trim();
+    if (!text) { try { officeInput.focus(); } catch (e) {} return; }
+    if (!state.officeTarget) {
+      toast('먼저 팀원 그림을 누르거나 @전체를 골라 주세요');
+      return;
+    }
+    if (state.busy) return;
+    abortListening();
+    var target = state.officeTarget;
+    var mentions = target === 'all' ? ['all'] : [target];
+    var body = {
+      action: 'send',
+      room: state.roomId,
+      sender: senderForSend(),
+      mentions: mentions,
+      text: text,
+      status: 'waiting'
+    };
+    state.busy = true;
+    officeSendBtn.disabled = true;
+    officeSendBtn.textContent = '…';
+    teamPost(body)
+      .then(function () {
+        officeInput.value = '';
+        growInput(officeInput);
+        toast(officeTargetLabel(target) + '에게 보냈어요');
+        return Promise.all([
+          fetchOffice({ silent: true }),
+          refreshCurrent({ silent: true, allowAutoRead: false, scrollTo: 'bottom' })
+        ]);
+      })
+      .catch(function (err) {
+        if (err && err.status === 401) { lockExpired(); return; }
+        toast((err && err.message) || '보내지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+      })
+      .then(function () {
+        state.busy = false;
+        officeSendBtn.disabled = false;
+        officeSendBtn.textContent = '보내기';
       });
   }
 
@@ -2833,8 +3293,6 @@
   $('#lockTopBtn').addEventListener('click', function () { lock(); });
   viewOfficeBtn.addEventListener('click', function () { setView('office'); });
   viewChatBtn.addEventListener('click', function () { setView('chat'); });
-  officeAllBtn.addEventListener('click', function () { assignToAll(); });
-  officeVoiceAllBtn.addEventListener('click', function () { assignToAll({ voice: true }); });
 
   // ------------------------------------------------------------ 자동 새로고침
   setInterval(function () {
