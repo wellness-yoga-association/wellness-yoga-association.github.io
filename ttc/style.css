@@ -66,23 +66,23 @@ img { max-width: 100%; }
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 44px 20px 28px;
+  padding: 26px 20px 18px;
   max-width: 420px;
   width: 100%;
   margin: 0 auto;
 }
-.hero { text-align: center; margin-bottom: 22px; }
+.hero { text-align: center; margin-bottom: 14px; }
 .emblem {
-  width: 88px; height: 88px; margin: 0 auto 14px;
-  border-radius: 30px;
+  width: 78px; height: 78px; margin: 0 auto 10px;
+  border-radius: 26px;
   display: flex; align-items: center; justify-content: center;
   background: linear-gradient(155deg, #FFFFFF 0%, #F1E8FA 55%, #E4F1DD 100%);
   border: 2px solid #FFFFFF;
   box-shadow: 0 10px 26px rgba(109, 82, 140, 0.20), inset 0 -3px 0 rgba(109, 82, 140, 0.08);
 }
-.hero h1 { margin: 0; font-size: 27px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
-.hero-sub { margin: 6px 0 0; font-size: 13.5px; font-weight: 700; color: var(--lavender); letter-spacing: 0.01em; }
-.hero-tag { margin: 10px auto 0; display: inline-flex; gap: 6px; align-items: center; padding: 5px 12px; border-radius: 999px; background: var(--sage-soft); border: 1px solid var(--sage-line); color: var(--sage-deep); font-size: 12px; font-weight: 800; }
+.hero h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+.hero-sub { margin: 5px 0 0; font-size: 13.5px; font-weight: 700; color: var(--lavender); letter-spacing: 0.01em; }
+.hero-tag { margin: 8px auto 0; display: inline-flex; gap: 6px; align-items: center; padding: 4px 12px; border-radius: 999px; background: var(--sage-soft); border: 1px solid var(--sage-line); color: var(--sage-deep); font-size: 12px; font-weight: 800; }
 
 .card {
   background: var(--paper);
@@ -91,10 +91,10 @@ img { max-width: 100%; }
   padding: 16px;
   box-shadow: 0 2px 10px rgba(94, 72, 38, 0.05);
 }
-.login-card { padding: 20px 18px 18px; }
-.card-title { margin: 0 0 4px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
-.hint { margin: 0 0 14px; font-size: 13px; color: var(--muted); line-height: 1.55; }
-.field { margin-bottom: 12px; }
+.login-card { padding: 16px 16px 14px; }
+.card-title { margin: 0 0 3px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+.hint { margin: 0 0 11px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.field { margin-bottom: 10px; }
 .field > label, .f-label {
   display: block; font-size: 12.5px; font-weight: 800; color: var(--ink-soft);
   margin: 0 0 5px 2px; letter-spacing: -0.01em;
@@ -105,7 +105,7 @@ img { max-width: 100%; }
   border: 1.5px solid var(--line);
   background: #FFFFFF;
   border-radius: 14px;
-  padding: 12px 13px;
+  padding: 11px 13px;
   font-size: 16px;
   font-weight: 600;
   outline: none;
@@ -144,7 +144,7 @@ img { max-width: 100%; }
 .btn.small { padding: 9px 12px; font-size: 13.5px; border-radius: 12px; }
 .btn.full { width: 100%; }
 .form-error { min-height: 18px; margin: 10px 2px 0; font-size: 13px; font-weight: 700; color: var(--danger); }
-.login-foot { margin-top: 12px; font-size: 11.5px; color: var(--muted); text-align: center; line-height: 1.5; }
+.login-foot { margin-top: 8px; font-size: 11.5px; color: var(--muted); text-align: center; line-height: 1.5; }
 .link-btn {
   border: 0; background: transparent; color: var(--lavender-deep);
   font-size: 13.5px; font-weight: 800; padding: 12px 8px; margin-top: 8px;
@@ -407,6 +407,7 @@ img { max-width: 100%; }
 .post-card { padding: 13px 13px 10px; margin-bottom: 9px; }
 .post-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 5px; }
 .post-nick { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+.post-nick.teacher { color: var(--sage-deep); }
 .post-teacher-tag { background: var(--sage); border-color: var(--sage); color: #FFFFFF; }
 .post-time { font-size: 11px; color: var(--muted); font-weight: 700; margin-left: auto; white-space: nowrap; }
 .post-text { margin: 0; font-size: 14.5px; font-weight: 600; color: var(--ink-soft); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }

@@ -114,7 +114,7 @@
     var col = tile[0], row = tile[1];
     var px = sp.cols > 1 ? (col / (sp.cols - 1)) * 100 : 0;
     var py = sp.rows > 1 ? (row / (sp.rows - 1)) * 100 : 0;
-    return 'background-image:url("' + sp.src + '");background-size:' + (sp.cols * 100) + '% ' + (sp.rows * 100) + '%;background-position:' + px.toFixed(3) + '% ' + py.toFixed(3) + '%;';
+    return 'background-image:url(\'' + sp.src + '\');background-size:' + (sp.cols * 100) + '% ' + (sp.rows * 100) + '%;background-position:' + px.toFixed(3) + '% ' + py.toFixed(3) + '%;';
   }
   function emptyBox(ico, title, sub) {
     return '<div class="empty-box"><div class="empty-ico">' + ico + '</div><div class="empty-title">' + esc(title) + '</div><div class="empty-sub">' + esc(sub) + '</div></div>';
@@ -513,8 +513,8 @@
     var html = '<article class="card post-card" data-post-id="' + esc(p.id) + '">';
     html += '<div class="post-head">';
     if (p.tag) html += '<span class="badge ' + tagCls + '">' + esc(p.tag) + '</span>';
-    html += '<span class="post-nick">' + (p.role === 'teacher' ? '🍃 ' : '🌱 ') + esc(p.nickname) + '</span>';
-    if (p.role === 'teacher') html += '<span class="badge post-teacher-tag">선생님</span>';
+    html += '<span class="post-nick' + (p.role === 'teacher' ? ' teacher' : '') + '">' + (p.role === 'teacher' ? '🍃 ' : '🌱 ') + esc(p.nickname) + '</span>';
+    if (p.role === 'teacher') html += '<span class="badge k-open">진행 선생님</span>';
     html += '<span class="post-time">' + fmtAgo(p.createdAt) + '</span>';
     html += '</div>';
     html += '<p class="post-text">' + esc(p.text) + '</p>';
