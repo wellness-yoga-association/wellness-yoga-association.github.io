@@ -2218,6 +2218,37 @@
   .ar-preset small { font-size: 0.6rem; font-weight: 700; color: var(--ink-muted); }
   .ar-preset.active { background: var(--sage-soft); border-color: var(--sage); color: var(--sage); }
   .ar-preset.active small { color: var(--sage); }
+  /* ---- v99 아로마 추천 레시피 6종 ---- */
+  .ar-recipes { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .ar-recipes-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; }
+  @media (min-width: 620px) { .ar-recipes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .ar-recipe { display: flex; flex-direction: column; align-items: stretch; gap: 3px; text-align: left; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-family: inherit; padding: 8px 10px; border-radius: 11px; min-width: 0; cursor: pointer; line-height: 1.35; }
+  .ar-recipe.active { border-color: var(--sage); background: var(--sage-soft); }
+  .ar-recipe-top { display: flex; align-items: center; gap: 3px 7px; flex-wrap: wrap; min-width: 0; }
+  .ar-recipe-name { font-size: 0.84rem; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
+  .ar-recipe.active .ar-recipe-name { color: var(--sage); }
+  .ar-recipe-use { font-size: 0.64rem; font-weight: 700; color: var(--ink-muted); }
+  .ar-recipe-ratio { font-size: 0.7rem; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+  .ar-recipe-ratio b { font-family: 'JetBrains Mono', monospace; color: var(--sage); font-weight: 800; }
+  .ar-recipe-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .ar-tag { display: inline-flex; align-items: center; font-size: 0.58rem; font-weight: 800; border-radius: 999px; padding: 1px 6px; white-space: nowrap; }
+  .ar-tag.photo { color: var(--pay); background: var(--pay-soft); }
+  .ar-tag.caution { color: var(--lavender); background: var(--lavender-soft); }
+  .ar-recipe-sel { display: flex; flex-direction: column; gap: 3px; background: var(--bg); border: 1px solid var(--sage); border-radius: 11px; padding: 8px 10px; font-size: 0.72rem; color: var(--ink); line-height: 1.45; }
+  .ar-recipe-sel-head { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .ar-recipe-sel-head b { font-size: 0.8rem; font-weight: 800; color: var(--sage); }
+  .ar-recipe-sel-std { font-size: 0.62rem; font-weight: 700; color: var(--ink-muted); }
+  .ar-recipe-sel-drops { font-weight: 700; overflow-wrap: anywhere; }
+  .ar-recipe-sel-drops b { font-family: 'JetBrains Mono', monospace; color: var(--sage); }
+  .ar-recipe-sel-pct { font-size: 0.6rem; color: var(--ink-muted); font-weight: 700; }
+  .ar-recipe-sel-total { font-size: 0.66rem; color: var(--ink-muted); font-weight: 700; }
+  .ar-recipe-sel-warn { font-size: 0.64rem; color: var(--ink-muted); line-height: 1.45; }
+  .ar-oil-legend { margin: 0; font-size: 0.62rem; color: var(--ink-muted); line-height: 1.55; }
+  .ar-oil-grid { display: flex; flex-wrap: wrap; gap: 5px; }
+  .ar-oil-item { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--border); background: var(--surface); border-radius: 9px; padding: 4px 7px; font-size: 0.68rem; font-weight: 700; color: var(--ink); font-family: inherit; cursor: pointer; min-width: 0; }
+  .ar-oil-item .ar-note { margin-left: 0; }
+  .ar-ws-note { margin-top: 12px; border: 1px dashed var(--border); background: var(--surface-soft); border-radius: 13px; padding: 10px 12px; font-size: 0.7rem; color: var(--ink-muted); line-height: 1.5; text-align: center; }
+  .ar-ws-note b { color: var(--sage); font-weight: 800; }
   .ar-result { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--bg); border: 1px solid var(--sage); border-radius: 12px; padding: 9px 11px; flex-wrap: wrap; }
   .ar-res-main { display: flex; align-items: baseline; gap: 3px; flex: 0 0 auto; }
   .ar-res-main b { font-family: 'JetBrains Mono', monospace; font-size: 1.7rem; font-weight: 800; color: var(--sage); letter-spacing: -0.05em; line-height: 1; }
@@ -4075,8 +4106,18 @@
             <div class="ar-pills" id="arModePills" role="group" aria-label="용도별 빠른 설정"></div>
           </div>
 
+          <div class="ar-recipes" id="arRecipes" aria-label="추천 레시피 6종"></div>
+
           <p class="ar-calc-note">에센셜 오일 방울 수 = 총 용량(ml) × 20방울 × 희석률(%). 나머지는 베이스(캐리어 오일·정제수 등)로 채우고, <b>100%</b>는 베이스 없이 원액(디퓨저·롤온 원액)으로 담는 기준이에요.</p>
         </div>
+
+        <details class="ar-cc" id="arOilBook">
+          <summary><span class="ar-cc-sum">🧴 계산기 오일 목록 · 안전 태그<small id="arOilBookCount">21종</small></span><span class="ar-cc-caret" aria-hidden="true">▾</span></summary>
+          <div class="ar-cc-body">
+            <p class="ar-oil-legend">오일을 누르면 직접 비율 계산기의 빈 칸에 이름이 들어가요. <span class="ar-tag photo">광독성</span> 피부 도포 후 자외선 노출 주의 · <span class="ar-tag caution">임산부·영유아</span> 해당 시 사용 주의</p>
+            <div class="ar-oil-grid" id="arOilGrid"></div>
+          </div>
+        </details>
 
         <details class="ar-cc" id="arCustomCalc">
           <summary><span class="ar-cc-sum">🧪 직접 비율 계산기<small>내 조합 2~4가지</small></span><span class="ar-cc-caret" aria-hidden="true">▾</span></summary>
@@ -4115,6 +4156,8 @@
     </div>
 
     <div class="ar-grid" id="arGrid"></div>
+    <div class="ar-ws-note">🌿 전체 15종 블렌딩·실습은 <b>웰니스요가협회 아로마 원데이 워크샵</b>에서 만나보실 수 있어요.</div>
+    <datalist id="arOilNames"></datalist>
   </div>
 
   <!-- 🧘‍♀️ 명상 멘트 -->
@@ -8394,6 +8437,58 @@ setTimeout(recheckLicense, 600);
   var K_AR_CALC = 'yelli_aroma_calc_v1';
   var AR_CC_DEFAULT_OILS = [{ name: '', ratio: '3' }, { name: '', ratio: '2' }, { name: '', ratio: '1' }, { name: '', ratio: '' }];
 
+  /* v99: 아로마 원데이 워크샵 교재 P38 메인 블렌딩 15종 중 추천 6종 (원문 방울 비율 그대로) */
+  var AR_PRESET_RECIPES = [
+    { id: 'p1', name: '이완', use: '회복·릴렉스 수업', oils: [{ name: '라벤더', ratio: 4 }, { name: '시더우드', ratio: 4 }, { name: '프랑킨센스', ratio: 4 }] },
+    { id: 'p2', name: '명상', use: '사바사나·명상', oils: [{ name: '시더우드', ratio: 4 }, { name: '프랑킨센스', ratio: 4 }, { name: '오렌지', ratio: 2 }, { name: '일랑일랑', ratio: 2 }] },
+    { id: 'p3', name: '굿나잇 블렌드', use: '저녁·요가니드라', oils: [{ name: '라벤더', ratio: 4 }, { name: '베르가못', ratio: 2 }, { name: '샌달우드', ratio: 2 }] },
+    { id: 'p4', name: '모닝 에너지', use: '오전·빈야사', oils: [{ name: '레몬', ratio: 3 }, { name: '페퍼민트', ratio: 3 }, { name: '프랑킨센스', ratio: 2 }] },
+    { id: 'p5', name: '숲향기', use: '공간 디퓨징', oils: [{ name: '그레이프프룻', ratio: 4 }, { name: '유칼립투스', ratio: 2 }, { name: '프랑킨센스', ratio: 1 }, { name: '주니퍼베리', ratio: 1 }] },
+    { id: 'p6', name: '클리어헤드', use: '리프레시·집중', oils: [{ name: '페퍼민트', ratio: 4 }, { name: '라벤더', ratio: 4 }, { name: '유칼립투스', ratio: 2 }, { name: '로즈마리', ratio: 2 }] }
+  ];
+  /* v99: 계산기 오일 목록 — 6종에 포함된 13종 + 블렌딩북에 쓰인 오일. photo=광독성(감귤계) · caution=임산부·영유아 주의 */
+  var AR_OIL_LIST = [
+    { name: '라벤더', note: 'Mid' },
+    { name: '시더우드', note: 'Base', caution: true },
+    { name: '프랑킨센스', note: 'Base' },
+    { name: '오렌지', note: 'Top', photo: true },
+    { name: '일랑일랑', note: 'Base' },
+    { name: '베르가못', note: 'Top', photo: true },
+    { name: '샌달우드', note: 'Base' },
+    { name: '레몬', note: 'Top', photo: true },
+    { name: '페퍼민트', note: 'Top', caution: true },
+    { name: '그레이프프룻', note: 'Top', photo: true },
+    { name: '유칼립투스', note: 'Top' },
+    { name: '주니퍼베리', note: 'Mid', caution: true },
+    { name: '로즈마리', note: 'Mid', caution: true },
+    { name: '베르가못 FCF', note: 'Top' },
+    { name: '스윗오렌지', note: 'Top', photo: true },
+    { name: '제라늄', note: 'Mid' },
+    { name: '마조람 스위트', note: 'Mid', caution: true },
+    { name: '사이프러스', note: 'Mid' },
+    { name: '유칼립투스 라디아타', note: 'Top' },
+    { name: '티트리', note: 'Mid' },
+    { name: '레몬그라스', note: 'Top' }
+  ];
+  function arOilInfo(name) {
+    var n = String(name == null ? '' : name).trim();
+    for (var i = 0; i < AR_OIL_LIST.length; i++) if (AR_OIL_LIST[i].name === n) return AR_OIL_LIST[i];
+    return null;
+  }
+  function arPresetById(id) {
+    for (var i = 0; i < AR_PRESET_RECIPES.length; i++) if (AR_PRESET_RECIPES[i].id === id) return AR_PRESET_RECIPES[i];
+    return null;
+  }
+  function arRecipeFlags(r) {
+    var f = { photo: false, caution: false };
+    (r.oils || []).forEach(function (o) {
+      var info = arOilInfo(o.name);
+      if (info && info.photo) f.photo = true;
+      if (info && info.caution) f.caution = true;
+    });
+    return f;
+  }
+
   var AR_RECIPES = [
     {
       id: 'r1', theme: '아침·집중', title: '새벽 깨움 · 클리어 모닝', use: '새벽 빈야사 · 호흡 집중',
@@ -8444,11 +8539,12 @@ setTimeout(recheckLicense, 600);
   /* v89: 방울 계산기 설정 (총 용량 ml · 희석률 % · 직접 비율 계산기 4칸) */
   var arCalcState = (function () {
     var d = readJSON(K_AR_CALC, null);
-    var s = { ml: 30, pct: 2, oils: AR_CC_DEFAULT_OILS.map(function (o) { return { name: o.name, ratio: o.ratio }; }) };
+    var s = { ml: 30, pct: 2, preset: '', oils: AR_CC_DEFAULT_OILS.map(function (o) { return { name: o.name, ratio: o.ratio }; }) };
     if (!d || typeof d !== 'object' || Array.isArray(d)) return s;
     var ml = parseFloat(d.ml), pct = parseFloat(d.pct);
     if (isFinite(ml) && ml > 0) s.ml = Math.min(1000, ml);
     if (isFinite(pct) && pct >= 0) s.pct = Math.min(100, pct);
+    if (typeof d.preset === 'string' && arPresetById(d.preset)) s.preset = d.preset;
     if (Array.isArray(d.oils)) {
       s.oils = [];
       for (var i = 0; i < 4; i++) {
@@ -8523,6 +8619,8 @@ setTimeout(recheckLicense, 600);
     arRenderPass();
     arRenderThemes();
     arRenderMode();
+    arRenderOilBook();
+    arRenderRecipes();
     arRenderGrid();
     arCalc();
     mnRender();
@@ -8581,7 +8679,7 @@ setTimeout(recheckLicense, 600);
       var o = arCalcState.oils[i] || { name: '', ratio: '' };
       var ph = i < 3 ? ('오일 ' + (i + 1) + ' (예: ' + phNames[i] + ')') : '오일 4 (선택)';
       html += '<div class="ar-cc-row">'
-        + '<input class="ar-cc-name" type="text" data-cci="' + i + '" value="' + yEsc(o.name) + '" placeholder="' + yEsc(ph) + '" aria-label="오일 ' + (i + 1) + ' 이름 (선택)">'
+        + '<input class="ar-cc-name" type="text" list="arOilNames" autocomplete="off" data-cci="' + i + '" value="' + yEsc(o.name) + '" placeholder="' + yEsc(ph) + '" aria-label="오일 ' + (i + 1) + ' 이름 (선택)">'
         + '<input class="ar-cc-ratio" type="number" inputmode="decimal" min="0" step="1" data-cci="' + i + '" value="' + yEsc(o.ratio === '' ? '' : String(o.ratio)) + '" placeholder="비율" aria-label="오일 ' + (i + 1) + ' 비율">'
         + '</div>';
     }
@@ -8620,6 +8718,76 @@ setTimeout(recheckLicense, 600);
     if (c.total === 0) html += '<p class="ar-cc-empty">총 방울이 0이에요. 총 용량을 늘리거나 희석률을 높여 보세요.</p>';
     else if (drops.some(function (d) { return d === 0; })) html += '<p class="ar-cc-empty">※ 총 방울이 적어 0방울이 된 오일이 있어요. 용량·희석률을 높여 보세요.</p>';
     box.innerHTML = html;
+  }
+
+  /* v99: 아로마 추천 레시피 6종 카드 + 선택 시 환산 방울 수 */
+  function arRenderRecipes() {
+    var box = $('arRecipes'); if (!box) return;
+    var sel = arPresetById(arCalcState.preset);
+    var c = arCalcVals();
+    var html = '<span class="ar-quick-label">추천 레시피 6종</span><div class="ar-recipes-grid" role="group" aria-label="추천 레시피 고르기">';
+    AR_PRESET_RECIPES.forEach(function (r) {
+      var on = !!(sel && sel.id === r.id);
+      var flags = arRecipeFlags(r);
+      html += '<button type="button" class="ar-recipe' + (on ? ' active' : '') + '" data-recipe="' + yEsc(r.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">'
+        + '<span class="ar-recipe-top"><span class="ar-recipe-name">' + yEsc(r.name) + '</span><span class="ar-recipe-use">' + yEsc(r.use) + '</span></span>'
+        + '<span class="ar-recipe-ratio">' + r.oils.map(function (o) { return yEsc(o.name) + ' <b>' + yEsc(o.ratio) + '</b>'; }).join(' · ') + '</span>';
+      if (flags.photo || flags.caution) {
+        html += '<span class="ar-recipe-tags">'
+          + (flags.photo ? '<span class="ar-tag photo">광독성 주의</span>' : '')
+          + (flags.caution ? '<span class="ar-tag caution">임산부·영유아 주의</span>' : '')
+          + '</span>';
+      }
+      html += '</button>';
+    });
+    html += '</div>';
+    if (sel) {
+      var weights = sel.oils.map(function (o) { return o.ratio; });
+      var drops = arDistribute(weights, c.total);
+      var shares = arShares(weights);
+      var sflags = arRecipeFlags(sel);
+      html += '<div class="ar-recipe-sel" aria-live="polite">'
+        + '<div class="ar-recipe-sel-head"><b>' + yEsc(sel.name) + '</b><span class="ar-recipe-sel-std">' + yEsc(arCalcLabel(c)) + '</span></div>';
+      if (c.total > 0) {
+        html += '<div class="ar-recipe-sel-drops">' + sel.oils.map(function (o, i) { return yEsc(o.name) + ' <b>' + drops[i] + '방울</b><span class="ar-recipe-sel-pct"> ' + shares[i] + '%</span>'; }).join(' · ') + '</div>'
+          + '<div class="ar-recipe-sel-total">총 ' + c.total + '방울 · 원문 비율 ' + sel.oils.map(function (o) { return yEsc(o.ratio); }).join(':') + '</div>';
+        if (drops.some(function (d) { return d === 0; })) html += '<div class="ar-recipe-sel-total">※ 총 방울이 적어 0방울이 된 오일이 있어요. 용량·희석률을 높여 보세요.</div>';
+      } else {
+        html += '<div class="ar-recipe-sel-total">총 방울이 0이에요. 총 용량을 늘리거나 희석률을 높여 보세요.</div>';
+      }
+      if (sflags.photo) html += '<div class="ar-recipe-sel-warn">광독성 주의 — 감귤계 오일이 들어 있어요. 피부에 바른 뒤 12시간은 자외선 노출을 피해 주세요.</div>';
+      if (sflags.caution) html += '<div class="ar-recipe-sel-warn">임산부·영유아 주의 — 해당하시면 사용 전 전문가와 상담하거나 다른 레시피를 골라 주세요.</div>';
+      html += '</div>';
+    }
+    box.innerHTML = html;
+  }
+  function arApplyRecipe(id) {
+    var r = arPresetById(id); if (!r) return;
+    arCalcState.preset = r.id;
+    arCalcState.oils = [];
+    for (var i = 0; i < 4; i++) {
+      var o = r.oils[i];
+      arCalcState.oils.push(o ? { name: o.name, ratio: String(o.ratio) } : { name: '', ratio: '' });
+    }
+    arSaveCalc();
+    arRenderCustomRows();
+    if ($('arCustomCalc')) $('arCustomCalc').open = true;
+    arCalc(true);
+    toast(r.name + ' 레시피를 계산기에 불러왔어요');
+  }
+  /* v99: 계산기 오일 목록 · 안전 태그 (누르면 직접 비율 계산기 빈 칸에 이름이 들어간다) */
+  function arRenderOilBook() {
+    var dl = $('arOilNames');
+    if (dl) dl.innerHTML = AR_OIL_LIST.map(function (o) { return '<option value="' + yEsc(o.name) + '"></option>'; }).join('');
+    var grid = $('arOilGrid');
+    if (grid) {
+      grid.innerHTML = AR_OIL_LIST.map(function (o) {
+        return '<button type="button" class="ar-oil-item" data-oil="' + yEsc(o.name) + '" title="' + yEsc(o.name) + '을(를) 직접 비율 계산기에 넣기">'
+          + yEsc(o.name) + (o.note ? '<i class="ar-note">' + yEsc(o.note) + '</i>' : '')
+          + (o.photo ? '<span class="ar-tag photo">광독성</span>' : '') + (o.caution ? '<span class="ar-tag caution">임산부·영유아</span>' : '') + '</button>';
+      }).join('');
+    }
+    if ($('arOilBookCount')) $('arOilBookCount').textContent = AR_OIL_LIST.length + '종';
   }
 
   function arOnCalcInput() {
@@ -8723,6 +8891,7 @@ setTimeout(recheckLicense, 600);
     if ($('arCalcBase')) $('arCalcBase').innerHTML = c.pure ? '베이스 <b>없음</b> (원액·디퓨저)' : '베이스 <b>' + arFmtMl(c.baseMl) + '</b> (캐리어·정제수)';
     arRenderPresets();
     arRenderMode();
+    arRenderRecipes();
     arRenderCustom();
     if (redrawCards) arRenderGrid();
   }
@@ -8782,6 +8951,32 @@ setTimeout(recheckLicense, 600);
       arSetCalc(NaN, parseFloat(b.getAttribute('data-arpct')));
     });
   }
+  if ($('arRecipes')) {
+    $('arRecipes').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-recipe]'); if (!b) return;
+      arApplyRecipe(b.getAttribute('data-recipe'));
+    });
+  }
+  if ($('arOilGrid')) {
+    $('arOilGrid').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-oil]'); if (!b) return;
+      var nm = b.getAttribute('data-oil');
+      var idx = -1;
+      for (var i = 0; i < 4; i++) {
+        var o = arCalcState.oils[i];
+        if (!o || !String(o.name || '').trim()) { idx = i; break; }
+      }
+      if (idx === -1) { toast('직접 비율 계산기 4칸이 모두 차 있어요'); return; }
+      if (!arCalcState.oils[idx]) arCalcState.oils[idx] = { name: '', ratio: '' };
+      arCalcState.oils[idx].name = nm;
+      arCalcState.preset = '';
+      arSaveCalc();
+      arRenderCustomRows();
+      if ($('arCustomCalc')) $('arCustomCalc').open = true;
+      arCalc(false);
+      toast(nm + '을(를) 넣었어요. 비율을 적어 주세요');
+    });
+  }
   if ($('arCcRows')) {
     $('arCcRows').addEventListener('input', function (e) {
       var el = e.target.closest('[data-cci]'); if (!el) return;
@@ -8790,6 +8985,7 @@ setTimeout(recheckLicense, 600);
       if (!arCalcState.oils[i]) arCalcState.oils[i] = { name: '', ratio: '' };
       if (el.classList.contains('ar-cc-name')) arCalcState.oils[i].name = el.value;
       else arCalcState.oils[i].ratio = el.value;
+      if (arCalcState.preset) { arCalcState.preset = ''; arRenderRecipes(); }
       arSaveCalc();
       arRenderCustom();
     });
