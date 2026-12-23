@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FBF7F0">
+<title>TTC 수련노트 · 웰니스요가협회</title>
+<meta name="description" content="웰니스요가협회 TTC(지도자 과정) 전용 수련앱 — 주차 수업노트 · 1:1 비밀 수련일지 · 공유방 · 출석·일지 도장">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23F1E9F8'/%3E%3Cpath d='M32 52V30' stroke='%233C6140' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M32 34c-11 0-17-7-18-17 11 0 18 6 18 17z' fill='%235D9C53'/%3E%3Cpath d='M32 30c11 0 17-7 18-17-11 0-18 6-18 17z' fill='%2383BE79'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ════════════════ 입장 화면 ════════════════ -->
+  <section id="screenLogin" class="screen hidden">
+    <div class="login-wrap">
+      <div class="hero">
+        <div class="emblem" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="50" height="50">
+            <path d="M32 54V29" stroke="#3C6140" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M32 34c-12 0-18-8-19-19 12 0 19 7 19 19z" fill="#5D9C53"/>
+            <path d="M32 30c12 0 18-8 19-19-12 0-19 7-19 19z" fill="#8FCB86"/>
+            <circle cx="32" cy="52" r="7" fill="#E7D8F7"/>
+            <path d="M27 52c3-4 7-4 10 0" stroke="#6D528C" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <h1>TTC 수련노트</h1>
+        <p class="hero-sub">웰니스요가협회 · 지도자 과정(TTC)</p>
+        <div class="hero-tag">🌱 수련생 전용 수련앱</div>
+      </div>
+
+      <div class="card login-card" id="studentLoginCard">
+        <h2 class="card-title">수련생 입장</h2>
+        <p class="hint">선생님이 알려 준 <b>기수 초대 코드</b>와 <b>별명</b>, 나만의 <b>4자리 PIN</b>을 넣어 주세요.<br>처음이면 이 화면에서 자동으로 등록돼요.</p>
+        <div class="field">
+          <label for="loginCode">기수 초대 코드</label>
+          <input id="loginCode" class="input code" placeholder="예: TTC1" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20">
+        </div>
+        <div class="field">
+          <label for="loginNick">별명 <span class="f-hint">2~12자 · 실명 안 써도 돼요</span></label>
+          <input id="loginNick" class="input" placeholder="함께 표시할 별명" autocomplete="off" maxlength="12">
+        </div>
+        <div class="field">
+          <label for="loginPin">나만의 4자리 PIN <span class="f-hint">잊으면 다시 찾을 수 없어요</span></label>
+          <input id="loginPin" class="input pin" type="password" inputmode="numeric" pattern="\d{4}" placeholder="••••" maxlength="4" autocomplete="off">
+        </div>
+        <button id="btnEnter" class="btn primary big">입장하기</button>
+        <div id="loginError" class="form-error" role="alert"></div>
+        <div class="login-foot">🔒 실명·전화번호는 받지 않아요 · 내 일지는 나만 봐요</div>
+      </div>
+
+      <div class="card login-card hidden" id="teacherLoginCard">
+        <h2 class="card-title">선생님 모드</h2>
+        <p class="hint">주차 발행 · 출석 체크 · 1:1 피드백함 · 공지 관리를 하려면 관리자 PIN을 넣어 주세요.</p>
+        <div class="field">
+          <label for="teacherPin">관리자 PIN</label>
+          <input id="teacherPin" class="input pin" type="password" inputmode="numeric" placeholder="관리자 PIN" autocomplete="off">
+        </div>
+        <button id="btnTeacherEnter" class="btn sage big">선생님 모드 시작</button>
+        <div id="teacherError" class="form-error" role="alert"></div>
+      </div>
+
+      <button id="btnTeacherMode" class="link-btn">선생님이신가요? 선생님 모드로 들어가기 →</button>
+      <button id="btnStudentMode" class="link-btn hidden">← 수련생 입장으로</button>
+      <p class="footnote">웰니스요가협회 TTC · 지도자 과정 전용 수련앱 v1</p>
+    </div>
+  </section>
+
+  <!-- ════════════════ 수련생 화면 ════════════════ -->
+  <section id="screenApp" class="screen hidden">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="22" height="22">
+            <path d="M32 54V29" stroke="#3C6140" stroke-width="5" stroke-linecap="round"/>
+            <path d="M32 34c-12 0-18-8-19-19 12 0 19 7 19 19z" fill="#5D9C53"/>
+            <path d="M32 30c12 0 18-8 19-19-12 0-19 7-19 19z" fill="#8FCB86"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">TTC 수련노트</div>
+          <div class="brand-sub" id="studentCohortLabel">웰니스요가협회</div>
+        </div>
+      </div>
+      <div class="top-right">
+        <span class="me-chip" id="studentNickChip">🌱</span>
+        <button class="icon-btn" data-action="refresh" title="새로고침" aria-label="새로고침">↻</button>
+      </div>
+    </header>
+    <main class="main" id="studentMain">
+      <div id="tabNotes" class="tab-panel"></div>
+      <div id="tabJournal" class="tab-panel hidden"></div>
+      <div id="tabLounge" class="tab-panel hidden"></div>
+      <div id="tabMe" class="tab-panel hidden"></div>
+    </main>
+    <nav class="bottom-nav" aria-label="주요 메뉴">
+      <button class="nav-btn active" data-tab="notes"><span class="ico">📖</span><span class="lbl">수업노트</span></button>
+      <button class="nav-btn" data-tab="journal"><span class="ico">🔒</span><span class="lbl">수련일지</span></button>
+      <button class="nav-btn" data-tab="lounge"><span class="ico">💬</span><span class="lbl">공유방</span></button>
+      <button class="nav-btn" data-tab="me"><span class="ico">🌱</span><span class="lbl">내 기록</span></button>
+    </nav>
+  </section>
+
+  <!-- ════════════════ 선생님 화면 ════════════════ -->
+  <section id="screenAdmin" class="screen hidden">
+    <header class="topbar admin-top">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="22" height="22">
+            <path d="M32 54V29" stroke="#3C6140" stroke-width="5" stroke-linecap="round"/>
+            <path d="M32 34c-12 0-18-8-19-19 12 0 19 7 19 19z" fill="#5D9C53"/>
+            <path d="M32 30c12 0 18-8 19-19-12 0-19 7-19 19z" fill="#8FCB86"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">선생님 모드</div>
+          <div class="brand-sub">TTC 수련노트 관리</div>
+        </div>
+      </div>
+      <div class="top-right">
+        <select id="adminCohortSelect" class="admin-cohort-select" aria-label="기수 선택"></select>
+        <button class="icon-btn" data-action="admin-refresh" title="새로고침" aria-label="새로고침">↻</button>
+        <button class="icon-btn" data-action="admin-logout" title="로그아웃" aria-label="로그아웃">⏻</button>
+      </div>
+    </header>
+    <nav class="admin-nav" id="adminNav" aria-label="관리 메뉴"></nav>
+    <main class="main admin-main" id="adminMain">
+      <div id="adminPanel"></div>
+    </main>
+  </section>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <div id="modalRoot"></div>
+</div>
+
+<script src="poses-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
