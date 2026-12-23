@@ -2218,8 +2218,10 @@
   .ar-preset small { font-size: 0.6rem; font-weight: 700; color: var(--ink-muted); }
   .ar-preset.active { background: var(--sage-soft); border-color: var(--sage); color: var(--sage); }
   .ar-preset.active small { color: var(--sage); }
-  /* ---- v99 아로마 추천 레시피 6종 ---- */
+  /* ---- v99 아로마 추천 레시피 6종 / v100 실시간 환산 방울 ---- */
   .ar-recipes { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .ar-recipes-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; min-width: 0; }
+  .ar-recipes-std { font-size: 0.62rem; font-weight: 800; color: var(--sage); background: var(--sage-soft); border-radius: 999px; padding: 2px 8px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
   .ar-recipes-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; }
   @media (min-width: 620px) { .ar-recipes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .ar-recipe { display: flex; flex-direction: column; align-items: stretch; gap: 3px; text-align: left; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-family: inherit; padding: 8px 10px; border-radius: 11px; min-width: 0; cursor: pointer; line-height: 1.35; }
@@ -2230,6 +2232,13 @@
   .ar-recipe-use { font-size: 0.64rem; font-weight: 700; color: var(--ink-muted); }
   .ar-recipe-ratio { font-size: 0.7rem; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
   .ar-recipe-ratio b { font-family: 'JetBrains Mono', monospace; color: var(--sage); font-weight: 800; }
+  .ar-recipe-drops { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-width: 0; font-size: 0.78rem; font-weight: 800; color: var(--ink); line-height: 1.3; }
+  .ar-rd { white-space: nowrap; }
+  .ar-rd b { font-family: 'JetBrains Mono', monospace; font-size: 1.04rem; font-weight: 800; color: var(--sage); margin: 0 1px 0 2px; }
+  .ar-rd.zero { color: var(--ink-muted); font-weight: 700; }
+  .ar-rd.zero b { color: var(--ink-muted); }
+  .ar-recipe-orig { font-size: 0.62rem; font-weight: 700; color: var(--ink-muted); overflow-wrap: anywhere; }
+  .ar-recipe-orig.zero { color: var(--ink-muted); }
   .ar-recipe-tags { display: flex; flex-wrap: wrap; gap: 4px; }
   .ar-tag { display: inline-flex; align-items: center; font-size: 0.58rem; font-weight: 800; border-radius: 999px; padding: 1px 6px; white-space: nowrap; }
   .ar-tag.photo { color: var(--pay); background: var(--pay-soft); }
@@ -8720,18 +8729,27 @@ setTimeout(recheckLicense, 600);
     box.innerHTML = html;
   }
 
-  /* v99: 아로마 추천 레시피 6종 카드 + 선택 시 환산 방울 수 */
+  /* v99: 아로마 추천 레시피 6종 카드 + 선택 시 환산 방울 수 / v100: 6개 카드 실시간 환산 방울·기준 표시 */
   function arRenderRecipes() {
     var box = $('arRecipes'); if (!box) return;
     var sel = arPresetById(arCalcState.preset);
     var c = arCalcVals();
-    var html = '<span class="ar-quick-label">추천 레시피 6종</span><div class="ar-recipes-grid" role="group" aria-label="추천 레시피 고르기">';
+    var html = '<div class="ar-recipes-head"><span class="ar-quick-label">추천 레시피 6종</span>'
+      + '<span class="ar-recipes-std" id="arRecipesStd" aria-live="polite">' + yEsc(arFmtNum(c.ml) + 'ml · ' + arFmtNum(c.pct) + '% · 총 ' + c.total + '방울 기준') + '</span></div>'
+      + '<div class="ar-recipes-grid" role="group" aria-label="추천 레시피 고르기">';
     AR_PRESET_RECIPES.forEach(function (r) {
       var on = !!(sel && sel.id === r.id);
       var flags = arRecipeFlags(r);
+      var weights = r.oils.map(function (o) { return o.ratio; });
+      var drops = arDistribute(weights, c.total);
+      var hasZero = drops.some(function (d) { return d === 0; });
       html += '<button type="button" class="ar-recipe' + (on ? ' active' : '') + '" data-recipe="' + yEsc(r.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">'
         + '<span class="ar-recipe-top"><span class="ar-recipe-name">' + yEsc(r.name) + '</span><span class="ar-recipe-use">' + yEsc(r.use) + '</span></span>'
-        + '<span class="ar-recipe-ratio">' + r.oils.map(function (o) { return yEsc(o.name) + ' <b>' + yEsc(o.ratio) + '</b>'; }).join(' · ') + '</span>';
+        + '<span class="ar-recipe-drops">' + r.oils.map(function (o, i) {
+            return '<span class="ar-rd' + (drops[i] === 0 ? ' zero' : '') + '">' + yEsc(o.name) + '<b>' + drops[i] + '</b>방울</span>';
+          }).join('') + '</span>'
+        + '<span class="ar-recipe-orig">(원문 비율 ' + r.oils.map(function (o) { return yEsc(o.ratio); }).join(':') + ')'
+          + ((c.total > 0 && hasZero) ? ' · 총 방울이 적어 0방울이 된 오일이 있어요' : '') + '</span>';
       if (flags.photo || flags.caution) {
         html += '<span class="ar-recipe-tags">'
           + (flags.photo ? '<span class="ar-tag photo">광독성 주의</span>' : '')
