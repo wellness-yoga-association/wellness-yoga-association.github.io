@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>다례대학 10기 회비표 · 명부</title>
+<meta name="description" content="총원 20명 · 2026년 12월 회비 현황 및 10기 명부 (2026.12.24 기준)">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta property="og:title" content="다례대학 10기 회비표 · 명부">
+<meta property="og:description" content="총원 20명 · 2026년 12월 회비 현황 및 10기 명부 (2026.12.24 기준)">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wellness-yoga-association.github.io/darye10/">
+<meta name="theme-color" content="#1F3A2E">
+<link rel="canonical" href="https://wellness-yoga-association.github.io/darye10/">
+<style>
+  :root {
+    --bg: #F3F2ED;
+    --card: #FFFFFF;
+    --ink: #1C2A23;
+    --sub: #66736C;
+    --green: #1F3A2E;
+    --green2: #2B4237;
+    --tint: #E9EFEA;
+    --line: #E2E0D6;
+    --gold: #B08A4F;
+    --paid: #2F6B4F;
+    --paid-bg: #E6F0E9;
+    --unpaid: #B0503C;
+    --unpaid-bg: #F7E9E4;
+    --dec: #9A6A1E;
+    --dec-bg: #F6EDDD;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  button, input, textarea { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ---------- 잠금 화면 ---------- */
+  .lock {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 20px;
+    background: linear-gradient(165deg, #1B3327 0%, #2B4237 100%);
+  }
+  .lock-card {
+    width: 100%;
+    max-width: 400px;
+    background: #FFFFFF;
+    border-radius: 22px;
+    padding: 34px 24px 26px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    text-align: center;
+  }
+  .seal {
+    width: 56px; height: 56px; margin: 0 auto 14px;
+    border-radius: 50%;
+    background: var(--green);
+    color: #F3E8D2;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; font-weight: 600;
+  }
+  .kicker { margin: 0; font-size: 12.5px; letter-spacing: 0.14em; color: var(--gold); font-weight: 700; }
+  .lock-card h1 { margin: 4px 0 6px; font-size: 22px; letter-spacing: -0.01em; color: var(--green); }
+  .lead { margin: 0 0 20px; font-size: 13.5px; color: var(--sub); }
+  #lockForm { display: flex; flex-direction: column; gap: 10px; }
+  #pw {
+    width: 100%; height: 50px;
+    border-radius: 14px;
+    border: 1.5px solid var(--line);
+    background: #FAFAF7;
+    padding: 0 16px;
+    font-size: 16px;
+    outline: none;
+  }
+  #pw:focus { border-color: var(--green2); background: #fff; }
+  .open-btn {
+    height: 50px; border: 0; border-radius: 14px;
+    background: var(--green); color: #fff;
+    font-size: 15.5px; font-weight: 700; cursor: pointer;
+  }
+  .open-btn:active { background: var(--green2); }
+  .open-btn[disabled] { opacity: 0.6; }
+  .err {
+    margin: 12px 0 0; padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--unpaid-bg); color: #9C4431;
+    font-size: 13px; font-weight: 600;
+  }
+  .remember {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 16px;
+    font-size: 13.5px; color: var(--sub);
+    cursor: pointer; user-select: none;
+  }
+  .remember input { width: 17px; height: 17px; accent-color: var(--green); }
+  .lock-note { margin: 18px 0 0; font-size: 12px; color: #8A948E; }
+
+  /* ---------- 헤더 · 탭 ---------- */
+  .top {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--green);
+    color: #fff;
+    padding-top: env(safe-area-inset-top);
+  }
+  .top-in {
+    max-width: 520px; margin: 0 auto;
+    padding: 16px 18px 4px;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 10px;
+  }
+  .top-kicker { margin: 0; font-size: 11.5px; letter-spacing: 0.16em; color: #D5B97A; font-weight: 700; }
+  .top h1 { margin: 2px 0 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+  .lock-btn {
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.08);
+    color: #E9EFEA;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px; font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 2px;
+  }
+  .tabs { max-width: 520px; margin: 0 auto; display: flex; padding: 0 8px; }
+  .tab {
+    flex: 1; appearance: none; background: none; border: 0;
+    border-bottom: 2.5px solid transparent;
+    color: rgba(255, 255, 255, 0.55);
+    padding: 11px 4px 12px;
+    font-size: 14.5px; font-weight: 600;
+    cursor: pointer;
+  }
+  .tab.active { color: #fff; border-bottom-color: #D5B97A; }
+
+  main { max-width: 520px; margin: 0 auto; padding: 16px 14px calc(28px + env(safe-area-inset-bottom)); }
+
+  /* ---------- 정산 요약 ---------- */
+  .sum { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sum-card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 13px 14px; min-width: 0;
+  }
+  .sum-card .lbl { font-size: 12px; color: var(--sub); font-weight: 600; }
+  .sum-card .val {
+    margin-top: 4px;
+    font-size: 20px; font-weight: 800; letter-spacing: -0.02em;
+    color: var(--green);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .sum-card.hero { background: var(--green); border-color: var(--green); }
+  .sum-card.hero .lbl { color: #C8D6CD; }
+  .sum-card.hero .val { color: #fff; }
+
+  .break {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px;
+    margin-top: 10px;
+    background: var(--tint);
+    border-radius: 14px;
+    padding: 11px 13px;
+    font-size: 12.5px; color: #2E463A; line-height: 1.6;
+    font-variant-numeric: tabular-nums;
+  }
+  .break b { font-weight: 700; }
+  .break .plus { color: #7C8F85; }
+  .break .total { color: var(--green); }
+
+  .sec-h { display: flex; align-items: center; justify-content: space-between; margin: 20px 2px 9px; }
+  .sec-h h2 { margin: 0; font-size: 14px; font-weight: 800; color: var(--green); letter-spacing: 0.01em; }
+  .sec-h .hint { font-size: 11.5px; color: var(--sub); }
+
+  /* ---------- 필터 칩 ---------- */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .chip {
+    border: 1px solid var(--line); background: #fff;
+    border-radius: 999px;
+    padding: 7px 10px;
+    font-size: 12px; font-weight: 600; color: #41524A;
+    cursor: pointer; line-height: 1.2;
+  }
+  .chip b { font-weight: 800; margin-left: 2px; font-variant-numeric: tabular-nums; }
+  .chip.active { background: var(--green); border-color: var(--green); color: #fff; }
+
+  /* ---------- 회비 표 ---------- */
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  table.fee { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .fee th {
+    font-size: 11.5px; font-weight: 700; color: var(--sub);
+    text-align: left;
+    padding: 10px 6px 8px;
+    border-bottom: 1px solid var(--line);
+    background: #FBFBF8;
+  }
+  .fee td { padding: 9px 6px; border-bottom: 1px solid #EFEEE7; font-size: 13px; vertical-align: middle; }
+  .fee tr:last-child td { border-bottom: 0; }
+  .fee th:first-child, .fee td:first-child { padding-left: 12px; }
+  .fee th:last-child, .fee td:last-child { padding-right: 12px; text-align: right; }
+  .fee .t-amt { text-align: right; }
+  .fee .c-nm { width: 37%; }
+  .fee .c-m { width: 17%; }
+  .fee .c-amt { width: 29%; }
+  .nm { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; min-width: 0; }
+  .nm .name { font-weight: 700; color: var(--ink); }
+  .badge {
+    display: inline-block; font-size: 10.5px; font-weight: 700;
+    padding: 2px 6px; border-radius: 999px; line-height: 1.3; white-space: nowrap;
+  }
+  .badge.role { background: var(--tint); color: var(--green2); }
+  .badge.note { background: #F4EBDD; color: #8A6428; }
+  .st {
+    display: inline-block; font-size: 11px; font-weight: 700;
+    padding: 3px 7px; border-radius: 6px; line-height: 1.2; white-space: nowrap;
+  }
+  .st.ok { background: var(--paid-bg); color: var(--paid); }
+  .st.no { background: var(--unpaid-bg); color: var(--unpaid); }
+  .amt { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--unpaid); font-size: 12.5px; white-space: nowrap; }
+  .amt.zero { color: #A9B2AC; font-weight: 600; }
+
+  /* ---------- 상태별 명단 ---------- */
+  .grp { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 2px 14px; }
+  .grp-row { padding: 11px 0; border-bottom: 1px solid #EFEEE7; }
+  .grp-row:last-child { border-bottom: 0; }
+  .grp-head { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; flex-wrap: wrap; }
+  .grp-head .dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
+  .grp-head b { font-size: 13px; color: var(--ink); }
+  .grp-head span { font-size: 11.5px; color: var(--sub); }
+  .grp-names { font-size: 13px; color: #33443B; line-height: 1.65; }
+
+  /* ---------- 공지문 복사 ---------- */
+  .notice { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 13px 14px 14px; }
+  .notice-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .notice-head h3 { margin: 0; font-size: 13px; font-weight: 800; color: var(--green); }
+  .copy-btn {
+    border: 0; background: var(--green); color: #fff;
+    border-radius: 10px; padding: 8px 13px;
+    font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .copy-btn:active { background: var(--green2); }
+  .notice-text {
+    margin: 0; white-space: pre-wrap;
+    font-family: inherit; font-size: 12.5px; line-height: 1.65; color: #2C3B33;
+    background: #F7F7F2; border-radius: 12px; padding: 12px 13px;
+    user-select: text; -webkit-user-select: text;
+  }
+  .copy-msg { margin: 8px 0 0; font-size: 12px; font-weight: 600; }
+  .fallback { margin-top: 8px; }
+  .fallback textarea {
+    width: 100%; min-height: 130px;
+    border: 1.5px solid var(--green2); border-radius: 10px;
+    padding: 10px; font: inherit; font-size: 12.5px; line-height: 1.6;
+    background: #fff; color: var(--ink);
+  }
+  .fallback p { margin: 6px 0 0; font-size: 12px; color: var(--unpaid); font-weight: 600; }
+
+  .foot { margin: 22px 4px 0; text-align: center; font-size: 11.5px; color: #7E8A84; line-height: 1.7; }
+
+  /* ---------- 10기 명부 ---------- */
+  .search-wrap { position: relative; margin-bottom: 10px; }
+  .search {
+    width: 100%; height: 46px;
+    border-radius: 14px; border: 1.5px solid var(--line);
+    background: #fff; padding: 0 14px 0 40px;
+    font-size: 14px; outline: none;
+  }
+  .search:focus { border-color: var(--green2); }
+  .search-ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: #8B968F; pointer-events: none; }
+  .dir-count { margin: 0 2px 8px; font-size: 12px; color: var(--sub); }
+  .dir { list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .dir li { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-bottom: 1px solid #EFEEE7; }
+  .dir li:last-child { border-bottom: 0; }
+  .dir .num {
+    flex: 0 0 24px; height: 24px; border-radius: 50%;
+    background: var(--tint); color: var(--green2);
+    font-size: 11.5px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .dir .who { flex: 1; min-width: 0; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .dir .who .name { font-size: 14.5px; font-weight: 700; }
+  .tel {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px;
+    text-decoration: none; color: var(--green); background: var(--tint);
+    border-radius: 10px; padding: 7px 9px;
+    font-size: 12.5px; font-weight: 700;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .tel:active { background: #D9E5DD; }
+  .tel svg { width: 12px; height: 12px; flex: 0 0 auto; }
+  .dir li.dir-empty { display: block; padding: 28px 12px; text-align: center; font-size: 13px; color: var(--sub); }
+</style>
+</head>
+<body>
+
+<!-- 잠금 화면 (평문: 제목·안내 문구만, 데이터 없음) -->
+<div id="lock" class="lock">
+  <div class="lock-card">
+    <div class="seal" aria-hidden="true">茶</div>
+    <p class="kicker">다례대학 10기</p>
+    <h1>회비표 · 명부</h1>
+    <p class="lead">다례대학 10기 회원 전용<br>기수 비밀번호를 입력해 주세요</p>
+    <form id="lockForm" novalidate>
+      <label class="sr-only" for="pw">기수 비밀번호</label>
+      <input id="pw" name="pw" type="password" inputmode="text" autocomplete="current-password" enterkeyhint="go" placeholder="비밀번호" required>
+      <button type="submit" id="openBtn" class="open-btn">열기</button>
+    </form>
+    <p id="lockErr" class="err" role="alert" hidden></p>
+    <label class="remember" for="remember"><input type="checkbox" id="remember"><span>이 기기에서 비밀번호 기억하기</span></label>
+    <p class="lock-note">2026. 12. 24. 기준 · 열람 전용</p>
+  </div>
+</div>
+
+<!-- 본문 (암호 해제 후에만 렌더링) -->
+<div id="app" hidden>
+  <header class="top">
+    <div class="top-in">
+      <div>
+        <p class="top-kicker">다례대학 10기</p>
+        <h1>회비표 · 명부</h1>
+      </div>
+      <button id="lockBtn" class="lock-btn" type="button" aria-label="잠금">잠금</button>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="화면 선택">
+      <button class="tab active" role="tab" id="tabBtnFee" aria-selected="true" aria-controls="tab-fee" data-tab="fee" type="button">회비표</button>
+      <button class="tab" role="tab" id="tabBtnDir" aria-selected="false" aria-controls="tab-dir" data-tab="dir" type="button" tabindex="-1">10기 명부</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== 회비표 탭 ===== -->
+    <section id="tab-fee" role="tabpanel" aria-labelledby="tabBtnFee">
+      <div class="sum">
+        <div class="sum-card hero">
+          <div class="lbl">현재 예상 통장 잔액</div>
+          <div class="val" id="s-balance">—</div>
+        </div>
+        <div class="sum-card">
+          <div class="lbl">남은 미수금</div>
+          <div class="val" id="s-outstanding">—</div>
+        </div>
+        <div class="sum-card">
+          <div class="lbl">완납 시 총액</div>
+          <div class="val" id="s-projected">—</div>
+        </div>
+        <div class="sum-card">
+          <div class="lbl">11·12월 완납</div>
+          <div class="val" id="s-paidcount">—</div>
+        </div>
+      </div>
+
+      <div class="break" id="breakdown" aria-label="산출 내역"></div>
+
+      <div class="sec-h">
+        <h2>회원별 회비 현황</h2>
+        <span class="hint">월 회비 20,000원</span>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="납부 상태로 거르기">
+        <button class="chip active" type="button" data-filter="all" aria-pressed="true">전체 <b id="c-all">20</b></button>
+        <button class="chip" type="button" data-filter="both" aria-pressed="false">11·12월 미납 <b id="c-both">7</b></button>
+        <button class="chip" type="button" data-filter="dec" aria-pressed="false">12월만 미납 <b id="c-dec">8</b></button>
+        <button class="chip" type="button" data-filter="paid" aria-pressed="false">완납 <b id="c-paid">5</b></button>
+      </div>
+
+      <div class="card">
+        <table class="fee" aria-label="회원별 회비 현황 표">
+          <colgroup>
+            <col class="c-nm"><col class="c-m"><col class="c-m"><col class="c-amt">
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">이름</th>
+              <th scope="col">11월</th>
+              <th scope="col">12월</th>
+              <th scope="col">미납액</th>
+            </tr>
+          </thead>
+          <tbody id="feeBody"></tbody>
+        </table>
+      </div>
+
+      <div class="sec-h"><h2>상태별 명단</h2></div>
+      <div class="grp" id="groups"></div>
+
+      <div class="sec-h"><h2>단톡방 공지문</h2><span class="hint">전화번호 제외</span></div>
+      <div class="notice">
+        <div class="notice-head">
+          <h3>복사해서 단톡방에 붙여넣기</h3>
+          <button class="copy-btn" id="copyBtn" type="button">복사</button>
+        </div>
+        <pre class="notice-text" id="noticeText"></pre>
+        <p class="copy-msg" id="copyMsg" role="status" aria-live="polite" hidden></p>
+        <div class="fallback" id="fallbackWrap" hidden>
+          <textarea id="copyFallback" readonly aria-label="공지문 직접 복사용"></textarea>
+          <p>아래 내용을 길게 눌러 전체 선택 후 복사해 주세요.</p>
+        </div>
+      </div>
+
+      <p class="foot" id="basisFoot"></p>
+    </section>
+
+    <!-- ===== 10기 명부 탭 ===== -->
+    <section id="tab-dir" role="tabpanel" aria-labelledby="tabBtnDir" hidden>
+      <div class="search-wrap">
+        <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5" stroke-linecap="round"></path></svg>
+        <label class="sr-only" for="dirSearch">명부 검색</label>
+        <input class="search" id="dirSearch" type="search" placeholder="이름 · 직책 · 비고 검색" autocomplete="off" enterkeyhint="search">
+      </div>
+      <p class="dir-count" id="dirCount"></p>
+      <ul class="dir" id="dirList"></ul>
+      <p class="foot">2026. 12. 24. 기준 · 열람 전용 안내 (변경 사항은 총무님께 말씀해 주세요)</p>
+    </section>
+  </main>
+</div>
+
+<noscript><p style="padding:24px;text-align:center;font-family:sans-serif">이 페이지는 JavaScript가 필요합니다.</p></noscript>
+
+<!-- 암호문만 담김: PBKDF2-HMAC-SHA256 + AES-256-GCM (salt/iv/ciphertext base64) -->
+<script id="vault" type="application/json">{"v":1,"kdf":"PBKDF2-SHA256","iter":210000,"cipher":"AES-256-GCM","salt":"dzFr/d6kiqLz6Kp0rH+12Q==","iv":"+fBP4Olha5zCVju1","ct":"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"}</script>
+
+<script>
+(function () {
+  'use strict';
+
+  var VAULT = JSON.parse(document.getElementById('vault').textContent);
+  var MEM_KEY = 'darye10_pw_v1';
+  var enc = new TextEncoder();
+  var dec = new TextDecoder();
+  var data = null;
+  var state = { tab: 'fee', filter: 'all', q: '' };
+  var copyTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmt(n) { return Number(n).toLocaleString('ko-KR'); }
+  function b64ToBytes(s) {
+    var bin = atob(s), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function bytesToB64(u8) {
+    var s = '';
+    for (var i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]);
+    return btoa(s);
+  }
+
+  /* ---------- 복호화 ---------- */
+  function deriveKey(pw, salt, iter) {
+    return crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']).then(function (base) {
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: salt, iterations: iter, hash: 'SHA-256' },
+        base,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['decrypt']
+      );
+    });
+  }
+  function decryptVault(pw) {
+    return deriveKey(pw, b64ToBytes(VAULT.salt), VAULT.iter).then(function (key) {
+      return crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: b64ToBytes(VAULT.iv), tagLength: 128 },
+        key,
+        b64ToBytes(VAULT.ct)
+      );
+    }).then(function (pt) {
+      return JSON.parse(dec.decode(pt));
+    });
+  }
+
+  /* ---------- 상태 ---------- */
+  function statusInfo(m) {
+    if (m.status === 'paid') return { nov: 'ok', dec: 'ok', amount: 0, label: '완납' };
+    if (m.status === 'dec') return { nov: 'ok', dec: 'no', amount: data.monthly, label: '12월만 미납' };
+    return { nov: 'no', dec: 'no', amount: data.monthly * 2, label: '11·12월 미납' };
+  }
+
+  /* ---------- 렌더링 ---------- */
+  function renderSummary() {
+    var s = data.summary, b = data.breakdown;
+    $('s-balance').textContent = fmt(s.balance) + '원';
+    $('s-outstanding').textContent = fmt(s.outstanding) + '원';
+    $('s-projected').textContent = fmt(s.projectedTotal) + '원';
+    $('s-paidcount').textContent = fmt(s.paidCount) + ' / ' + fmt(s.totalCount) + '명';
+
+    $('breakdown').innerHTML =
+      '<span>이월 <b>' + fmt(b.carryover) + '원</b></span>' +
+      '<span class="plus">+</span>' +
+      '<span>11월 <b>' + fmt(b.novTotal) + '원</b>(' + b.novPayers + '명)</span>' +
+      '<span class="plus">+</span>' +
+      '<span>12월 <b>' + fmt(b.decTotal) + '원</b>(' + b.decPayers + '명)</span>' +
+      '<span class="plus">+</span>' +
+      '<span>이자 <b>' + fmt(b.interest) + '원</b></span>' +
+      '<span class="plus">=</span>' +
+      '<span class="total"><b>' + fmt(s.balance) + '원</b></span>';
+  }
+
+  function renderCounts() {
+    $('c-all').textContent = data.members.length;
+    $('c-both').textContent = data.groups.both.length;
+    $('c-dec').textContent = data.groups.dec.length;
+    $('c-paid').textContent = data.groups.paid.length;
+    var chips = document.querySelectorAll('#chips .chip');
+    for (var i = 0; i < chips.length; i++) {
+      var on = chips[i].getAttribute('data-filter') === state.filter;
+      chips[i].classList.toggle('active', on);
+      chips[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function renderFeeTable() {
+    var rows = data.members.filter(function (m) {
+      return state.filter === 'all' || m.status === state.filter;
+    });
+    $('feeBody').innerHTML = rows.map(function (m) {
+      var s = statusInfo(m);
+      var badges = '';
+      if (m.role) badges += '<span class="badge role">' + esc(m.role) + '</span>';
+      if (m.note) badges += '<span class="badge note">' + esc(m.note) + '</span>';
+      return '<tr>' +
+        '<td><div class="nm"><span class="name">' + esc(m.name) + '</span>' + badges + '</div></td>' +
+        '<td><span class="st ' + s.nov + '">' + (s.nov === 'ok' ? '완납' : '미납') + '</span></td>' +
+        '<td><span class="st ' + s.dec + '">' + (s.dec === 'ok' ? '완납' : '미납') + '</span></td>' +
+        '<td class="t-amt"><span class="amt' + (s.amount ? '' : ' zero') + '">' + (s.amount ? fmt(s.amount) + '원' : '—') + '</span></td>' +
+        '</tr>';
+    }).join('');
+  }
+
+  function renderGroups() {
+    var g = data.groups;
+    var defs = [
+      { key: 'paid', label: '완납', count: g.paid.length, sub: '11·12월 완납', color: 'var(--paid)' },
+      { key: 'dec', label: '12월만 미납', count: g.dec.length, sub: '각 ' + fmt(data.monthly) + '원', color: 'var(--dec)' },
+      { key: 'both', label: '11·12월 미납', count: g.both.length, sub: '각 ' + fmt(data.monthly * 2) + '원', color: 'var(--unpaid)' }
+    ];
+    $('groups').innerHTML = defs.map(function (d) {
+      return '<div class="grp-row">' +
+        '<div class="grp-head"><span class="dot" style="background:' + d.color + '"></span>' +
+        '<b>' + d.label + ' ' + d.count + '명</b><span>' + d.sub + '</span></div>' +
+        '<div class="grp-names">' + g[d.key].map(esc).join(' · ') + '</div>' +
+        '</div>';
+    }).join('');
+  }
+
+  function buildNotice() {
+    var g = data.groups, s = data.summary, lines = [];
+    lines.push('[다례대학 10기 회비 현황] ' + data.basisDate + ' 기준');
+    lines.push('');
+    lines.push('■ 완납 ' + g.paid.length + '명');
+    lines.push(g.paid.join(' · '));
+    lines.push('');
+    lines.push('■ 12월만 미납 ' + g.dec.length + '명 (각 ' + fmt(data.monthly) + '원)');
+    lines.push(g.dec.join(' · '));
+    lines.push('');
+    lines.push('■ 11·12월 미납 ' + g.both.length + '명 (각 ' + fmt(data.monthly * 2) + '원)');
+    lines.push(g.both.join(' · '));
+    lines.push('');
+    lines.push('현재 예상 통장 잔액 ' + fmt(s.balance) + '원');
+    lines.push('남은 미수금 ' + fmt(s.outstanding) + '원 (완납 시 ' + fmt(s.projectedTotal) + '원)');
+    lines.push('');
+    lines.push('납부 관련 문의는 총무님께 말씀해 주세요. 감사합니다.');
+    return lines.join('\n');
+  }
+
+  var PHONE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke-linejoin="round"></path></svg>';
+
+  function renderDir() {
+    var q = state.q.trim().toLowerCase();
+    var list = data.members.filter(function (m) {
+      if (!q) return true;
+      return [m.name, m.role || '', m.note || '', m.feeName || ''].join(' ').toLowerCase().indexOf(q) !== -1;
+    });
+    $('dirCount').textContent = q
+      ? '검색 결과 ' + list.length + '명 / 전체 ' + data.members.length + '명'
+      : '전체 ' + data.members.length + '명';
+    if (!list.length) {
+      $('dirList').innerHTML = '<li class="dir-empty">검색 결과가 없습니다.</li>';
+      return;
+    }
+    $('dirList').innerHTML = list.map(function (m) {
+      var badges = '';
+      if (m.role) badges += '<span class="badge role">' + esc(m.role) + '</span>';
+      if (m.note) badges += '<span class="badge note">' + esc(m.note) + '</span>';
+      var tel = 'tel:' + m.phone.replace(/[^0-9+]/g, '');
+      return '<li>' +
+        '<span class="num">' + m.no + '</span>' +
+        '<div class="who"><span class="name">' + esc(m.name) + '</span>' + badges + '</div>' +
+        '<a class="tel" href="' + tel + '" aria-label="' + esc(m.name + ' ' + m.phone) + ' 전화 걸기">' + PHONE_ICON + esc(m.phone) + '</a>' +
+        '</li>';
+    }).join('');
+  }
+
+  function renderApp(d) {
+    data = d;
+    state.filter = 'all';
+    state.q = '';
+    $('dirSearch').value = '';
+    renderSummary();
+    renderCounts();
+    renderFeeTable();
+    renderGroups();
+    renderDir();
+    $('noticeText').textContent = buildNotice();
+    $('copyMsg').hidden = true;
+    $('fallbackWrap').hidden = true;
+    $('basisFoot').textContent = d.basisDate + ' 기준 · 열람 전용 안내 (변경 사항은 총무님께 말씀해 주세요)';
+  }
+
+  /* ---------- 탭 ---------- */
+  function setTab(name) {
+    state.tab = name;
+    var isFee = name === 'fee';
+    $('tabBtnFee').classList.toggle('active', isFee);
+    $('tabBtnDir').classList.toggle('active', !isFee);
+    $('tabBtnFee').setAttribute('aria-selected', isFee ? 'true' : 'false');
+    $('tabBtnDir').setAttribute('aria-selected', isFee ? 'false' : 'true');
+    $('tabBtnFee').tabIndex = isFee ? 0 : -1;
+    $('tabBtnDir').tabIndex = isFee ? -1 : 0;
+    $('tab-fee').hidden = !isFee;
+    $('tab-dir').hidden = isFee;
+  }
+
+  /* ---------- 공지문 복사 ---------- */
+  function flashMsg(text, ok) {
+    var el = $('copyMsg');
+    el.textContent = text;
+    el.style.color = ok === false ? 'var(--unpaid)' : 'var(--paid)';
+    el.hidden = false;
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(function () { el.hidden = true; }, 2600);
+  }
+  function copyNotice() {
+    var text = buildNotice();
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () {
+        $('fallbackWrap').hidden = true;
+        flashMsg('복사했어요. 단톡방에 붙여넣기 해 주세요.', true);
+      }).catch(function () {
+        fallbackCopy(text);
+      });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+  function fallbackCopy(text) {
+    var wrap = $('fallbackWrap');
+    var ta = $('copyFallback');
+    wrap.hidden = false;
+    ta.value = text;
+    ta.focus();
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (ok) {
+      wrap.hidden = true;
+      flashMsg('복사했어요. 단톡방에 붙여넣기 해 주세요.', true);
+    } else {
+      flashMsg('아래 내용을 길게 눌러 전체 선택 후 복사해 주세요.', false);
+    }
+  }
+
+  /* ---------- 잠금 해제 ---------- */
+  function showLockError(text) {
+    var el = $('lockErr');
+    if (text) { el.textContent = text; el.hidden = false; }
+    else { el.hidden = true; }
+  }
+
+  function unlock(pwRaw, fromMemory) {
+    var pw = String(pwRaw == null ? '' : pwRaw).trim();
+    if (!pw) {
+      showLockError('비밀번호를 입력해 주세요.');
+      $('pw').focus();
+      return Promise.resolve();
+    }
+    showLockError('');
+    var btn = $('openBtn');
+    btn.disabled = true;
+    btn.textContent = '여는 중…';
+    return decryptVault(pw).then(function (d) {
+      try {
+        if ($('remember').checked) localStorage.setItem(MEM_KEY, bytesToB64(enc.encode(pw)));
+        else localStorage.removeItem(MEM_KEY);
+      } catch (e) {}
+      renderApp(d);
+      $('lock').hidden = true;
+      $('app').hidden = false;
+      $('pw').value = '';
+      window.scrollTo(0, 0);
+      setTab('fee');
+    }).catch(function () {
+      if (fromMemory) {
+        try { localStorage.removeItem(MEM_KEY); } catch (e) {}
+        $('remember').checked = false;
+        return;
+      }
+      showLockError('비밀번호가 맞지 않아요. 다시 확인해 주세요.');
+      $('pw').value = '';
+      $('pw').focus();
+    }).then(function () {
+      btn.disabled = false;
+      btn.textContent = '열기';
+    });
+  }
+
+  function lockNow() {
+    if (!confirm('잠그고, 이 기기에 기억된 비밀번호를 해제할까요?')) return;
+    try { localStorage.removeItem(MEM_KEY); } catch (e) {}
+    data = null;
+    $('feeBody').innerHTML = '';
+    $('dirList').innerHTML = '';
+    $('groups').innerHTML = '';
+    $('breakdown').innerHTML = '';
+    $('noticeText').textContent = '';
+    $('app').hidden = true;
+    $('lock').hidden = false;
+    $('remember').checked = false;
+    $('pw').value = '';
+    showLockError('');
+    window.scrollTo(0, 0);
+    $('pw').focus();
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function bindEvents() {
+    $('lockForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      unlock($('pw').value, false);
+    });
+    $('lockBtn').addEventListener('click', lockNow);
+
+    $('tabBtnFee').addEventListener('click', function () { setTab('fee'); });
+    $('tabBtnDir').addEventListener('click', function () { setTab('dir'); });
+
+    $('chips').addEventListener('click', function (e) {
+      var chip = e.target.closest ? e.target.closest('.chip') : null;
+      if (!chip) return;
+      var f = chip.getAttribute('data-filter');
+      if (f === state.filter && f !== 'all') f = 'all'; /* 같은 칩 다시 누르면 전체로 토글 */
+      state.filter = f;
+      renderCounts();
+      renderFeeTable();
+    });
+
+    $('copyBtn').addEventListener('click', copyNotice);
+
+    var searchTimer = null;
+    $('dirSearch').addEventListener('input', function () {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(function () {
+        state.q = $('dirSearch').value;
+        renderDir();
+      }, 120);
+    });
+  }
+
+  function init() {
+    bindEvents();
+    if (!(window.crypto && crypto.subtle)) {
+      showLockError('이 브라우저에서는 암호화된 내용을 열 수 없습니다. 최신 브라우저로 열어 주세요.');
+      $('openBtn').disabled = true;
+      $('pw').disabled = true;
+      return;
+    }
+    var mem = null;
+    try { mem = localStorage.getItem(MEM_KEY); } catch (e) {}
+    if (mem) {
+      try {
+        var saved = dec.decode(b64ToBytes(mem));
+        $('remember').checked = true;
+        unlock(saved, true);
+      } catch (e) {
+        try { localStorage.removeItem(MEM_KEY); } catch (_) {}
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
