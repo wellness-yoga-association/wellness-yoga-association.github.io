@@ -934,6 +934,90 @@
     opacity: 0.85;
   }
   .pose-info-btn:hover { color: var(--accent); border-color: var(--accent); opacity: 1; }
+
+  /* =========================================================
+     v101: 4:5 이미지 저장 전 미리보기 모달
+     ========================================================= */
+  .pv-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 13, 24, 0.58);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 95;
+  }
+  .pv-backdrop.open { display: flex; }
+  .pv-modal {
+    width: 100%;
+    max-width: 400px;
+    max-height: 92vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 14px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+  }
+  .pv-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .pv-title { font-size: 1rem; font-weight: 800; line-height: 1.25; color: var(--ink); }
+  .pv-x {
+    width: 32px; height: 32px; flex-shrink: 0; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--ink);
+    font-size: 1.05rem; line-height: 1; cursor: pointer;
+  }
+  .pv-stage {
+    display: flex; align-items: center; justify-content: center;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 8px;
+    min-height: 0;
+  }
+  .pv-img {
+    display: block;
+    width: auto; height: auto;
+    max-width: 100%;
+    max-height: min(56vh, 520px);
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(31, 27, 24, 0.16);
+    background: #FAF7F2;
+  }
+  .pv-pager {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .pv-pager[hidden] { display: none; }
+  .pv-nav {
+    width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--accent);
+    font-size: 0.78rem; line-height: 1; cursor: pointer;
+    display: grid; place-items: center;
+  }
+  .pv-nav:disabled { opacity: 0.3; cursor: default; }
+  .pv-pills { display: flex; gap: 6px; }
+  .pv-pill {
+    min-width: 56px; padding: 7px 10px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--ink-strong);
+    font-family: inherit; font-size: 0.78rem; font-weight: 800; cursor: pointer;
+  }
+  .pv-pill.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .pv-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pv-btn {
+    border: 1px solid var(--border); border-radius: 12px; padding: 12px 10px;
+    background: var(--surface); color: var(--ink);
+    font-family: inherit; font-size: 0.92rem; font-weight: 800; cursor: pointer;
+  }
+  .pv-btn:active { transform: scale(0.97); }
+  .pv-btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .pv-btn:disabled { opacity: 0.6; cursor: default; }
+
   .pose-modal-backdrop {
     position: fixed;
     inset: 0;
@@ -1038,6 +1122,10 @@
   }
   /* 드래그 중 자동 스크롤이 잘 되도록 */
   body.ic-drag-active .interactive-frame { scroll-behavior: auto; }
+  /* v101: 좁은 폰에서 4열 카드에 폭을 조금 더 주도록 좌우 여백만 살짝 줄임 */
+  @media (max-width: 400px) {
+    .interactive-frame { padding-left: 10px; padding-right: 10px; }
+  }
   .ic-head { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(111, 79, 145, 0.16); }
   .ic-title { font-size: 1rem; font-weight: 800; color: #261D30; line-height: 1.25; }
   /* 카드 하단 멘트 미리보기 — 동작 그리드 아래, 은은한 구분선과 함께 */
@@ -1055,10 +1143,11 @@
     flex-shrink: 0;
   }
   .ic-memo[hidden] { display: none; }
+  /* v101: 시퀀스 카드 4열 컴팩트 — 아사나 그림 상자는 aspect-ratio 4/5 그대로 */
   .ic-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
     flex: 1 0 auto;
     align-content: start;
   }
@@ -1066,8 +1155,9 @@
     position: relative;
     background: #FFFFFF;
     border: 1px solid rgba(111, 79, 145, 0.16);
-    border-radius: 12px;
-    padding: 6px 5px 7px;
+    border-radius: 10px;
+    padding: 3px 3px 5px;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1082,28 +1172,28 @@
   .ic-tile:hover { border-color: var(--accent); transform: translateY(-1px); }
   .ic-tile-num {
     position: absolute;
-    top: 4px;
-    left: 4px;
-    font-size: 0.65rem;
+    top: 3px;
+    left: 3px;
+    font-size: 0.55rem;
     font-weight: 800;
     color: #6F4F91;
     background: #EFE7F7;
     border-radius: 999px;
-    padding: 1px 6px;
-    line-height: 1.3;
+    padding: 0 4px;
+    line-height: 1.45;
     z-index: 1;
   }
   .ic-tile-del {
     position: absolute;
-    top: 3px;
-    right: 3px;
-    width: 22px;
-    height: 22px;
+    top: 2px;
+    right: 2px;
+    width: 20px;
+    height: 20px;
     border-radius: 999px;
     border: 1px solid rgba(201, 74, 74, 0.32);
     background: rgba(255, 255, 255, 0.95);
     color: #C94A4A;
-    font-size: 0.95rem;
+    font-size: 0.86rem;
     font-weight: 700;
     line-height: 1;
     padding: 0;
@@ -1120,17 +1210,17 @@
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    gap: 2px;
-    margin-top: 5px;
+    gap: 1px;
+    margin-top: 3px;
   }
   .ic-tile-grip {
-    width: 26px;
+    width: 21px;
     height: 20px;
     border-radius: 6px;
     border: 1px solid rgba(111, 79, 145, 0.18);
     background: #F6F0FA;
     color: #6F4F91;
-    font-size: 0.7rem;
+    font-size: 0.64rem;
     line-height: 1;
     padding: 0;
     cursor: grab;
@@ -1144,16 +1234,16 @@
   .ic-tile-grip:active { cursor: grabbing; background: #EFE7F7; }
   .ic-tile-moves {
     display: flex;
-    gap: 2px;
+    gap: 1px;
   }
   .ic-mv {
-    width: 20px;
+    width: 18px;
     height: 20px;
-    border-radius: 6px;
+    border-radius: 5px;
     border: 1px solid rgba(111, 79, 145, 0.22);
     background: rgba(255, 255, 255, 0.92);
     color: #4A385E;
-    font-size: 0.65rem;
+    font-size: 0.56rem;
     font-weight: 700;
     line-height: 1;
     padding: 0;
@@ -1167,10 +1257,11 @@
   .ic-tile-img {
     width: 100%;
     aspect-ratio: 4 / 5;
-    border-radius: 8px;
+    border-radius: 6px;
+    background-color: #FAF7F2;
     background-repeat: no-repeat;
-    margin-top: 14px;
-    margin-bottom: 4px;
+    margin-top: 13px;
+    margin-bottom: 3px;
     pointer-events: none;
   }
   /* 끌어서 순서 바꾸기 중인 원본 타일과 따라다니는 고스트 */
@@ -1199,16 +1290,26 @@
   body.ic-drag-active .ic-tile:hover { transform: none; }
   body.ic-drag-active .ic-tile { transition: none; }
   .ic-tile-name {
-    font-size: 0.7rem;
+    font-size: 0.62rem;
     font-weight: 700;
     color: #261D30;
-    line-height: 1.22;
+    line-height: 1.2;
     word-break: keep-all;
+    overflow-wrap: anywhere;
+    max-width: 100%;
   }
   .ic-tile-dur {
-    font-size: 0.62rem;
+    font-size: 0.55rem;
     color: #7B698C;
-    margin-top: 2px;
+    margin-top: 1px;
+  }
+  /* 넓은 화면(4열 타일이 80px 이상)에서는 버튼·이름을 살짝 키워 누르기 쉽게 */
+  @media (min-width: 520px) {
+    .ic-tile-name { font-size: 0.66rem; }
+    .ic-tile-dur { font-size: 0.58rem; }
+    .ic-tile-del { width: 22px; height: 22px; font-size: 0.92rem; }
+    .ic-tile-grip { width: 23px; height: 21px; }
+    .ic-mv { width: 20px; height: 21px; }
   }
   .pose-modal-btn-row { display: flex; gap: 8px; }
   .pose-modal-del {
@@ -2131,25 +2232,24 @@
     box-shadow: 0 -8px 22px rgba(31, 27, 24, 0.07);
   }
   .tabbar-inner { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; max-width: 640px; margin: 0 auto; }
+  /* v101: 하단 탭 글자를 키워 또렷하게(모바일 375px에서도 7개 한 줄 유지) · 비활성 글자도 더 진하게 */
   .nav-btn {
-    position: relative; appearance: none; border: 0; background: transparent; color: var(--ink-muted);
-    font-family: inherit; font-size: 0.64rem; font-weight: 800; letter-spacing: -0.04em;
+    position: relative; appearance: none; border: 0; background: transparent; color: var(--ink-strong);
+    font-family: inherit; font-size: 0.74rem; font-weight: 800; letter-spacing: -0.04em;
     display: flex; flex-direction: column; align-items: center; gap: 3px;
     padding: 8px 0 6px; border-radius: 12px; cursor: pointer; min-width: 0; line-height: 1.15;
   }
-  .nav-btn .nav-ico { display: grid; place-items: center; width: 26px; height: 26px; line-height: 1; opacity: 0.78; }
+  .nav-btn .nav-ico { display: grid; place-items: center; width: 26px; height: 26px; line-height: 1; opacity: 0.86; }
   .nav-btn .nav-ico img { width: 24px; height: 24px; object-fit: contain; vertical-align: middle; display: block; filter: drop-shadow(0 1px 1.5px rgba(70, 52, 38, 0.22)); }
   .nav-btn .nav-txt { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .nav-btn[data-tab="healing"] .nav-txt { letter-spacing: -0.06em; }
   .nav-btn.active { color: var(--sage); background: var(--sage-soft); }
   .nav-btn.active .nav-ico { opacity: 1; }
   .nav-btn:active { transform: scale(0.97); }
-  /* 360px 폰에서도 7개 탭이 좁아지거나 줄바꿈으로 깨지지 않게 */
+  /* 360px 폰에서도 7개 탭이 좁아지거나 줄바꿈으로 깨지지 않게 (v101: 글자 확대에 맞춰 자간만 살짝 조율) */
   @media (max-width: 400px) {
     .tabbar { padding-left: 2px; padding-right: 2px; }
     .tabbar-inner { gap: 0; }
-    .nav-btn { font-size: 0.6rem; letter-spacing: -0.075em; padding: 7px 0 5px; gap: 2px; }
-    .nav-btn[data-tab="healing"] .nav-txt { letter-spacing: -0.08em; }
+    .nav-btn { font-size: 0.72rem; letter-spacing: -0.055em; padding: 7px 0 5px; gap: 2px; }
     .nav-btn .nav-ico { width: 23px; height: 23px; }
     .nav-btn .nav-ico img { width: 21px; height: 21px; }
   }
@@ -4512,6 +4612,27 @@
     <div class="pose-modal-btn-row">
       <button class="pose-modal-del" id="pmDelBtn" type="button" style="display:none;">삭제</button>
       <button class="pose-modal-btn" id="pmActionBtn" type="button"></button>
+    </div>
+  </div>
+</div>
+<!-- v101: 4:5 이미지 저장 전 미리보기 모달 -->
+<div class="pv-backdrop" id="previewModalBackdrop" aria-hidden="true">
+  <div class="pv-modal" role="dialog" aria-modal="true" aria-labelledby="pvTitle">
+    <div class="pv-top">
+      <div class="pv-title" id="pvTitle">4:5 시퀀스 이미지 미리보기</div>
+      <button class="pv-x" id="pvCloseX" type="button" aria-label="미리보기 닫기">×</button>
+    </div>
+    <div class="pv-stage">
+      <img class="pv-img" id="pvImg" alt="4:5 시퀀스 이미지 미리보기" width="1080" height="1350">
+    </div>
+    <div class="pv-pager" id="pvPager" hidden>
+      <button class="pv-nav" id="pvPrev" type="button" aria-label="이전 장">◀</button>
+      <div class="pv-pills" id="pvPills" role="tablist" aria-label="이미지 페이지"></div>
+      <button class="pv-nav" id="pvNext" type="button" aria-label="다음 장">▶</button>
+    </div>
+    <div class="pv-actions">
+      <button class="pv-btn" id="pvClose" type="button">닫기</button>
+      <button class="pv-btn pv-btn-primary" id="pvSave" type="button">이미지 저장</button>
     </div>
   </div>
 </div>
@@ -7399,7 +7520,8 @@ document.getElementById('resetBtn').addEventListener('click', () => {
   showToast('기본 플로우로 되돌렸어요');
 });
 
-/* 4:5 이미지 저장 (v78): 12동작까지 1장, 13동작부터는 12개씩 나눠 여러 장으로 저장 */
+/* 4:5 이미지 저장 (v78): 12동작까지 1장, 13동작부터는 12개씩 나눠 여러 장으로 저장
+   v101: 저장 전에 실제 렌더링 PNG를 미리보기 모달로 먼저 보여 준다 */
 function triggerPngDownload(blob, filename) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -7411,18 +7533,128 @@ function triggerPngDownload(blob, filename) {
   setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
 
+/* 미리보기를 그리기 전에 이 시퀀스에 쓰인 스프라이트 시트가 모두 내려받아질 때까지 기다린다 */
+function waitForSheets(items) {
+  const cats = [...new Set(items.map(it => (POSE_BY_ID[it.poseId] || POSES[0]).cat))];
+  return Promise.all(cats.map(cat => new Promise(resolve => {
+    if (!SPRITES[cat] || sheetImage(cat)) { resolve(); return; }
+    const img = sheetCache[cat];
+    let settled = false;
+    const done = () => { if (settled) return; settled = true; resolve(); };
+    if (img) {
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', done, { once: true });
+      if (img.complete) done();
+    } else {
+      done();
+    }
+    setTimeout(done, 6000);
+  })));
+}
+
+/* ===== v101: 4:5 이미지 저장 전 미리보기 모달 ===== */
+const pvBackdrop = document.getElementById('previewModalBackdrop');
+const pvImgEl = document.getElementById('pvImg');
+const pvPagerEl = document.getElementById('pvPager');
+const pvPillsEl = document.getElementById('pvPills');
+const pvPrevBtn = document.getElementById('pvPrev');
+const pvNextBtn = document.getElementById('pvNext');
+const pvSaveBtn = document.getElementById('pvSave');
+let pvUrls = [];
+let pvIndex = 0;
+let pvBusy = false;
 let saveImgBusy = false;
-document.getElementById('saveImgBtn').addEventListener('click', async () => {
-  if (saveImgBusy) return;
+
+function pvIsOpen() { return pvBackdrop.classList.contains('open'); }
+
+function pvPaint() {
+  const total = pvUrls.length;
+  if (!total) return;
+  pvIndex = Math.max(0, Math.min(pvIndex, total - 1));
+  pvImgEl.src = pvUrls[pvIndex];
+  pvImgEl.alt = total > 1 ? `4:5 시퀀스 이미지 미리보기 ${pvIndex + 1}/${total}` : '4:5 시퀀스 이미지 미리보기';
+  pvPagerEl.hidden = total <= 1;
+  pvPrevBtn.disabled = pvIndex === 0;
+  pvNextBtn.disabled = pvIndex === total - 1;
+  pvPillsEl.innerHTML = '';
+  if (total > 1) {
+    pvUrls.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pv-pill' + (i === pvIndex ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', i === pvIndex ? 'true' : 'false');
+      b.setAttribute('aria-label', `${i + 1}번째 장 보기 (총 ${total}장)`);
+      b.dataset.page = String(i);
+      b.textContent = `${i + 1}/${total}`;
+      b.addEventListener('click', () => { pvIndex = i; pvPaint(); });
+      pvPillsEl.appendChild(b);
+    });
+  }
+}
+
+function closePreviewModal() {
+  pvBackdrop.classList.remove('open');
+  pvBackdrop.setAttribute('aria-hidden', 'true');
+  pvImgEl.removeAttribute('src');
+  pvPillsEl.innerHTML = '';
+  if (pvUrls.length) {
+    pvUrls.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} });
+    pvUrls = [];
+  }
+  pvIndex = 0;
+}
+
+async function openPreviewModal() {
+  if (pvBusy || saveImgBusy) return;
+  if (!stateItems.length) {
+    showToast('동작을 추가하면 4:5 시퀀스 카드가 완성돼요', 2200);
+    return;
+  }
   const btn = document.getElementById('saveImgBtn');
+  const label = btn.textContent;
+  const canvas = document.getElementById('cardCanvas');
+  const totalPages = Math.max(1, Math.ceil(stateItems.length / PAGE_SIZE));
+  pvBusy = true;
+  btn.disabled = true;
+  btn.textContent = '미리보기 준비 중…';
+  const urls = [];
+  try {
+    await waitForSheets(stateItems);
+    for (let p = 0; p < totalPages; p++) {
+      drawCard(p);
+      const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+      if (blob) urls.push(URL.createObjectURL(blob));
+    }
+  } finally {
+    drawCard(0);
+    btn.disabled = false;
+    btn.textContent = label;
+    pvBusy = false;
+  }
+  if (!urls.length) {
+    showToast('미리보기를 만들지 못했어요 · 잠시 후 다시 시도해 주세요', 2200);
+    return;
+  }
+  if (pvUrls.length) pvUrls.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} });
+  pvUrls = urls;
+  pvIndex = 0;
+  pvPaint();
+  pvBackdrop.classList.add('open');
+  pvBackdrop.setAttribute('aria-hidden', 'false');
+}
+
+async function saveSequenceImages() {
+  if (saveImgBusy) return;
+  const btn = pvSaveBtn;
   const canvas = document.getElementById('cardCanvas');
   const totalPages = Math.max(1, Math.ceil(stateItems.length / PAGE_SIZE));
   if (totalPages <= 1) {
-    canvas.toBlob(blob => {
-      if (!blob) return;
-      triggerPngDownload(blob, 'yelli-sequence-4x5.png');
-      showToast('4:5 시퀀스 이미지를 저장했어요');
-    }, 'image/png');
+    drawCard(0);
+    const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+    if (blob) triggerPngDownload(blob, 'yelli-sequence-4x5.png');
+    showToast('4:5 시퀀스 이미지를 저장했어요');
+    closePreviewModal();
     return;
   }
   saveImgBusy = true;
@@ -7443,6 +7675,21 @@ document.getElementById('saveImgBtn').addEventListener('click', async () => {
     btn.disabled = false;
     saveImgBusy = false;
   }
+  closePreviewModal();
+}
+
+document.getElementById('saveImgBtn').addEventListener('click', openPreviewModal);
+document.getElementById('pvClose').addEventListener('click', closePreviewModal);
+document.getElementById('pvCloseX').addEventListener('click', closePreviewModal);
+pvSaveBtn.addEventListener('click', saveSequenceImages);
+pvPrevBtn.addEventListener('click', () => { if (pvIndex > 0) { pvIndex -= 1; pvPaint(); } });
+pvNextBtn.addEventListener('click', () => { if (pvIndex < pvUrls.length - 1) { pvIndex += 1; pvPaint(); } });
+pvBackdrop.addEventListener('click', e => { if (e.target === pvBackdrop && !saveImgBusy) closePreviewModal(); });
+document.addEventListener('keydown', e => {
+  if (!pvIsOpen() || saveImgBusy) return;
+  if (e.key === 'Escape') closePreviewModal();
+  else if (e.key === 'ArrowLeft' && pvIndex > 0) { pvIndex -= 1; pvPaint(); }
+  else if (e.key === 'ArrowRight' && pvIndex < pvUrls.length - 1) { pvIndex += 1; pvPaint(); }
 });
 
 spriteStyle(document.getElementById('brandThumb'), POSE_BY_ID['sukhasana'] || POSES[0]);
