@@ -1,4 +1,4 @@
-// TTC 수련앱(/ttc/) 아사나 데이터 빌드 — 옐리노트 index.html 의 664종 POSES · SPRITE_TILE 을 읽기 전용으로 복사한다.
+// TTC 수련앱(/ttc/) 아사나 데이터 빌드 — 옐리노트 index.html 의 671종 POSES · SPRITE_TILE 을 읽기 전용으로 복사한다.
 // 실행: node scripts/build-ttc-poses.mjs   (저장소 루트에서)
 // 결과: ttc/poses-data.js  (window.TTC_POSES · window.TTC_TILE · window.TTC_SPRITE)
 //   · index.html 은 건드리지 않는다. 아사나가 늘거나 바뀌면 이 스크립트를 다시 돌리면 된다.
