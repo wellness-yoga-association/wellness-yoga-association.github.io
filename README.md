@@ -20,7 +20,7 @@
 | `assets/sheet-*.jpg` | 아사나 그림 스프라이트 시트 6장 (전체 아사나) |
 | `assets/icons/v3/*.png` | 옐리 고대비 3D 아이콘 14종 (하단 탭 7 · 공고 필터 7, 128×128 투명 PNG) |
 | `ttc/index.html` · `ttc/style.css` · `ttc/app.js` | **TTC(지도자 과정) 전용 수련앱** — 옐리노트와 같은 크림·라벤더·새싹 초록 스타일. 수련생 4탭(수업노트·수련일지🔒·공유방💬·내 기록) + 선생님 모드(주차 발행·출석 체크·1:1 피드백함·공지 관리·기수·수련생). 서버는 `yelli-license-api` 의 `/api/ttc/*` |
-| `ttc/poses-data.js` | TTC 수업노트·아사나 고르기가 읽는 701종 아사나 데이터·스프라이트 위치 (원본 `index.html` 의 `POSES`·`SPRITE_TILE` 을 읽기 전용 복사, `scripts/build-ttc-poses.mjs` 로 다시 생성) |
+| `ttc/poses-data.js` | TTC 수업노트·아사나 고르기가 읽는 711종 아사나 데이터·스프라이트 위치 (원본 `index.html` 의 `POSES`·`SPRITE_TILE` 을 읽기 전용 복사, `scripts/build-ttc-poses.mjs` 로 다시 생성) |
 | `scripts/build-ttc-poses.mjs` | `node scripts/build-ttc-poses.mjs` — `index.html` 이 바뀌면 `ttc/poses-data.js` 를 다시 만든다 (index.html 은 건드리지 않음) |
 
 ## TTC 전용 수련앱 `/ttc/` (2026-12-23 v1)
@@ -30,11 +30,11 @@
 
 - 입장: **기수 초대 코드(기본 `TTC1`) + 별명(2~12자) + 본인 4자리 PIN**(해시 저장). 실명·전화번호를 받지 않습니다. 처음 별명이면 자동 등록, 이미 있으면 PIN 확인.
 - 수련생 4탭
-  1. **수업노트** — 선생님이 **발행(오픈)한 주차만** 단계적으로 누적 공개. 콘텐츠 5종: 아사나(옐리노트 701종 그림·스프라이트 재사용) · 반다 · 무드라 · 호흡법 · 요가 철학. 이름·분류 배지·설명·정렬 포인트·주의점·선생님 기본 큐잉 + **"이 내용으로 일지 쓰기"**.
+  1. **수업노트** — 선생님이 **발행(오픈)한 주차만** 단계적으로 누적 공개. 콘텐츠 5종: 아사나(옐리노트 711종 그림·스프라이트 재사용) · 반다 · 무드라 · 호흡법 · 요가 철학. 이름·분류 배지·설명·정렬 포인트·주의점·선생님 기본 큐잉 + **"이 내용으로 일지 쓰기"**.
   2. **수련일지 🔒** — 본인 PIN으로 인증된 본인 기록만(다른 수련생 절대 열람 불가). 장소(`타 요가원`/`셀프 수련`), 관찰 포인트 체크, 느낌·궁금한 점·나만의 큐잉 연습, 선생님의 1:1 피드백 댓글.
   3. **공유방 💬** — 맨 위 **고정 공지 배너**. 1기 수련생·선생님이 수련 인증·오늘의 발견·응원을 별명으로 나누는 라운지.
   4. **내 기록** — 주말 수업 **출석 도장판**, **수련 일지 도장판**(일지 쓸 때마다 자동 적립), 내 큐잉 연습·받은 피드백 모아 보기.
-- **선생님 모드** — 관리자 PIN(`ADMIN_SECRET_SHA256`)으로 들어가 `주차 발행`(임시저장 ↔ 발행 원클릭, 701종 아사나 검색·담기, 5종 카드 편집) · `출석 체크` · `1:1 피드백함` · `공지 관리` · `기수·수련생`.
+- **선생님 모드** — 관리자 PIN(`ADMIN_SECRET_SHA256`)으로 들어가 `주차 발행`(임시저장 ↔ 발행 원클릭, 711종 아사나 검색·담기, 5종 카드 편집) · `출석 체크` · `1:1 피드백함` · `공지 관리` · `기수·수련생`.
 - 서버: `yelli-license-api` 의 `/api/ttc/*` (`lib/ttc-api.js`, 저장은 기존 `inquiries` 테이블 재사용 — SQL 실행 불필요). 요청하나: `https://yelli-license-api.vercel.app/api/ttc/health`.
 - `sw.js` 는 건드리지 않았습니다. 루트 서비스 워커는 `/ttc/` 페이지를 캐시에 넣지 않고 네트워크로 그대로 넘깁니다.
 
@@ -59,7 +59,24 @@
 
 ## 업데이트 방법
 
-`index.html`을 고친 뒤 `sw.js`의 `CACHE` 값을 올리면(`-v7` → `-v8`) 기존 방문자 브라우저에도 새 버전이 바로 반영됩니다. 현재 `-v106`.
+`index.html`을 고친 뒤 `sw.js`의 `CACHE` 값을 올리면(`-v7` → `-v8`) 기존 방문자 브라우저에도 새 버전이 바로 반영됩니다. 현재 `-v107`.
+
+## 신규 아사나 10종 — 암밸런스(arm-balance) 배치 반영 (v107)
+
+- 암밸런스 시안 12종(`documents/yelli-batch-armbalance12-preview/`, 360×450) 중 승인된 **신규 10종**을 넣었습니다. 제외 2종(사용자 확정): `08 vasisthasana-thread-needle` 사이드 플랭크 실 꿰기 · `09 vasisthasana-hip-dip` 바시스타아사나 힙 딥.
+- **신규 10종 (암밸런스 탭 · 전부 맨몸 · 전부 core 시트)**, 패밀리 순서대로 배치:
+  - **플랭크·차투랑가 6종**: `무릎 대고 플랭크`(`phalakasana-knees-down`) · `플랭크 어깨 두드리기`(`plank-shoulder-taps`) · `무릎 대고 전완 플랭크`(`forearm-plank-knees-down`) · `전완 플랭크 다리 들기`(`forearm-plank-leg-lift`) · `무릎 대고 차투랑가`(`chaturanga-knees-down`) · `한 다리 차투랑가`(`chaturanga-one-leg-lifted`)
+  - **리버스 플랭크 1종**: `한 다리 푸르보타나아사나`(`eka-pada-purvottanasana`) — 기존 `purvottanasana`·`ardha-purvottanasana`(fold 시트)와 같은 패밀리이지만, 이번 배치 지시대로 core 시트에 넣었습니다.
+  - **사이드 플랭크 1종**: `바시스타아사나 위 다리 들기`(`vasisthasana-leg-lift`) — `vasisthasana-2` 뒤, `parivrtta-vasisthasana` 앞
+  - **마유라·핀차 2종**: `사슴다리 핀차 마유라아사나`(`pincha-mayurasana-stag`) · `V자 핀차 마유라아사나`(`pincha-mayurasana-v-legs`) — `pincha-mayurasana` 바로 뒤, `dolphin-one-leg` 앞
+- **배치**: `POSES`의 암밸런스 탭 맨몸 구간에 패밀리 순서대로 들어갔습니다 — `plank` 뒤 `phalakasana-knees-down` → 플랭크 변형 뒤 `plank-shoulder-taps` → `forearm-plank` 뒤 `forearm-plank-knees-down`·`forearm-plank-leg-lift` → `chaturanga` 뒤 `chaturanga-knees-down`·`chaturanga-one-leg-lifted` → `ardha-purvottanasana` 뒤 `eka-pada-purvottanasana` → `vasisthasana-2` 뒤 `vasisthasana-leg-lift` → `pincha-mayurasana` 뒤 `pincha-mayurasana-stag`·`pincha-mayurasana-v-legs`. 암밸런스 53 → **63종**.
+- **스프라이트 시트** (`assets/sheet-core.jpg`, quality 88·4:2:0 재저장, 기존 타일 MAE 최대 0.08):
+  - 1800×10350(23줄) → **1800×11250(25줄)**, 112 → **122타일**: `[2,22]`=무릎 대고 플랭크, `[3,22]`=무릎 대고 차투랑가, `[4,22]`=한 다리 차투랑가, `[0,23]`=전완 플랭크 다리 들기, `[1,23]`=플랭크 어깨 두드리기, `[2,23]`=무릎 대고 전완 플랭크, `[3,23]`=한 다리 푸르보타나아사나, `[4,23]`=바시스타아사나 위 다리 들기, `[0,24]`=사슴다리 핀차 마유라아사나, `[1,24]`=V자 핀차 마유라아사나. `[2,24]`~`[4,24]`는 크림 배경.
+- **TTC 동기화**: `node scripts/build-ttc-poses.mjs`로 `ttc/poses-data.js`를 다시 만들어 711종과 core rows 25를 반영했습니다. `ttc/app.js`·`scripts/build-ttc-poses.mjs`의 `701종` 문구도 `711종`으로 바꿨습니다.
+- **아사나 전체 711종** (시팅 182 · 닐링 61 · 쪼그려앉기 47 · 스탠딩 159 · 프론 65 · 라잉 81 · 사이드 라이잉 26 · 암밸런스 63 · 역자세 27). 스프라이트 시트: seated 157 · standing 158 · core 122 · fold 70 · backbend 95 · hips 109.
+- `sw.js` `CACHE` `yelli-sequence-builder-v106` → **`v107`**.
+- 검수: 새 시트에서 10개 타일을 다시 잘라 확인 — `scratch-v107/check_all10.png`. 라이브 확인 — `scratch-v107/live_1_armbalance63.png`.
+- ※ 픽클 미니앱 원본은 이번에도 손대지 않았습니다(웹 배포본만 v107).
 
 ## 신규 아사나 9종 — 역자세(inversion) v2 배치 반영 (v106)
 

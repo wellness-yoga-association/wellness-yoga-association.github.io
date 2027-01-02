@@ -1,6 +1,6 @@
 /* 웰니스요가협회 TTC 전용 수련앱 v1 — 수련생 4탭 + 선생님 모드
    서버: https://yelli-license-api.vercel.app/api/ttc/* (lib/ttc-api.js · inquiries 재사용)
-   아사나: /ttc/poses-data.js (옐리노트 index.html 701종 POSES·SPRITE_TILE 읽기 전용 복사) */
+   아사나: /ttc/poses-data.js (옐리노트 index.html 711종 POSES·SPRITE_TILE 읽기 전용 복사) */
 (function () {
   'use strict';
 
@@ -788,7 +788,7 @@
     var p = A.picker || { query: '', cat: 'all' };
     var cats = [['all', '전체'], ['seated', '앉기'], ['standing', '스탠딩'], ['core', '코어'], ['fold', '전굴'], ['backbend', '후굴'], ['hips', '골반']];
     var html = '<div class="card picker-card" id="posePicker">'
-      + '<div class="picker-head"><h4>🧘 아사나 담기 — 옐리노트 701종</h4>'
+      + '<div class="picker-head"><h4>🧘 아사나 담기 — 옐리노트 711종</h4>'
       + '<button class="btn mini plain" data-action="picker-close">닫기</button></div>'
       + '<input id="poseSearch" class="input" placeholder="이름·산스크리트로 찾기 (예: 타다, warrior, cobra)" value="' + esc(p.query) + '" autocomplete="off">'
       + '<div class="chips-wrap picker-cats">';
