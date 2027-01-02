@@ -3592,6 +3592,69 @@
     color: var(--btn-primary-text);
   }
   .rp-send:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+  /* ===== v108: 정산 → 수업노트·시퀀스 바로가기 칩 ===== */
+  .st-entry { flex-direction: column; align-items: stretch; gap: 6px; }
+  .st-entry .st-entry-main { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .st-entry-seqs { display: flex; flex-wrap: wrap; gap: 5px; padding-left: 20px; }
+  .st-entry-seq { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; border: 1px solid var(--sage); background: var(--sage-soft); color: var(--sage); border-radius: 999px; padding: 5px 10px; min-height: 32px; font-family: inherit; font-size: 0.68rem; font-weight: 800; line-height: 1.15; cursor: pointer; }
+  .st-entry-seq .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .st-entry-seq .arrow { flex: 0 0 auto; font-weight: 900; }
+  .st-entry-seq:active { transform: scale(0.97); }
+  .st-entry-seq.missing { border-style: dashed; border-color: var(--border); background: var(--surface-soft); color: var(--ink-muted); }
+  @keyframes nbMintFlash { 0% { background-color: rgba(178, 233, 214, 0.78); } 65% { background-color: rgba(178, 233, 214, 0.45); } 100% { background-color: rgba(178, 233, 214, 0); } }
+  .nb-flash { animation: nbMintFlash 1.8s ease-out 1; border-radius: 16px; }
+
+  /* ===== v108: 내 동작 직접 추가 (사진 · 메모 · 링크) ===== */
+  .my-pose-add { display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%; margin: 0 0 8px; padding: 10px 12px; min-height: 44px; border: 1px dashed var(--sage); border-radius: 12px; background: var(--sage-soft); color: var(--sage); font-family: inherit; font-size: 0.8rem; font-weight: 800; cursor: pointer; }
+  .my-pose-add:active { transform: scale(0.99); }
+  .palette-mode-btn#myPoseFilterBtn.on { background: var(--sage); color: var(--btn-primary-text); }
+  .palette-panel.my-mode .tabs, .palette-panel.my-mode .prop-bar { display: none; }
+  .palette-grid.my-grid { grid-template-columns: 1fr; gap: 8px; max-height: 50vh; }
+  .my-pose-card { display: flex; gap: 9px; align-items: stretch; text-align: left; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 8px; cursor: pointer; font-family: inherit; color: inherit; transition: border-color 0.15s ease, transform 0.1s ease; }
+  .my-pose-card:hover { border-color: var(--lavender); }
+  .my-pose-card:active { transform: scale(0.99); }
+  .my-pose-thumb { flex: 0 0 62px; width: 62px; aspect-ratio: 4 / 5; border-radius: 10px; border: 1px solid var(--border); background-color: #F4EEF9; background-size: cover; background-position: center; background-repeat: no-repeat; }
+  .my-pose-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .my-pose-name { font-size: 0.84rem; font-weight: 800; color: var(--ink); line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
+  .my-pose-memo { font-size: 0.7rem; color: var(--ink-muted); line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
+  .my-pose-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 3px; }
+  .my-pose-act { border: 1px solid var(--border); background: var(--surface); color: var(--ink-muted); font-family: inherit; font-size: 0.68rem; font-weight: 800; padding: 6px 9px; border-radius: 9px; min-height: 34px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 3px; }
+  .my-pose-act.add { border-color: var(--sage); background: var(--sage); color: var(--btn-primary-text); }
+  .my-pose-act.link { border-color: var(--lavender); background: var(--lavender-soft); color: var(--lavender-deep); }
+  .my-pose-act.del { color: var(--danger); }
+  .my-pose-empty { grid-column: 1 / -1; }
+  .pm-link { display: inline-block; margin-top: 6px; padding: 5px 9px; border: 1px solid var(--lavender); background: var(--lavender-soft); color: var(--lavender-deep); border-radius: 9px; font-size: 0.76rem; font-weight: 800; text-decoration: none; }
+
+  /* 내 동작 추가/수정 모달 */
+  .cp-backdrop { position: fixed; inset: 0; background: rgba(18, 13, 24, 0.56); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 92; }
+  .cp-backdrop.open { display: flex; }
+  .cp-modal { width: 100%; max-width: 400px; max-height: 90vh; overflow-y: auto; background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 20px; padding: 16px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28); display: flex; flex-direction: column; gap: 10px; }
+  .cp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .cp-kicker { display: inline-block; font-size: 0.7rem; font-weight: 800; color: var(--accent); background: var(--bg); border: 1px solid var(--border); padding: 2px 8px; border-radius: 999px; margin-bottom: 4px; }
+  .cp-title { font-size: 1.02rem; font-weight: 800; line-height: 1.25; }
+  .cp-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.75rem; font-weight: 800; color: var(--ink-muted); }
+  .cp-lab em { font-style: normal; font-weight: 700; font-size: 0.64rem; margin-left: 3px; }
+  .cp-lab .cp-req { color: var(--lavender-deep); }
+  .cp-lab .cp-opt { color: var(--ink-muted); opacity: 0.85; }
+  .cp-field input[type="text"], .cp-field input[type="url"], .cp-field textarea { width: 100%; box-sizing: border-box; border: 1px solid var(--border); background: var(--bg); color: var(--ink); border-radius: 10px; padding: 9px 10px; font-family: inherit; font-size: 0.86rem; font-weight: 600; }
+  .cp-field textarea { resize: vertical; line-height: 1.45; }
+  .cp-photo-row { display: flex; gap: 9px; align-items: center; }
+  .cp-photo-prev { flex: 0 0 58px; width: 58px; aspect-ratio: 4 / 5; border-radius: 10px; border: 1px dashed var(--border); background-color: #F4EEF9; background-size: cover; background-position: center; background-repeat: no-repeat; display: grid; place-items: center; font-size: 0.58rem; font-weight: 700; color: var(--ink-muted); text-align: center; }
+  .cp-photo-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .cp-photo-btns button { border: 1px solid var(--sage); background: var(--sage-soft); color: var(--sage); font-family: inherit; font-size: 0.72rem; font-weight: 800; padding: 8px 10px; border-radius: 10px; min-height: 40px; cursor: pointer; }
+  .cp-photo-btns button.ghost { border-color: var(--border); background: var(--surface); color: var(--ink-muted); }
+  .cp-photo-btns button[hidden] { display: none; }
+  .cp-photo-btns small { flex-basis: 100%; font-size: 0.62rem; font-weight: 600; color: var(--ink-muted); line-height: 1.35; }
+  .cp-error { margin: 0; font-size: 0.72rem; font-weight: 700; color: var(--danger); }
+  .cp-error:empty { display: none; }
+  .cp-actions { display: flex; gap: 8px; }
+  .cp-cancel { flex: 0 0 30%; border: 1px solid var(--border); background: var(--surface); color: var(--ink-muted); border-radius: 12px; min-height: 46px; font-family: inherit; font-size: 0.85rem; font-weight: 800; cursor: pointer; }
+  .cp-save { flex: 1; border: 1px solid var(--sage); background: var(--sage); color: var(--btn-primary-text); border-radius: 12px; min-height: 46px; font-family: inherit; font-size: 0.85rem; font-weight: 800; cursor: pointer; }
+  .cp-hint { margin: 0; font-size: 0.66rem; color: var(--ink-muted); line-height: 1.4; }
+  /* 시퀀스 카드 타일: 내 동작 메모·링크 */
+  .ic-tile.ic-tile-custom .ic-tile-img { background-size: cover; background-position: center; }
+  .ic-tile-cue { font-size: 0.52rem; color: #7B698C; line-height: 1.25; margin-top: 1px; max-width: 100%; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .ic-tile-link { display: inline-flex; align-items: center; gap: 2px; margin-top: 2px; border: 1px solid rgba(111, 79, 145, 0.35); background: #F6F0FA; color: #533B6E; border-radius: 999px; padding: 2px 6px; font-size: 0.52rem; font-weight: 800; text-decoration: none; min-height: 22px; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -3881,6 +3944,7 @@
             <div class="palette-mode-tabs" role="tablist" aria-label="아사나 고르기 · 즐겨찾기 전환">
               <button type="button" class="palette-mode-btn on" id="modePosesBtn" role="tab" aria-selected="true">아사나 고르기</button>
               <button type="button" class="palette-mode-btn" id="favFilterBtn" role="tab" aria-selected="false" aria-label="즐겨찾기한 동작만 보기">⭐ 즐겨찾기 <span class="fav-count" id="favCount">(0)</span></button>
+              <button type="button" class="palette-mode-btn" id="myPoseFilterBtn" role="tab" aria-selected="false" aria-label="내가 직접 추가한 동작만 보기">✍️ 내 동작 <span class="fav-count" id="myPoseCount">(0)</span></button>
             </div>
           </div>
           <div class="palette-head-right">
@@ -3889,6 +3953,8 @@
             <button class="toggle-btn" id="togglePaletteBtn" type="button">접기</button>
           </div>
         </div>
+
+        <button class="my-pose-add" id="myPoseAddBtn" type="button">＋ 내 동작 직접 추가</button>
 
         <div class="search-wrap">
           <span class="search-icon">🔍</span>
@@ -4380,7 +4446,7 @@
 
     <div class="st-limit-note" id="nbLimitNote" hidden></div>
 
-    <section class="panel">
+    <section class="panel" id="nbNotePanel">
       <div class="nb-day-head">
         <div>
           <div class="nb-day-date" id="nbSelDate">12월 17일 (목)</div>
@@ -4671,6 +4737,45 @@
       <button class="pose-modal-del" id="pmDelBtn" type="button" style="display:none;">삭제</button>
       <button class="pose-modal-btn" id="pmActionBtn" type="button"></button>
     </div>
+  </div>
+</div>
+<!-- v108: 내 동작 직접 추가 (사진 · 메모 · 링크) -->
+<div class="cp-backdrop" id="cpBackdrop" aria-hidden="true">
+  <div class="cp-modal" role="dialog" aria-modal="true" aria-labelledby="cpTitle">
+    <div class="cp-head">
+      <div>
+        <span class="cp-kicker">나만의 요가 동작</span>
+        <div class="cp-title" id="cpTitle">내 동작 직접 추가</div>
+      </div>
+      <button class="pose-modal-close" id="cpClose" type="button" aria-label="닫기">×</button>
+    </div>
+    <label class="cp-field" for="cpName"><span class="cp-lab">동작 이름 <em class="cp-req">필수</em></span>
+      <input id="cpName" type="text" maxlength="30" autocomplete="off" placeholder="예: 의자에서 곰 스트레칭">
+    </label>
+    <label class="cp-field" for="cpMemo"><span class="cp-lab">간단 메모 · 호흡 <em class="cp-opt">선택</em></span>
+      <textarea id="cpMemo" rows="2" maxlength="100" placeholder="예: 숨 내쉴 때 가슴 열기 · 좌우 5호흡"></textarea>
+    </label>
+    <div class="cp-field">
+      <span class="cp-lab">참고 자료 <em class="cp-opt">선택 · 사진 또는 링크</em></span>
+      <input id="cpPhoto" type="file" accept="image/*" hidden>
+      <div class="cp-photo-row">
+        <div class="cp-photo-prev" id="cpPhotoPrev">사진 없음</div>
+        <div class="cp-photo-btns">
+          <button type="button" id="cpPhotoPick">📷 사진 고르기</button>
+          <button type="button" class="ghost" id="cpPhotoClear" hidden>사진 빼기</button>
+          <small>사진은 가로 480px로 줄여 가볍게 저장해요</small>
+        </div>
+      </div>
+    </div>
+    <label class="cp-field" for="cpLink"><span class="cp-lab">외부 링크 URL <em class="cp-opt">선택</em></span>
+      <input id="cpLink" type="url" inputmode="url" autocomplete="off" placeholder="https://... (참고 영상·글 주소)">
+    </label>
+    <p class="cp-error" id="cpError" role="alert"></p>
+    <div class="cp-actions">
+      <button type="button" class="cp-cancel" id="cpCancel">취소</button>
+      <button type="button" class="cp-save" id="cpSave">저장하고 내 동작에 추가</button>
+    </div>
+    <p class="cp-hint">저장한 동작은 ‘내 동작’에서 언제든 다시 시퀀스에 넣거나 수정·삭제할 수 있어요.</p>
   </div>
 </div>
 <!-- v101: 4:5 이미지 저장 전 미리보기 모달 -->
@@ -6363,6 +6468,115 @@ function spriteStyle(el, p) {
 const POSE_BY_ID = {};
 POSES.forEach(p => { POSE_BY_ID[p.id] = p; });
 
+/* ===== v108: 내 동작 직접 추가 (customPoses) =====
+   나만의 요가 동작을 사진(가로 480px로 압축)·간단 메모/호흡·외부 링크와 함께 저장해
+   시퀀스에 넣는다. 저장 위치: localStorage 'customPoses' (JSON 배열). */
+const K_CUSTOM_POSES = 'customPoses';
+const CUSTOM_NAME_MAX = 30;
+const CUSTOM_MEMO_MAX = 100;
+const CUSTOM_IMG_MAX_W = 480;
+const CUSTOM_IMG_QUALITY = 0.75;
+const CUSTOM_POSE_PLACEHOLDER = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200">'
+  + '<rect width="160" height="200" fill="#F4EEF9"/>'
+  + '<path d="M80 30c26 22 32 62 0 96-32-34-26-74 0-96z" fill="none" stroke="#5E7C5D" stroke-width="7" stroke-linejoin="round"/>'
+  + '<path d="M80 56v72" stroke="#5E7C5D" stroke-width="6" stroke-linecap="round"/>'
+  + '<text x="80" y="176" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="24" font-weight="700" fill="#6D528C">내 동작</text>'
+  + '</svg>'
+);
+let customPoses = [];
+const CUSTOM_POSE_MAP = {};
+const cpImgCache = {};
+
+/* 외부 링크: https:// · http:// 만 허용. 스킴이 없으면 https:// 를 붙여 보고, 그래도 이상하면 null */
+function cpNormLink(v) {
+  let s = String(v == null ? '' : v).trim();
+  if (!s) return '';
+  if (!/^[a-z][a-z0-9+.\-]*:\/\//i.test(s)) {
+    if (/^[a-z][a-z0-9+.\-]*:/i.test(s)) return null; /* javascript: 등 다른 스킴은 허용하지 않는다 */
+    s = 'https://' + s.replace(/^\/+/, '');
+  }
+  if (!/^https?:\/\/[^\s]+$/i.test(s)) return null;
+  try {
+    const u = new URL(s);
+    if (!u.hostname || u.hostname.indexOf('.') === -1) return null;
+    return u.href;
+  } catch (e) { return null; }
+}
+
+function cpSanitize(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const id = raw.id != null ? String(raw.id) : '';
+  const name = String(raw.name == null ? '' : raw.name).trim().replace(/\s+/g, ' ').slice(0, CUSTOM_NAME_MAX);
+  if (!id || !name) return null;
+  const memo = String(raw.memo == null ? '' : raw.memo).trim().replace(/\s+/g, ' ').slice(0, CUSTOM_MEMO_MAX);
+  const img = (typeof raw.img === 'string' && raw.img.indexOf('data:image/') === 0) ? raw.img : '';
+  const link = cpNormLink(raw.link) || '';
+  return { id: id, name: name, memo: memo, img: img, link: link, createdAt: Number(raw.createdAt) || 0, updatedAt: Number(raw.updatedAt) || 0 };
+}
+
+function cpRebuildMap() {
+  Object.keys(CUSTOM_POSE_MAP).forEach(k => { delete CUSTOM_POSE_MAP[k]; });
+  customPoses.forEach(cp => {
+    CUSTOM_POSE_MAP[cp.id] = {
+      id: cp.id, name: cp.name, sanskrit: '', cue: cp.memo || '', memo: cp.memo || '',
+      img: cp.img || '', link: cp.link || '', custom: true, missing: false,
+      cat: 'custom', pos: 'custom', props: [], dur: '', createdAt: cp.createdAt || 0
+    };
+  });
+}
+
+function cpLoad() {
+  customPoses = [];
+  try {
+    const raw = localStorage.getItem(K_CUSTOM_POSES);
+    const arr = raw ? JSON.parse(raw) : [];
+    if (Array.isArray(arr)) {
+      arr.forEach(x => {
+        const c = cpSanitize(x);
+        if (c && !customPoses.some(y => y.id === c.id)) customPoses.push(c);
+      });
+    }
+  } catch (e) { customPoses = []; }
+  cpRebuildMap();
+}
+
+function cpPersist() {
+  try { localStorage.setItem(K_CUSTOM_POSES, JSON.stringify(customPoses)); return true; }
+  catch (e) { return false; }
+}
+
+function cpFind(id) {
+  for (let i = 0; i < customPoses.length; i++) { if (customPoses[i].id === id) return customPoses[i]; }
+  return null;
+}
+
+/* 동작 id 하나로 기본 아사나 → 내 동작 → (삭제된 내 동작) 순서로 자세 정보를 찾는다 */
+function resolvePose(itemOrId) {
+  const id = (typeof itemOrId === 'string') ? itemOrId : (itemOrId && itemOrId.poseId);
+  if (POSE_BY_ID[id]) return POSE_BY_ID[id];
+  if (CUSTOM_POSE_MAP[id]) return CUSTOM_POSE_MAP[id];
+  if (id && String(id).indexOf('custom_') === 0) {
+    const nm = (itemOrId && itemOrId.poseName) ? String(itemOrId.poseName) : '내 동작';
+    return { id: String(id), name: nm, sanskrit: '', cue: '', memo: '', img: '', link: '', custom: true, missing: true, cat: 'custom', pos: 'custom', props: [], dur: '' };
+  }
+  return POSES[0];
+}
+
+function customPoseImage(pose) {
+  if (!pose || !pose.img) return null;
+  let rec = cpImgCache[pose.id];
+  if (!rec || rec.src !== pose.img) {
+    const img = new Image();
+    img.onload = () => { try { drawCard(); } catch (e) {} };
+    img.src = pose.img;
+    rec = cpImgCache[pose.id] = { src: pose.img, img: img };
+  }
+  return rec.img;
+}
+
+cpLoad();
+
 /* ===== 무료 체험 / 전체 이용권(PRO) =====
    실제 POSES id 기준 기초 대표 25종만 무료로 열어 두고, 나머지는 잠금 표시만 보여 줍니다. */
 const FREE_IDS = [
@@ -6760,6 +6974,7 @@ function resetPropFilter() {
   bodyMode = 'all';
   Object.keys(propState).forEach(k => { delete propState[k]; });
   favOnly = false;
+  myOnly = false;
   renderBodyFilter();
   renderPropChips();
   updateFavFilterBtn();
@@ -6786,14 +7001,23 @@ document.getElementById('propReset').addEventListener('click', resetPropFilter);
 
 document.getElementById('favFilterBtn').addEventListener('click', () => {
   favOnly = true;
+  myOnly = false;
   updateFavFilterBtn();
   renderPalette();
 });
 document.getElementById('modePosesBtn').addEventListener('click', () => {
   favOnly = false;
+  myOnly = false;
   updateFavFilterBtn();
   renderPalette();
 });
+/* v108: ✍️ 내 동작 — 직접 추가한 동작만 모아 보기 · ＋ 내 동작 직접 추가 */
+document.getElementById('myPoseFilterBtn')?.addEventListener('click', () => {
+  if (myOnly) { myOnly = false; } else { myOnly = true; favOnly = false; }
+  updateFavFilterBtn();
+  renderPalette();
+});
+document.getElementById('myPoseAddBtn')?.addEventListener('click', () => openCustomPoseModal(null));
 
 function renderTabs() {
   const el = document.getElementById('tabs');
@@ -6832,6 +7056,7 @@ try {
   }
 } catch (e) { favPoseIds = []; }
 let favOnly = false;
+let myOnly = false;
 
 function isFavPose(id) { return favPoseIds.indexOf(id) >= 0; }
 
@@ -6852,10 +7077,26 @@ function updateFavFilterBtn() {
     btn.setAttribute('aria-label', favOnly ? `즐겨찾기한 동작만 보는 중 (${favPoseIds.length}개)` : `즐겨찾기한 동작만 보기 (${favPoseIds.length}개)`);
   }
   if (posesBtn) {
-    posesBtn.classList.toggle('on', !favOnly);
-    posesBtn.setAttribute('aria-selected', !favOnly ? 'true' : 'false');
+    posesBtn.classList.toggle('on', !favOnly && !myOnly);
+    posesBtn.setAttribute('aria-selected', (!favOnly && !myOnly) ? 'true' : 'false');
   }
   if (panel) panel.classList.toggle('fav-mode', favOnly);
+  updateMyPoseUI();
+}
+
+/* v108: ✍️ 내 동작 탭 상태(켜짐·개수·팔레트 모드) 반영 */
+function updateMyPoseUI() {
+  const btn = document.getElementById('myPoseFilterBtn');
+  const cnt = document.getElementById('myPoseCount');
+  const panel = document.getElementById('paletteSection');
+  if (cnt) cnt.textContent = `(${customPoses.length})`;
+  if (btn) {
+    btn.classList.toggle('on', myOnly);
+    btn.setAttribute('aria-selected', myOnly ? 'true' : 'false');
+    btn.setAttribute('aria-pressed', myOnly ? 'true' : 'false');
+    btn.setAttribute('aria-label', myOnly ? `내 동작만 보는 중 (${customPoses.length}개)` : `내가 직접 추가한 동작만 보기 (${customPoses.length}개)`);
+  }
+  if (panel) panel.classList.toggle('my-mode', myOnly);
 }
 
 function syncFavBtn(el, id, name) {
@@ -6886,6 +7127,8 @@ function renderPalette() {
   updateFavFilterBtn();
   const el = document.getElementById('palette');
   const countEl = document.getElementById('paletteCount');
+  if (el) el.classList.toggle('my-grid', myOnly);
+  if (myOnly) { renderMyPosePalette(el, countEl); return; }
   const list = POSES.filter(p =>
     favOnly
       ? (isFavPose(p.id) && matches(p, query))
@@ -6993,6 +7236,240 @@ function renderPalette() {
   });
 }
 
+/* ===== v108: 내 동작 팔레트 · 직접 추가/수정 모달 ===== */
+function cpMatches(cp, q) {
+  if (!q) return true;
+  const hay = ((cp.name || '') + ' ' + (cp.memo || '')).toLowerCase();
+  return q.split(/\s+/).filter(Boolean).every(tok => hay.includes(tok));
+}
+
+function addCustomPoseToSequence(id) {
+  const pose = CUSTOM_POSE_MAP[id];
+  if (!pose) { showToast('삭제된 내 동작이에요', 1800); return; }
+  stateItems.push({
+    uid: 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    poseId: id,
+    poseName: pose.name,
+    dur: '',
+    cue: ''
+  });
+  saveItems(); renderList(); drawCard();
+  showToast(`${pose.name} 추가했어요`);
+}
+
+function deleteCustomPose(id) {
+  const idx = customPoses.findIndex(c => c.id === id);
+  if (idx === -1) return;
+  const rec = customPoses[idx];
+  customPoses.splice(idx, 1);
+  cpPersist();
+  cpRebuildMap();
+  delete cpImgCache[id];
+  renderPalette(); renderList(); drawCard(); renderSavedList();
+  showToast(`‘${rec.name}’ 내 동작을 삭제했어요`, 2200);
+}
+
+function renderMyPosePalette(el, countEl) {
+  if (!el) return;
+  const list = customPoses.filter(cp => cpMatches(cp, query));
+  if (countEl) countEl.textContent = query ? `${list.length}동작 찾음` : `내 동작 ${list.length}개`;
+  el.innerHTML = '';
+  if (!list.length) {
+    el.innerHTML = customPoses.length
+      ? `<div class="palette-empty my-pose-empty">‘${escapeHtml(query)}’ 내 동작 검색 결과가 없어요.</div>`
+      : '<div class="palette-empty my-pose-empty">아직 직접 추가한 동작이 없어요.<br>위 <b>＋ 내 동작 직접 추가</b>로 사진·메모·링크를 넣어 나만의 동작을 만들어 보세요.</div>';
+    return;
+  }
+  list.forEach(cp => {
+    const card = document.createElement('div');
+    card.className = 'my-pose-card';
+    card.dataset.customId = cp.id;
+    card.innerHTML = `
+      <span class="my-pose-thumb" aria-hidden="true"></span>
+      <div class="my-pose-body">
+        <div class="my-pose-name">${escapeHtml(cp.name)}</div>
+        ${cp.memo ? `<div class="my-pose-memo">${escapeHtml(cp.memo)}</div>` : ''}
+        <div class="my-pose-acts">
+          <button type="button" class="my-pose-act add" data-cp-add="${escapeHtml(cp.id)}">＋ 시퀀스에 추가</button>
+          ${cp.link ? `<a class="my-pose-act link" href="${escapeHtml(cp.link)}" target="_blank" rel="noopener noreferrer">🔗 링크 열기 ↗</a>` : ''}
+          <button type="button" class="my-pose-act" data-cp-edit="${escapeHtml(cp.id)}">✎ 수정</button>
+          <button type="button" class="my-pose-act del" data-cp-del="${escapeHtml(cp.id)}">삭제</button>
+        </div>
+      </div>
+    `;
+    const thumb = card.querySelector('.my-pose-thumb');
+    thumb.style.backgroundImage = `url("${cp.img || CUSTOM_POSE_PLACEHOLDER}")`;
+    card.addEventListener('click', e => {
+      if (e.target.closest('a, button')) return;
+      addCustomPoseToSequence(cp.id);
+    });
+    card.querySelector('[data-cp-add]').addEventListener('click', e => { e.stopPropagation(); addCustomPoseToSequence(cp.id); });
+    card.querySelector('[data-cp-edit]').addEventListener('click', e => { e.stopPropagation(); openCustomPoseModal(cp.id); });
+    const delBtn = card.querySelector('[data-cp-del]');
+    delBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      if (delBtn.dataset.armed === '1') { deleteCustomPose(cp.id); return; }
+      delBtn.dataset.armed = '1';
+      delBtn.textContent = '정말 삭제?';
+      showToast('한 번 더 누르면 삭제돼요', 1800);
+      setTimeout(() => { if (delBtn.isConnected) { delBtn.dataset.armed = ''; delBtn.textContent = '삭제'; } }, 3000);
+    });
+    el.appendChild(card);
+  });
+}
+
+/* ---------- 내 동작 추가/수정 모달 ---------- */
+let cpEditId = null;
+let cpPhotoData = '';
+
+function cpSetError(msg) {
+  const el = document.getElementById('cpError');
+  if (el) el.textContent = msg || '';
+}
+
+function cpPaintPhoto() {
+  const prev = document.getElementById('cpPhotoPrev');
+  const clearBtn = document.getElementById('cpPhotoClear');
+  if (!prev) return;
+  if (cpPhotoData) {
+    prev.style.backgroundImage = `url("${cpPhotoData}")`;
+    prev.textContent = '';
+    prev.classList.add('has');
+  } else {
+    prev.style.backgroundImage = '';
+    prev.textContent = '사진 없음';
+    prev.classList.remove('has');
+  }
+  if (clearBtn) clearBtn.hidden = !cpPhotoData;
+}
+
+function openCustomPoseModal(editId) {
+  const bd = document.getElementById('cpBackdrop');
+  if (!bd) return;
+  cpEditId = editId || null;
+  const rec = cpEditId ? cpFind(cpEditId) : null;
+  if (cpEditId && !rec) cpEditId = null;
+  cpSetError('');
+  document.getElementById('cpTitle').textContent = rec ? '내 동작 수정' : '내 동작 직접 추가';
+  document.getElementById('cpSave').textContent = rec ? '수정 내용 저장' : '저장하고 내 동작에 추가';
+  document.getElementById('cpName').value = rec ? rec.name : '';
+  document.getElementById('cpMemo').value = rec ? (rec.memo || '') : '';
+  document.getElementById('cpLink').value = rec ? (rec.link || '') : '';
+  cpPhotoData = rec ? (rec.img || '') : '';
+  const fi = document.getElementById('cpPhoto');
+  if (fi) fi.value = '';
+  cpPaintPhoto();
+  bd.classList.add('open');
+  bd.setAttribute('aria-hidden', 'false');
+  if (!rec) { try { document.getElementById('cpName').focus(); } catch (e) {} }
+}
+
+function closeCustomPoseModal() {
+  const bd = document.getElementById('cpBackdrop');
+  if (bd) { bd.classList.remove('open'); bd.setAttribute('aria-hidden', 'true'); }
+  cpEditId = null;
+  cpPhotoData = '';
+  cpSetError('');
+}
+
+/* 사진 → 가로 최대 480px · WebP(또는 JPEG) 품질 0.75로 압축한 dataURL */
+function cpResizeImage(file) {
+  return new Promise((resolve, reject) => {
+    if (!file) { reject(new Error('nofile')); return; }
+    if (!/^image\//i.test(file.type || '')) { reject(new Error('type')); return; }
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const w0 = img.naturalWidth || img.width;
+        const h0 = img.naturalHeight || img.height;
+        if (!w0 || !h0) { URL.revokeObjectURL(url); reject(new Error('size')); return; }
+        const scale = Math.min(1, CUSTOM_IMG_MAX_W / w0);
+        const w = Math.max(1, Math.round(w0 * scale));
+        const h = Math.max(1, Math.round(h0 * scale));
+        const cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        const ctx = cv.getContext('2d');
+        ctx.fillStyle = '#FAF7F2';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        let data = '';
+        try { data = cv.toDataURL('image/webp', CUSTOM_IMG_QUALITY); } catch (e) { data = ''; }
+        if (!data || data.indexOf('data:image/webp') !== 0) data = cv.toDataURL('image/jpeg', CUSTOM_IMG_QUALITY);
+        if (data.length > 300000) data = cv.toDataURL('image/jpeg', 0.55);
+        URL.revokeObjectURL(url);
+        resolve(data);
+      } catch (err) { URL.revokeObjectURL(url); reject(err); }
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('decode')); };
+    img.src = url;
+  });
+}
+
+function cpSaveFromModal() {
+  const nameEl = document.getElementById('cpName');
+  const name = String(nameEl.value || '').trim().replace(/\s+/g, ' ').slice(0, CUSTOM_NAME_MAX);
+  if (!name) { cpSetError('동작 이름을 적어 주세요.'); try { nameEl.focus(); } catch (e) {} return; }
+  const memo = String(document.getElementById('cpMemo').value || '').trim().replace(/\s+/g, ' ').slice(0, CUSTOM_MEMO_MAX);
+  const linkRaw = String(document.getElementById('cpLink').value || '').trim();
+  const link = cpNormLink(linkRaw);
+  if (link === null) { cpSetError('링크는 http:// 또는 https://로 시작하는 주소만 넣을 수 있어요.'); return; }
+  const now = Date.now();
+  const editing = !!cpEditId;
+  if (editing) {
+    const rec = cpFind(cpEditId);
+    if (!rec) { cpSetError('수정할 동작을 찾을 수 없어요. 닫았다가 다시 열어 주세요.'); return; }
+    const prev = { name: rec.name, memo: rec.memo, img: rec.img, link: rec.link };
+    rec.name = name; rec.memo = memo; rec.img = cpPhotoData || ''; rec.link = link; rec.updatedAt = now;
+    if (!cpPersist()) {
+      rec.name = prev.name; rec.memo = prev.memo; rec.img = prev.img; rec.link = prev.link;
+      cpSetError('저장 공간이 부족해 저장하지 못했어요. 사진을 빼거나 더 작은 사진으로 다시 시도해 주세요.');
+      return;
+    }
+  } else {
+    const id = 'custom_' + now.toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+    customPoses.push({ id: id, name: name, memo: memo, img: cpPhotoData || '', link: link, createdAt: now, updatedAt: now });
+    if (!cpPersist()) {
+      customPoses.pop();
+      cpSetError('저장 공간이 부족해 저장하지 못했어요. 사진을 빼거나 더 작은 사진으로 다시 시도해 주세요.');
+      return;
+    }
+  }
+  cpRebuildMap();
+  closeCustomPoseModal();
+  myOnly = true;
+  favOnly = false;
+  updateFavFilterBtn();
+  renderPalette(); renderList(); drawCard(); renderSavedList();
+  showToast(editing ? `‘${name}’ 내 동작을 수정했어요` : `‘${name}’ 내 동작을 저장했어요`, 2200);
+}
+
+(function initCustomPoseUI() {
+  const bd = document.getElementById('cpBackdrop');
+  if (!bd) return;
+  const fi = document.getElementById('cpPhoto');
+  document.getElementById('cpClose')?.addEventListener('click', closeCustomPoseModal);
+  document.getElementById('cpCancel')?.addEventListener('click', closeCustomPoseModal);
+  bd.addEventListener('click', e => { if (e.target === bd) closeCustomPoseModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && bd.classList.contains('open')) closeCustomPoseModal(); });
+  document.getElementById('cpSave')?.addEventListener('click', cpSaveFromModal);
+  document.getElementById('cpPhotoPick')?.addEventListener('click', () => { if (fi) fi.click(); });
+  document.getElementById('cpPhotoClear')?.addEventListener('click', () => { cpPhotoData = ''; if (fi) fi.value = ''; cpPaintPhoto(); });
+  if (fi) {
+    fi.addEventListener('change', () => {
+      const f = fi.files && fi.files[0];
+      fi.value = '';
+      if (!f) return;
+      cpSetError('');
+      cpResizeImage(f).then(data => { cpPhotoData = data; cpPaintPhoto(); })
+        .catch(err => {
+          cpSetError(err && err.message === 'type' ? '이미지 파일(JPG·PNG 등)만 올릴 수 있어요.' : '사진을 읽지 못했어요. 다른 사진으로 다시 시도해 주세요.');
+        });
+    });
+  }
+  document.getElementById('cpName')?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); document.getElementById('cpMemo')?.focus(); } });
+})();
+
 function renderList() {
   if (icDrag) icFinishDrag(true);
   const grid = document.getElementById('icGrid');
@@ -7014,9 +7491,12 @@ function renderList() {
   }
 
   stateItems.forEach((item, idx) => {
-    const pose = POSE_BY_ID[item.poseId] || POSES[0];
+    const pose = resolvePose(item);
+    const isCustom = !!pose.custom;
+    const cpMemo = isCustom ? String(pose.memo || pose.cue || '').trim() : '';
+    const cpLink = (isCustom && !pose.missing) ? String(pose.link || '').trim() : '';
     const tile = document.createElement('div');
-    tile.className = 'ic-tile';
+    tile.className = 'ic-tile' + (isCustom ? ' ic-tile-custom' : '');
     tile.__item = item;
     tile.innerHTML = `
       <span class="ic-tile-num">${idx + 1}</span>
@@ -7024,6 +7504,8 @@ function renderList() {
       <div class="ic-tile-img"></div>
       <div class="ic-tile-name">${escapeHtml(pose.name)}</div>
       ${(item.dur || '').trim() ? `<div class="ic-tile-dur">${escapeHtml(item.dur.trim())}</div>` : ''}
+      ${cpMemo ? `<div class="ic-tile-cue">${escapeHtml(cpMemo)}</div>` : ''}
+      ${cpLink ? `<a class="ic-tile-link" href="${escapeHtml(cpLink)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(pose.name)} 참고 링크 새 창으로 열기">🔗 링크</a>` : ''}
       <div class="ic-tile-foot">
         <button class="ic-tile-grip" type="button" title="끌어서 순서 이동 (길게 눌러도 돼요)" aria-label="${escapeHtml(pose.name)} 끌어서 순서 이동">⠿</button>
         <div class="ic-tile-moves">
@@ -7032,7 +7514,16 @@ function renderList() {
         </div>
       </div>
     `;
-    spriteStyle(tile.querySelector('.ic-tile-img'), pose);
+    if (isCustom) {
+      const cimg = tile.querySelector('.ic-tile-img');
+      cimg.style.backgroundImage = `url("${pose.img || CUSTOM_POSE_PLACEHOLDER}")`;
+      cimg.style.backgroundSize = 'cover';
+      cimg.style.backgroundPosition = 'center';
+      const lnk = tile.querySelector('.ic-tile-link');
+      if (lnk) lnk.addEventListener('click', e => e.stopPropagation());
+    } else {
+      spriteStyle(tile.querySelector('.ic-tile-img'), pose);
+    }
 
     tile.querySelector('.ic-tile-del').addEventListener('click', e => {
       e.stopPropagation();
@@ -7281,7 +7772,7 @@ function icAttachTileDrag(tile) {
   };
 
   tile.addEventListener('pointerdown', e => {
-    if (e.target.closest('button')) return;
+    if (e.target.closest('button, a')) return;
     startCandidate(e, false);
   });
   tile.addEventListener('contextmenu', e => e.preventDefault());
@@ -7318,6 +7809,44 @@ function drawRoundedRect(ctx, x, y, w, h, r) {
 }
 
 function drawPose(ctx, pose, x, y, w, h) {
+  if (pose && pose.custom) {
+    const img = pose.img ? customPoseImage(pose) : null;
+    if (img && img.complete && img.naturalWidth) {
+      const iw = img.naturalWidth, ih = img.naturalHeight;
+      const sc = Math.max(w / iw, h / ih);
+      const sw = w / sc, sh = h / sc;
+      ctx.drawImage(img, (iw - sw) / 2, (ih - sh) / 2, sw, sh, x, y, w, h);
+      return;
+    }
+    /* 사진 없이(또는 아직 읽는 중): 깔끔한 기본 카드 — 연보라 바탕에 나뭇잎 아이콘 */
+    ctx.save();
+    ctx.fillStyle = '#F4EEF9';
+    ctx.fillRect(x, y, w, h);
+    const cx = x + w / 2;
+    const cy = y + h * 0.44;
+    const rw = w * 0.20, rh = h * 0.22;
+    ctx.strokeStyle = '#5E7C5D';
+    ctx.lineWidth = Math.max(3, w * 0.035);
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - rh);
+    ctx.bezierCurveTo(cx + rw * 1.5, cy - rh * 0.35, cx + rw * 1.25, cy + rh * 0.55, cx, cy + rh);
+    ctx.bezierCurveTo(cx - rw * 1.25, cy + rh * 0.55, cx - rw * 1.5, cy - rh * 0.35, cx, cy - rh);
+    ctx.stroke();
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - rh * 0.6);
+    ctx.lineTo(cx, cy + rh);
+    ctx.stroke();
+    ctx.lineCap = 'butt';
+    ctx.fillStyle = '#6D528C';
+    ctx.font = '700 ' + Math.max(14, Math.round(w * 0.14)) + 'px Pretendard, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText('내 동작', cx, y + h * 0.9);
+    ctx.restore();
+    return;
+  }
   const s = SPRITES[pose.cat];
   const img = sheetImage(pose.cat);
   if (!s || !img) return;
@@ -7543,7 +8072,7 @@ function drawCard(pageIndex = 0) {
   const cellH = Math.min(rows === 1 ? areaH : (rows >= 4 ? 340 : (rows === 3 ? 330 : 470)), (areaH - gap * (rows - 1)) / rows);
 
   items.forEach((item, i) => {
-    const pose = POSE_BY_ID[item.poseId] || POSES[0];
+    const pose = resolvePose(item);
     const col = i % cols;
     const row = Math.floor(i / cols);
     const x = padX + col * (cellW + gap);
@@ -7596,7 +8125,8 @@ function drawCard(pageIndex = 0) {
     ctx.textAlign = 'center';
     ctx.fillText(pose.name, x + cellW / 2, y + cellH - nameYOff);
 
-    const cueText = (item.cue || '').trim().slice(0, 18);
+    const cueSrc = (item.cue || '').trim() || ((pose.custom && !pose.missing) ? String(pose.memo || '').trim() : '');
+    const cueText = cueSrc.slice(0, 18);
     if (cueText) {
       ctx.fillStyle = '#766D65';
       ctx.font = rows >= 4 ? '500 17px Pretendard, sans-serif' : '500 19px Pretendard, sans-serif';
@@ -7711,8 +8241,8 @@ function triggerPngDownload(blob, filename) {
 
 /* 미리보기를 그리기 전에 이 시퀀스에 쓰인 스프라이트 시트가 모두 내려받아질 때까지 기다린다 */
 function waitForSheets(items) {
-  const cats = [...new Set(items.map(it => (POSE_BY_ID[it.poseId] || POSES[0]).cat))];
-  return Promise.all(cats.map(cat => new Promise(resolve => {
+  const cats = [...new Set(items.map(it => resolvePose(it).cat))];
+  const sheetWaits = cats.map(cat => new Promise(resolve => {
     if (!SPRITES[cat] || sheetImage(cat)) { resolve(); return; }
     const img = sheetCache[cat];
     let settled = false;
@@ -7725,7 +8255,18 @@ function waitForSheets(items) {
       done();
     }
     setTimeout(done, 6000);
-  })));
+  }));
+  /* v108: 내 동작 사진(dataURL)도 그릴 준비가 될 때까지 기다린다 */
+  const cpWaits = items.map(it => resolvePose(it)).filter(p => p && p.custom && p.img).map(p => new Promise(resolve => {
+    const img = customPoseImage(p);
+    if (!img || img.complete) { resolve(); return; }
+    let settled = false;
+    const done = () => { if (settled) return; settled = true; resolve(); };
+    img.addEventListener('load', done, { once: true });
+    img.addEventListener('error', done, { once: true });
+    setTimeout(done, 4000);
+  }));
+  return Promise.all(sheetWaits.concat(cpWaits));
 }
 
 /* ===== v101: 4:5 이미지 저장 전 미리보기 모달 ===== */
@@ -7886,12 +8427,39 @@ let modalSeqIdx = null;
 function openPoseModal(pose, seqIdx) {
   modalPose = pose;
   modalSeqIdx = seqIdx;
-  document.getElementById('pmPos').textContent = CAT_LABEL[pose.pos] || '';
-  document.getElementById('pmTitle').textContent = pose.name;
-  document.getElementById('pmSanskrit').textContent = pose.sanskrit;
-  document.getElementById('pmProps').textContent = pose.props.length ? '도구 · ' + pose.props.join(' · ') : '도구 없이 하는 동작';
-  spriteStyle(document.getElementById('pmImg'), pose);
-  document.getElementById('pmDefault').textContent = pose.cue || '';
+  const pmImgEl = document.getElementById('pmImg');
+  const pmDefaultEl = document.getElementById('pmDefault');
+  pmImgEl.style.backgroundImage = '';
+  pmImgEl.style.backgroundSize = '';
+  pmImgEl.style.backgroundPosition = '';
+  pmDefaultEl.textContent = '';
+  if (pose.custom) {
+    document.getElementById('pmPos').textContent = '내 동작';
+    document.getElementById('pmTitle').textContent = pose.name;
+    document.getElementById('pmSanskrit').textContent = pose.missing ? '삭제된 내 동작' : '직접 추가한 동작';
+    document.getElementById('pmProps').textContent = pose.link ? '참고 링크 있음' : '';
+    pmImgEl.style.backgroundImage = `url("${pose.img || CUSTOM_POSE_PLACEHOLDER}")`;
+    pmImgEl.style.backgroundSize = 'cover';
+    pmImgEl.style.backgroundPosition = 'center';
+    pmDefaultEl.textContent = pose.missing ? '내 동작 목록에서 삭제된 동작이에요.' : (pose.memo || '메모가 없어요.');
+    if (pose.link && !pose.missing) {
+      const a = document.createElement('a');
+      a.href = pose.link;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.className = 'pm-link';
+      a.textContent = '🔗 참고 링크 열기 ↗';
+      pmDefaultEl.appendChild(document.createElement('br'));
+      pmDefaultEl.appendChild(a);
+    }
+  } else {
+    document.getElementById('pmPos').textContent = CAT_LABEL[pose.pos] || '';
+    document.getElementById('pmTitle').textContent = pose.name;
+    document.getElementById('pmSanskrit').textContent = pose.sanskrit;
+    document.getElementById('pmProps').textContent = pose.props.length ? '도구 · ' + pose.props.join(' · ') : '도구 없이 하는 동작';
+    spriteStyle(pmImgEl, pose);
+    pmDefaultEl.textContent = pose.cue || '';
+  }
 
   const editArea = document.getElementById('pmEditArea');
   const actionBtn = document.getElementById('pmActionBtn');
@@ -7936,6 +8504,7 @@ document.getElementById('pmActionBtn').addEventListener('click', () => {
     stateItems.push({
       uid: 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
       poseId: modalPose.id,
+      ...(modalPose.custom ? { poseName: modalPose.name } : {}),
       dur: '',
       cue: ''
     });
@@ -8143,11 +8712,17 @@ function renderSavedList() {
     `;
     const thumbs = card.querySelector('.saved-thumbs');
     items.slice(0, 5).forEach(it => {
-      const p = POSE_BY_ID[it.poseId];
+      const p = resolvePose(it);
       if (!p) return;
       const t = document.createElement('span');
-      t.className = 'saved-thumb';
-      spriteStyle(t, p);
+      t.className = 'saved-thumb' + (p.custom ? ' custom' : '');
+      if (p.custom) {
+        t.style.backgroundImage = `url("${p.img || CUSTOM_POSE_PLACEHOLDER}")`;
+        t.style.backgroundSize = 'cover';
+        t.style.backgroundPosition = 'center';
+      } else {
+        spriteStyle(t, p);
+      }
       thumbs.appendChild(t);
     });
     if (items.length > 5) {
@@ -10874,6 +11449,45 @@ setTimeout(recheckLicense, 600);
     grid.innerHTML = html;
   }
 
+  /* v108: 정산 수업 내역의 시퀀스 칩 → 수업노트(노트 기록이 있으면) 또는 시퀀스 탭으로 이동 */
+  function stFindSeqById(seqId) {
+    var list = nbSeqList();
+    for (var i = 0; i < list.length; i++) { if (String(list[i].id) === String(seqId)) return list[i]; }
+    return null;
+  }
+  function nbFlashNotePanel() {
+    try {
+      var panel = $('nbNotePanel');
+      if (!panel) return;
+      panel.classList.remove('nb-flash');
+      void panel.offsetWidth;
+      panel.classList.add('nb-flash');
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(function () { panel.classList.remove('nb-flash'); }, 2000);
+    } catch (e) {}
+  }
+  function stJumpToLinkedSeq(k, settleId, seqId) {
+    var seq = stFindSeqById(seqId);
+    if (!seq) { toast('삭제된 시퀀스예요', 2200); return; }
+    var linked = null;
+    var items = nbNoteItems(k);
+    for (var i = 0; i < items.length; i++) { if (String(items[i].settleId) === String(settleId)) { linked = items[i]; break; } }
+    var noteText = linked ? (String(linked.target || '').trim() || String(linked.memo || '').trim()) : '';
+    if (noteText) {
+      nbOpenForSettle(k, settleId);
+      nbFlashNotePanel();
+      toast('수업노트로 이동했어요', 1800);
+      return;
+    }
+    try { if (typeof switchSeq === 'function') switchSeq(seqId); } catch (e) {}
+    switchTab('seq');
+    try {
+      var el = $('seqCardPanel');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (e) {}
+    toast('시퀀스 ‘' + (seq.title || '제목 없음') + '’ 열었어요', 2000);
+  }
+
   function stRenderDay() {
     var k = stSel;
     var dt = yParse(k);
@@ -10896,12 +11510,33 @@ setTimeout(recheckLicense, 600);
       if (!es.length) {
         list.innerHTML = '<div class="st-none">이 날 기록이 없어요. 위 즐겨찾기를 누르면 바로 기록돼요.</div>';
       } else {
+        var stNoteItems = nbNoteItems(k);
+        var stSeqs = nbSeqList();
         list.innerHTML = es.map(function (e, i) {
           var noteOn = false;
           try { noteOn = nbSettleHasNote(k, e.id); } catch (err) { noteOn = false; }
-          return '<div class="st-entry"><span class="st-entry-num">' + (i + 1) + '.</span><span class="ec">' + yEsc(e.center || '기타') + '</span><span class="ea">' + yNum(e.amount) + '원</span>'
+          /* v108: 이 수업에 연결된 시퀀스 이름을 누를 수 있는 칩으로 — 누르면 수업노트/시퀀스로 이동 */
+          var linkedNote = null;
+          for (var ni = 0; ni < stNoteItems.length; ni++) {
+            if (String(stNoteItems[ni].settleId) === String(e.id)) { linkedNote = stNoteItems[ni]; break; }
+          }
+          var seqChips = '';
+          (linkedNote && Array.isArray(linkedNote.seqIds) ? linkedNote.seqIds : []).forEach(function (sid) {
+            var foundSeq = null;
+            for (var si = 0; si < stSeqs.length; si++) { if (String(stSeqs[si].id) === String(sid)) { foundSeq = stSeqs[si]; break; } }
+            if (foundSeq) {
+              seqChips += '<button type="button" class="st-entry-seq" data-entry-seq="' + i + '" data-seq-id="' + yEsc(sid) + '" aria-label="' + yEsc(foundSeq.title || '제목 없음') + ' 시퀀스·수업노트 바로가기">'
+                + '<span class="nm">' + yEsc(foundSeq.title || '제목 없음') + '</span><span class="arrow" aria-hidden="true">→</span></button>';
+            } else {
+              seqChips += '<button type="button" class="st-entry-seq missing" data-entry-seq="' + i + '" data-seq-id="' + yEsc(sid) + '" aria-label="삭제된 시퀀스 안내">'
+                + '<span class="nm">삭제된 시퀀스</span><span class="arrow" aria-hidden="true">→</span></button>';
+            }
+          });
+          return '<div class="st-entry"><div class="st-entry-main"><span class="st-entry-num">' + (i + 1) + '.</span><span class="ec">' + yEsc(e.center || '기타') + '</span><span class="ea">' + yNum(e.amount) + '원</span>'
             + '<button class="st-note-btn' + (noteOn ? ' has' : '') + '" type="button" data-entry-note="' + i + '" aria-label="이 수업의 수업노트 열기">📝 노트' + (noteOn ? ' ✓' : '') + '</button>'
-            + '<button class="ex" type="button" data-entry-del="' + i + '" aria-label="삭제">✕</button></div>';
+            + '<button class="ex" type="button" data-entry-del="' + i + '" aria-label="삭제">✕</button></div>'
+            + (seqChips ? '<div class="st-entry-seqs">' + seqChips + '</div>' : '')
+            + '</div>';
         }).join('');
       }
     }
@@ -11020,6 +11655,14 @@ setTimeout(recheckLicense, 600);
   }
   if ($('stEntries')) {
     $('stEntries').addEventListener('click', function (e) {
+      var seqBtn = e.target.closest('[data-entry-seq]');
+      if (seqBtn) {
+        var qi = Number(seqBtn.getAttribute('data-entry-seq'));
+        var qid = seqBtn.getAttribute('data-seq-id') || '';
+        var qes = stEntries(stSel);
+        if (qi >= 0 && qi < qes.length) stJumpToLinkedSeq(stSel, qes[qi].id, qid);
+        return;
+      }
       var noteBtn = e.target.closest('[data-entry-note]');
       if (noteBtn) {
         var ni = Number(noteBtn.getAttribute('data-entry-note'));
@@ -13490,7 +14133,7 @@ setTimeout(recheckLicense, 600);
 
   var APP_ID = 'yelli-note';
   var BACKUP_VERSION = 1;
-  var APP_VERSION = 'v62';
+  var APP_VERSION = 'v108';
   var RESTORE_FLAG = 'yelli_backup_restored_v1';
 
   /* 기기에 묶여 있어 새 기기로 그대로 옮기지 않는 키 (이용권·기기 인증) */
@@ -13516,7 +14159,8 @@ setTimeout(recheckLicense, 600);
     yelli_program_saves_v1: 'object',
     aroma_fav_ids: 'array',
     aroma_custom_recipes: 'array',
-    yelli_aroma_calc_v1: 'object'
+    yelli_aroma_calc_v1: 'object',
+    customPoses: 'array'
   };
 
   var KEY_LABEL = {
@@ -13530,10 +14174,11 @@ setTimeout(recheckLicense, 600);
     yelli_program_saves_v1: '저장한 특강',
     aroma_fav_ids: '아로마 즐겨찾기',
     aroma_custom_recipes: '아로마 레시피',
-    yelli_aroma_calc_v1: '아로마 방울 계산 설정'
+    yelli_aroma_calc_v1: '아로마 방울 계산 설정',
+    customPoses: '내 동작'
   };
 
-  var APP_KEYS_RE = /^(yelli_|aroma_)/;
+  var APP_KEYS_RE = /^(yelli_|aroma_|customPoses$)/;
 
   var exportBtn = document.getElementById('backupExportBtn');
   var importBtn = document.getElementById('backupImportBtn');
@@ -13676,6 +14321,14 @@ setTimeout(recheckLicense, 600);
           return { ok: false, error: '백업 파일의 수업 정산 데이터 형식이 올바르지 않아요.' };
         }
       }
+      if (sk === 'customPoses') {
+        for (var cpi = 0; cpi < parsed.length; cpi++) {
+          var cpv = parsed[cpi];
+          if (!cpv || typeof cpv !== 'object' || Array.isArray(cpv) || typeof cpv.id !== 'string' || !cpv.id) {
+            return { ok: false, error: '백업 파일의 내 동작 데이터 형식이 올바르지 않아요.' };
+          }
+        }
+      }
     }
     return { ok: true, data: normalized, exportedAt: typeof obj.exportedAt === 'string' ? obj.exportedAt : '' };
   }
@@ -13688,6 +14341,8 @@ setTimeout(recheckLicense, 600);
     var parts = [];
     var seqs = parseOr(data.yelli_seq_saved_v1, []);
     parts.push('시퀀스 ' + (Array.isArray(seqs) ? seqs.length : 0) + '개');
+    var cps = parseOr(data.customPoses, []);
+    parts.push('내 동작 ' + (Array.isArray(cps) ? cps.length : 0) + '개');
     var notes = parseOr(data.yelli_class_notes_v1, {});
     parts.push('수업노트 ' + (notes && typeof notes === 'object' ? Object.keys(notes).length : 0) + '일');
     var st = parseOr(data.yelli_settlement_v1, {});
