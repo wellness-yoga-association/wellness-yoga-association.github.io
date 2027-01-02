@@ -5881,9 +5881,18 @@ const POSES = [
   { id: "parivrtta-sirsasana-pada-padma", name: "파리브르타 시르사아사나 파다 파드마", sanskrit: "Parivrtta Sirsasana Pada Padma", cat: "core", dur: "좌우 5호흡", cue: "연꽃 다리로 물구나무서며 몸 비틀기", props: [] },
   { id: "salamba-sirsasana-baddha-konasana", name: "살람바 시르사아사나 받다 코나사나", sanskrit: "Salamba Sirsasana Baddha Konasana", cat: "core", dur: "5 호흡", cue: "물구나무서기에서 두 다리 나비 모양으로 접기", props: [] },
   { id: "salamba-sirsasana-pada-garudasana", name: "살람바 시르사아사나 파다 가루다사나", sanskrit: "Salamba Sirsasana Pada Garudasana", cat: "core", dur: "5 호흡", cue: "물구나무서기에서 두 다리 독수리처럼 꼬기", props: [] },
+  { id: "sirsasana-stag-legs", name: "사슴다리 시르사아사나", sanskrit: "Sirsasana Stag Legs", cat: "core", dur: "좌우 5호흡", cue: "물구나무에서 한 다리 곧게, 한 무릎 굽혀 사슴다리", props: [] },
+  { id: "sirsasana-tuck", name: "무릎 모은 시르사아사나", sanskrit: "Sirsasana Tuck", cat: "core", dur: "5 호흡", cue: "정수리 대고 두 무릎 가슴으로 접어 턱", props: [] },
   { id: "handstand", name: "아도 무카 브륵샤아사나", sanskrit: "Adho Mukha Vrksasana", cat: "core", dur: "5 호흡", cue: "손으로 바닥 밀고 몸 수직, 어깨에 힘 싣기", props: [] },
+  { id: "handstand-stag-legs", name: "사슴다리 핸드스탠드", sanskrit: "Adho Mukha Vrksasana Stag Legs", cat: "core", dur: "좌우 5호흡", cue: "한 다리 곧게, 한 무릎 굽혀 사슴다리로", props: [] },
+  { id: "handstand-split", name: "다리 벌린 핸드스탠드", sanskrit: "Adho Mukha Vrksasana Split", cat: "core", dur: "5 호흡", cue: "두 다리 크게 V자로 벌려 물구나무", props: [] },
+  { id: "handstand-tuck", name: "무릎 모은 핸드스탠드", sanskrit: "Adho Mukha Vrksasana Tuck", cat: "core", dur: "5 호흡", cue: "두 무릎 가슴으로 접어 턱, 팔은 곧게", props: [] },
+  { id: "handstand-crossed-legs", name: "다리 꼬아 핸드스탠드", sanskrit: "Adho Mukha Vrksasana Crossed Legs", cat: "core", dur: "5 호흡", cue: "두 다리 곧게 세워 발목에서 X자로 교차", props: [] },
   { id: "urdhva-kukkutasana", name: "우르드바 쿡쿠타아사나", sanskrit: "Urdhva Kukkutasana", cat: "core", dur: "5 호흡", cue: "거꾸로 선 채 연꽃 다리 들어 올리기", props: [] },
   { id: "urdhva-dandasana", name: "우르드바 단다아사나", sanskrit: "Urdhva Dandasana", cat: "core", dur: "5 호흡", cue: "양손 깍지 뒤통수에 대고 두 다리 수평으로", props: [] },
+  { id: "handstand-wall", name: "벽 짚고 핸드스탠드", sanskrit: "Adho Mukha Vrksasana at Wall", cat: "core", dur: "5 호흡", cue: "발뒤꿈치 벽에 대고 손으로 바닥 밀어 수직", props: ["벽"] },
+  { id: "handstand-wall-l-shape", name: "벽 짚고 L자 핸드스탠드", sanskrit: "Adho Mukha Vrksasana at Wall (L-Shape)", cat: "core", dur: "5 호흡", cue: "손으로 몸 세우고 두 다리 수평으로 벽에", props: ["벽"] },
+  { id: "sirsasana-wall", name: "벽 짚고 시르사아사나", sanskrit: "Salamba Sirsasana at Wall", cat: "core", dur: "10 호흡", cue: "정수리 대고 두 다리를 벽에 기대어", props: ["벽"] },
 ];
 
 const POS_MAP = {
@@ -6083,6 +6092,8 @@ const POS_MAP = {
   "sirsasana-2-padmasana": "inversion", "sirsasana-2-konasana": "inversion", "sirsasana-pada-vrksasana": "inversion", "parivrtta-sirsasana-pada-padma": "inversion",
   "salamba-sirsasana-baddha-konasana": "inversion", "salamba-sirsasana-pada-garudasana": "inversion", "handstand": "inversion", "urdhva-kukkutasana": "inversion",
   "urdhva-dandasana": "inversion",
+  "sirsasana-stag-legs": "inversion", "sirsasana-tuck": "inversion", "handstand-stag-legs": "inversion", "handstand-split": "inversion", "handstand-tuck": "inversion",
+  "handstand-crossed-legs": "inversion", "handstand-wall": "inversion", "handstand-wall-l-shape": "inversion", "sirsasana-wall": "inversion",
 };
 POSES.forEach(p => {
   p.pos = POS_MAP[p.id] || "sitting";
@@ -6304,6 +6315,9 @@ const SPRITE_TILE = {
   "eka-pada-sirsasana-headstand": [2,17], "parivrtta-eka-pada-sirsasana": [3,17], "sirsasana-pada-padmasana": [4,17], "sirsasana-2-padmasana": [0,18],
   "sirsasana-2-konasana": [1,18], "sirsasana-pada-vrksasana": [2,18], "parivrtta-sirsasana-pada-padma": [3,18], "salamba-sirsasana-baddha-konasana": [4,18],
   "salamba-sirsasana-pada-garudasana": [0,19], "handstand": [1,19], "urdhva-kukkutasana": [2,19], "urdhva-dandasana": [3,19],
+  "sirsasana-stag-legs": [0,22], "sirsasana-tuck": [1,22],
+  "handstand-stag-legs": [3,20], "handstand-split": [4,20], "handstand-tuck": [0,21], "handstand-crossed-legs": [1,21],
+  "handstand-wall": [2,21], "handstand-wall-l-shape": [3,21], "sirsasana-wall": [4,21],
   "supine-dead-bug": [4,19],
 };
 POSES.forEach(p => {
